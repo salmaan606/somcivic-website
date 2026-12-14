@@ -11,18 +11,7 @@ import Base from '../layouts/Base.astro';
 </section>
 
 <section id="grow"><div class="stick"><div class="frame" id="frame">
-<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A street at night with an ANPR camera on a pole reading a passing car's number plate">
-<rect width="1600" height="900" fill="#07080A"/>
-<circle cx="1280" cy="170" r="60" fill="#1C2025"/>
-<g fill="#111418"><rect x="0" y="380" width="180" height="300"/><rect x="190" y="320" width="140" height="360"/><rect x="340" y="420" width="220" height="260"/><rect x="900" y="360" width="160" height="320"/><rect x="1070" y="300" width="200" height="380"/><rect x="1280" y="400" width="320" height="280"/></g>
-<g fill="#E8C77E" opacity=".55"><rect x="220" y="360" width="14" height="10"/><rect x="260" y="400" width="14" height="10" class="blink"/><rect x="380" y="460" width="14" height="10"/><rect x="1110" y="340" width="14" height="10"/><rect x="1150" y="380" width="14" height="10" class="blink"/><rect x="1330" y="440" width="14" height="10"/></g>
-<rect y="680" width="1600" height="220" fill="#15181C"/>
-<g fill="#262A30"><rect x="80" y="780" width="120" height="8"/><rect x="380" y="780" width="120" height="8"/><rect x="680" y="780" width="120" height="8"/><rect x="980" y="780" width="120" height="8"/><rect x="1280" y="780" width="120" height="8"/></g>
-<rect x="700" y="260" width="12" height="430" fill="#262A30"/><rect x="700" y="260" width="120" height="12" fill="#262A30"/>
-<rect x="790" y="272" width="60" height="34" rx="6" fill="#59636E"/><circle cx="836" cy="300" r="6" fill="#E8C77E" class="blink"/>
-<polygon points="830,306 760,720 1060,720" fill="#E8C77E" opacity=".07"/>
-<g><rect x="820" y="640" width="300" height="80" rx="18" fill="#30343B"/><rect x="860" y="600" width="210" height="60" rx="16" fill="#30343B"/><circle cx="880" cy="725" r="26" fill="#07080A"/><circle cx="1060" cy="725" r="26" fill="#07080A"/><rect x="920" y="680" width="90" height="28" rx="3" fill="#F1F0EC"/><rect class="scan" x="920" y="676" width="4" height="36" fill="#E8C77E"/></g>
-</svg>
+<img class="heroimg" src="/hero.jpg" alt="A Hargeisa street at night where an ANPR camera scans a passing car's number plate with a gold beam">
 <h1>We fix how things <em>work.</em></h1>
 </div></div></section>
 
@@ -105,7 +94,7 @@ import Base from '../layouts/Base.astro';
 #grow{height:260vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
 .frame{position:relative;width:var(--w,56%);height:var(--h,58vh);border-radius:var(--r,20px);overflow:hidden;background:#07080A}
-.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame svg,.frame .heroimg{position:absolute;inset:0;width:100%;height:100%}.frame .heroimg{object-fit:cover;object-position:60% 50%}
 .frame h1{position:absolute;left:5vw;bottom:9vh;margin:0;max-width:11ch;font:800 clamp(40px,7vw,104px)/.95 Montserrat,sans-serif;letter-spacing:-.03em;opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * 40px))}
 .frame h1 em{font-style:normal;color:var(--gold)}
 .scan{animation:sweep 2.6s ease-in-out infinite}
