@@ -1,0 +1,19 @@
+---
+const year = new Date().getFullYear();
+---
+<footer id="contact">
+  <div class="wrap top">
+    <h2>Tell us the problem. We'll show you a demo.</h2>
+    <a class="btn" href="mailto:info@somcivic.com">info@somcivic.com</a>
+  </div>
+  <div class="wrap bottom"><span>© {year} SomCivic Ltd, Hargeisa, Somaliland</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div>
+  <div class="word" aria-hidden="true">Som<span>Civic</span></div>
+</footer>
+<style>
+footer{border-top:1px solid var(--bd);padding-top:96px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;max-width:18ch}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mu);font-size:14px;margin-top:64px}
+.word{font:800 21vw/.8 var(--font-display);letter-spacing:-.05em;color:var(--s2);margin-top:48px;white-space:nowrap;text-align:center}
+.word span{font-weight:300}
+</style>
