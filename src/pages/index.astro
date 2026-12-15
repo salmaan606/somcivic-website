@@ -2,22 +2,32 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="SomCivic | Systems for government and business">
-<section id="intro">
-<div class="intro-in" id="introIn">
-<svg class="mark" aria-hidden="true" viewBox="0 0 100 104" width="96" height="100"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg>
-<div class="word" aria-label="SomCivic"><i class="b">S</i><i class="b">o</i><i class="b">m</i><i class="l">C</i><i class="l">i</i><i class="l">v</i><i class="l">i</i><i class="l">c</i></div>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 100 104" class="lmark"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg></div>
+<section id="hero">
+<div class="hmedia"><div class="hbox" id="hbox">
+<img src="/hero.jpg" alt="A Hargeisa street at night where a roadside camera reads a passing car's number plate">
+<svg class="hud" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C77E" stop-opacity="0"/><stop offset=".5" stop-color="#FFE7A8"/><stop offset="1" stop-color="#E8C77E" stop-opacity="0"/></linearGradient></defs>
+<g class="lights"><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.2s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.6s" begin="1.3s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.6s" begin="1.3s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="2.9s" begin="2.4s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="2.9s" begin="2.4s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="0.6s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="3.1s" begin="1.9s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="3.1s" begin="1.9s" repeatCount="indefinite"/></ellipse></g>
+<line class="pulse" x1="497" y1="62" x2="456" y2="292" stroke="url(#bm)" stroke-width="3" stroke-dasharray="40 260"/>
+<g class="ret" id="ret"><path d="M414 276h12M414 276v10M498 276h-12M498 276v10M414 322h12M414 322v-10M498 322h-12M498 322v-10" stroke="#E8C77E" stroke-width="2" fill="none"/>
+<rect x="414" y="256" width="84" height="16" fill="#0E1013" opacity=".75"/><text x="419" y="268" class="rt" id="rt">SL 4827 HG</text></g>
+</svg></div></div>
+<div class="hshade"></div><div class="grain" aria-hidden="true"></div>
+<div class="htop" aria-hidden="true"><i class="rec"></i>CAM 04 <span>HARGEISA</span> <b id="clock">00:00:00</b></div>
+<div class="hcopy">
+<p class="kick hk">Systems for government and business</p>
+<h1 class="split" id="h1">We fix how things <em>work.</em></h1>
+<p class="hsub">We turn slow, manual processes into systems that run themselves, and you try a working demo before you commit.</p>
+<div class="ctas hc"><a class="btn mag" href="#contact">Book a demo</a><a class="btn ghost mag" href="#projects">See our work</a></div>
 </div>
-<p class="scrollhint">Scroll</p>
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Custom systems</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Process optimisation</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Data and automation</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>E-business Licensing</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>ANPR</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>WasteOps</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Demo before every build</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Support after launch</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Custom systems</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Process optimisation</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Data and automation</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>E-business Licensing</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>ANPR</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>WasteOps</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Demo before every build</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg><span>Support after launch</span><svg aria-hidden="true" viewBox="0 0 100 104" class="mq-hex"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg></div></div>
 </section>
-
-<section id="grow"><div class="stick"><div class="frame" id="frame">
-<img class="heroimg" src="/hero.jpg" alt="A Hargeisa street at night where an ANPR camera scans a passing car's number plate with a gold beam">
-<h1>We fix how things <em>work.</em></h1>
-</div></div></section>
 
 <section id="help"><div class="wrap">
 <p class="kick">What we do</p>
-<h2 class="lead">Ministries, municipalities and companies bring us a problem. We build the system that solves it.</h2>
+<h2 class="lead scrub">Ministries, municipalities and companies bring us a problem. We build the system that solves it.</h2>
 <div class="who">
 <a class="whorow" href="#how"><span class="wn">Government</span><span class="wd">Slow paperwork, lost revenue, roads and services that can't be measured.</span></a>
 <a class="whorow" href="#how"><span class="wn">Private sector</span><span class="wd">Manual processes, scattered data, operations that don't scale.</span></a>
@@ -145,6 +155,39 @@ import Base from '../layouts/Base.astro';
 .route .bin{opacity:.35;transition:opacity .3s}
 .panel.show .route .bin{animation:binon .3s forwards}
 @keyframes binon{to{opacity:1}}
+
+/* hero v2 */
+#loader{position:fixed;inset:0;z-index:100;background:#0B0D10;display:grid;place-items:center}
+.lmark{width:84px;height:88px}
+#hero{position:relative;height:100svh;min-height:620px;overflow:hidden;margin-top:-65px}
+.hmedia{position:absolute;inset:0;overflow:hidden}
+.hbox{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*16/9));aspect-ratio:16/9;translate:-50% -50%;will-change:transform}
+.hbox img,.hbox .hud{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pulse{animation:pls 1.6s linear infinite}@keyframes pls{to{stroke-dashoffset:-300}}
+.ret{transform-origin:456px 299px;transform-box:view-box;animation:retp 2.4s ease-in-out infinite}
+@keyframes retp{50%{transform:scale(1.06)}}
+.rt{font:500 10px "IBM Plex Mono",monospace;fill:#E8C77E;letter-spacing:.08em}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,16,.92) 0%,rgba(11,13,16,.55) 38%,rgba(11,13,16,0) 65%),linear-gradient(0deg,#0E1013 0%,rgba(14,16,19,0) 30%)}
+.grain{position:absolute;inset:-50%;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-4%)}}
+.htop{position:absolute;top:84px;right:4vw;display:flex;align-items:center;gap:10px;font:500 12px "IBM Plex Mono",monospace;color:#C4C7CB;letter-spacing:.1em}
+.htop span{color:var(--mu)}.htop b{color:var(--gold);font-weight:500}
+.rec{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:bl 1.2s steps(2) infinite}
+.hcopy{position:absolute;left:5vw;right:5vw;bottom:120px;max-width:760px}
+#hero h1{font:800 clamp(48px,8.4vw,124px)/.92 var(--font-display);letter-spacing:-.04em;margin:0}
+#hero h1 em{font-style:normal;color:var(--gold)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit}
+.hsub{color:#C4C7CB;font-size:clamp(16px,1.4vw,19px);max-width:46ch;margin:22px 0 30px}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.marquee{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(11,13,16,.6);backdrop-filter:blur(8px);overflow:hidden;padding:16px 0}
+.mq{display:flex;align-items:center;gap:28px;width:max-content;animation:mq 38s linear infinite;font:600 15px var(--font-sans);color:#C4C7CB;white-space:nowrap}
+.mq-hex{width:14px;height:15px;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.scrub .sw{opacity:.14;transition:opacity .2s}
+.whorow,.step,.intro2,.kick,.svc{will-change:transform}
+@media(max-width:700px){.htop{top:76px;font-size:10px}.hcopy{bottom:96px}.hshade{background:linear-gradient(0deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.6) 55%,rgba(11,13,16,.2) 100%)}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}.mq{animation:none}}
 /* who + how */
 #help{padding:140px 0 60px}
 .kick{font:600 15px "Public Sans",sans-serif;color:var(--gold);margin:0 0 18px}
@@ -215,15 +258,12 @@ const C=[["Hargeisa", 24.0, 32.03], ["Berbera", 38.22, 18.86], ["Borama", 10.83,
 const g=document.getElementById('cities');
 g.innerHTML=C.map(([n,x,y])=>`<g class="city"><circle class="ring" cx="${x}" cy="${y}" r="1.5"/><circle class="dot" cx="${x}" cy="${y}" r="1"/><text x="${x+2.2}" y="${y+.8}">${n}</text></g>`).join('');
 const cities=[...g.querySelectorAll('.city')];
-const introIn=document.getElementById('introIn'),frame=document.getElementById('frame'),grow=document.getElementById('grow'),map=document.getElementById('map'),reveal=document.getElementById('reveal'),mt=document.getElementById('mtitle');
+const map=document.getElementById('map'),reveal=document.getElementById('reveal'),mt=document.getElementById('mtitle');
 const how=document.getElementById('how'),fill=document.getElementById('fill'),steps=[...document.querySelectorAll('.step')];
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 function onScroll(){
  const y=scrollY,h=innerHeight;
  
- const ip=Math.min(1,y/h);introIn.style.transform=`scale(${1-ip*.35}) translateY(${-ip*80}px)`;introIn.style.opacity=1-ip*1.2;
- const p=prog(grow),e=Math.min(1,p/.7);
- frame.style.setProperty('--w',(56+44*e)+'%');frame.style.setProperty('--h',(58+42*e)+'vh');frame.style.setProperty('--r',(20*(1-e))+'px');frame.style.setProperty('--t',Math.max(0,(p-.45)/.35).toFixed(3));
  const m=prog(map);reveal.style.setProperty('--c',Math.min(80,m*160)+'%');mt.style.setProperty('--t',Math.max(0,(m-.15)/.25).toFixed(3));
  cities.forEach((c,i)=>c.classList.toggle('lit',m>.35+i*.08));
  const hp=prog(how);fill.style.setProperty('--f',Math.min(100,hp*125)+'%');steps.forEach((s,i)=>s.classList.toggle('on',hp>i*.33));
@@ -250,4 +290,79 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
 document.querySelectorAll('.n').forEach(n=>io.observe(n));
 }
 
+</script>
+
+<script>
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = document.getElementById('clock');
+const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); };
+tick(); setInterval(tick, 1000);
+// split words
+document.querySelectorAll('.split').forEach((el) => {
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((t) => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.append(t); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        const i = document.createElement('i'); i.textContent = t; w.append(i); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  walk(el);
+});
+document.querySelectorAll('.scrub').forEach((el) => {
+  el.innerHTML = el.textContent.split(' ').map((t) => `<span class="sw">${t}</span>`).join(' ');
+});
+const loader = document.getElementById('loader');
+if (reduce) { loader.remove(); document.querySelectorAll('.scrub .sw').forEach((w) => (w.style.opacity = 1)); }
+else {
+  const lenis = new Lenis({ lerp: 0.09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -64 }); }
+  }));
+  // intro
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.lmark polygon', { opacity: 0, x: (i) => [0, -24, -24, 24][i], y: (i) => [-24, 0, 16, 8][i], stagger: 0.12, duration: 0.7, ease: 'back.out(2)' })
+    .to('.lmark', { scale: 0.6, opacity: 0, duration: 0.5, ease: 'power2.in' }, '+=0.15')
+    .to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.15')
+    .set(loader, { display: 'none' })
+    .from('#hbox', { scale: 1.35, filter: 'blur(14px) brightness(.4)', duration: 2.2 }, '-=0.7')
+    .from('#h1 .w > i', { yPercent: 110, rotate: 4, stagger: 0.07, duration: 1.1 }, '-=1.7')
+    .from('.hk, .hsub, .hc, .htop', { y: 24, opacity: 0, stagger: 0.1, duration: 0.9 }, '-=0.9')
+    .from('.marquee', { yPercent: 100, duration: 0.9 }, '-=0.8')
+    .from('#ret', { opacity: 0, scale: 1.8, transformOrigin: '456px 299px', duration: 0.6, ease: 'back.out(2)' }, '-=0.6');
+  // hero scroll parallax
+  gsap.to('#hbox', { yPercent: -12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hcopy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true } });
+  // mouse parallax
+  const qx = gsap.quickTo('.hmedia', 'x', { duration: 1.2, ease: 'power3' }), qy = gsap.quickTo('.hmedia', 'y', { duration: 1.2, ease: 'power3' });
+  addEventListener('pointermove', (e) => { qx((e.clientX / innerWidth - 0.5) * -24); qy((e.clientY / innerHeight - 0.5) * -16); });
+  // statement scrub
+  gsap.to('.scrub .sw', { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.scrub', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  // reveals
+  gsap.utils.toArray('.kick:not(.hk), .intro2, .svc, .note, .big, .tabs, #numbers .wrap, footer .top').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  gsap.from('.whorow', { x: -80, opacity: 0, stagger: 0.15, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.who', start: 'top 80%' } });
+  gsap.from('.panel:not([hidden]) .stage', { y: 80, rotateX: 12, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#projects .panel', start: 'top 85%' } });
+  gsap.from('footer .word', { yPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: 'footer .word', start: 'top 95%' } });
+  // tilt on stages
+  document.querySelectorAll('.stage').forEach((st) => {
+    st.style.transformStyle = 'preserve-3d';
+    st.addEventListener('pointermove', (e) => { const r = st.getBoundingClientRect(); gsap.to(st, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 8, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 8, transformPerspective: 900, duration: 0.6 }); });
+    st.addEventListener('pointerleave', () => gsap.to(st, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'elastic.out(1,.5)' }));
+  });
+  // magnetic buttons
+  document.querySelectorAll('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.4, duration: 0.4 }); });
+    b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,.4)' }));
+  });
+}
 </script>
