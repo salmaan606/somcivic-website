@@ -91,7 +91,7 @@ import HowScenes from '../components/HowScenes.astro';
 <style is:global>
 .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
 /* products */
-#products{padding:140px 0 120px}
+#projects{padding:140px 0 120px}
 .intro2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 .intro2 p{color:var(--mu);max-width:44ch;margin:0;font-size:18px}
 .tabs{position:relative;display:inline-flex;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:5px}
@@ -239,13 +239,24 @@ h2{font-size:clamp(32px,4.4vw,56px)}
  .tabs button{padding:10px 4px;font-size:13px}
  .dsk{display:none}
  .vcap{bottom:10px;font-size:10px}
- #how{height:320vh}
- .hw{grid-template-columns:1fr;gap:20px}
- .hl h2{font-size:28px}.hl .kick{margin-bottom:10px}
- .hstage{grid-row:1;max-height:36vh;width:100%;margin-top:40px}
- .track{margin-top:18px;gap:14px}
- .step p{font-size:14px;max-height:0;overflow:hidden;transition:max-height .5s}
- .step.on p{max-height:80px}
+ #how{height:auto;padding:90px 0 40px}
+ #how .stick{position:relative;height:auto;display:block;overflow:visible;background:none}
+ .hw{grid-template-columns:1fr;gap:0}
+ .hl h2{font-size:32px}
+ .hstage{display:none}
+ .track{margin-top:36px;gap:44px;padding-left:40px}
+ .step{opacity:1}
+ .step h3{font-size:22px}
+ .step p{font-size:16px;margin-bottom:18px}
+ .step .secmini{margin:0}
+
+ #help{padding:90px 0 30px}
+ .lead{font-size:28px}
+ #projects{padding:80px 0 60px}
+ .intro2{margin-bottom:28px}
+ .panel{gap:28px;margin-top:28px}
+ .panel .txt h3{font-size:26px}
+ .panel .txt p{font-size:16px}
  .step h3{font-size:19px;margin-bottom:4px}
 }
 .stage.shot{display:block}
@@ -290,6 +301,7 @@ h2{font-size:clamp(32px,4.4vw,56px)}
 @media(max-width:800px){.panel{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.scene .fillbar,.scene .grow,.scene .pop{transform:none!important;opacity:1!important}.scene .draw{stroke-dashoffset:0!important}}
 
+@media(max-width:900px){#map{height:auto}#map .stick{background:none;position:relative;height:auto;min-height:0;padding:90px 0 70px;display:block}.reveal{background:none;position:relative;inset:auto;clip-path:none;padding:0 0 10px;gap:28px}.maptitle{padding:0 20px}.maptitle h2{font-size:32px}#numbers{padding:70px 0 90px}.big{font-size:28px}}
 </style>
 <script is:inline>
 
@@ -310,8 +322,9 @@ const map=document.getElementById('map'),reveal=document.getElementById('reveal'
 const how=document.getElementById('how'),fill=document.getElementById('fill'),steps=[...document.querySelectorAll('.step')];
 let hcur=0;const hsc=[...document.querySelectorAll('#hstage .scene')],hlab=document.getElementById('hlabel');
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const MOB=matchMedia('(max-width:900px)').matches;
 function onScroll(){
- const y=scrollY,h=innerHeight;
+ if(MOB)return;
  
  const m=prog(map);reveal.style.setProperty('--c',Math.min(110,m*200)+'%');mt.style.setProperty('--t',Math.max(0,(m-.15)/.25).toFixed(3));
  cities.forEach((c,i)=>c.classList.toggle('lit',m>.35+i*.08));arcs.forEach((a,i)=>a.classList.toggle('on',m>.43+i*.08));document.getElementById('mdots').classList.toggle('lit',m>.35);
@@ -319,6 +332,15 @@ function onScroll(){
  if(hi!==hcur){hcur=hi;hsc.forEach((x,j)=>x.classList.toggle('on',j===hi));hlab.textContent='Step '+(hi+1)+' of 3'}
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);onScroll();
+if(MOB){
+ reveal.style.setProperty('--c','150%');mt.style.setProperty('--t','1');fill.style.setProperty('--f','100');
+ steps.forEach((st,i)=>{st.classList.add('on');const m=document.createElement('div');m.className='secmini';m.setAttribute('aria-hidden','true');const c=hsc[i].cloneNode(true);c.classList.remove('on');m.append(c);st.querySelector('p').after(m)});
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -25% 0px'});
+ document.querySelectorAll('#how .secmini .scene').forEach(x=>io2.observe(x));
+ const io3=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io3.disconnect();document.getElementById('mdots').classList.add('lit');
+  cities.forEach((c,i)=>setTimeout(()=>c.classList.add('lit'),300+i*350));arcs.forEach((a,i)=>setTimeout(()=>a.classList.add('on'),650+i*350))},{threshold:.4});
+ io3.observe(document.querySelector('#map svg'));
+}
 /* sectors */
 {const secs=[...document.querySelectorAll('.sec')],sc=[...document.querySelectorAll('#secvis .scene')],tk=[...document.querySelectorAll('.vticks i')],cap=document.getElementById('vcap');
 const names=['Government','Private sector','NGOs and partners','Health and education'];
