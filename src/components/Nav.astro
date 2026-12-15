@@ -2,18 +2,68 @@
 import Logo from './Logo.astro';
 const links = [['What we do','/#help'],['How we work','/#how'],['Projects','/#projects'],['Contact','/#contact']];
 ---
-<header class="nav">
-  <a class="brand" href="/" aria-label="SomCivic home"><Logo /><span class="wm"><b>Som</b><span>Civic</span></span></a>
-  <nav aria-label="Main"><ul>{links.map(([t,h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
-  <a class="btn sm" href="/#contact">Book a demo</a>
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="brand" href="/#hero" aria-label="SomCivic home"><Logo /><span class="wm"><b>Som</b><span>Civic</span></span></a>
+    <nav aria-label="Main" class="links" id="links"><span class="hl" id="hl" aria-hidden="true"></span>{links.map(([t,h]) => <a href={h} data-s={h.slice(2)}>{t}</a>)}</nav>
+    <a class="cta" href="/#contact"><span>Book a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+  </div>
 </header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Mobile">{links.map(([t,h],i) => <a href={h} style={`--i:${i}`}><small>0{i+1}</small>{t}</a>)}</nav>
+  <div class="mfoot" style="--i:4"><a class="btn" href="/#contact">Book a demo</a><a class="mmail" href="mailto:info@somcivic.com">info@somcivic.com</a><span>Hargeisa, Somaliland</span></div>
+</div>
 <style>
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 24px;background:rgba(14,16,19,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
-.brand{display:flex;align-items:center;gap:10px;font:20px var(--font-brand)}
+.nav{position:fixed;left:0;right:0;top:14px;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nav.hide{transform:translateY(-130%)}
+.bar{pointer-events:auto;width:100%;max-width:1180px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(14,16,19,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:max-width .6s cubic-bezier(.2,.8,.2,1),padding .5s,background .4s,border-color .4s,box-shadow .4s}
+.nav.solid .bar{max-width:980px;padding:7px 7px 7px 18px;background:rgba(17,19,23,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:rgba(232,199,126,.16);box-shadow:0 18px 50px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.brand{display:flex;align-items:center;gap:10px;font:20px var(--font-brand);margin-right:auto;color:var(--ink)}
+.brand :global(svg){width:26px;height:27px;transition:transform .6s var(--spring)}
+.brand:hover :global(svg){transform:rotate(-12deg) scale(1.08)}
 .brand b{font-weight:700}.brand span{font-weight:300}
-nav{margin-left:auto}
-ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mu)}
-ul a:hover{color:var(--ink)}
-.sm{padding:9px 16px;font-size:14px}
-@media(max-width:760px){nav{display:none}.sm{margin-left:auto}}
+.links{position:relative;display:flex;gap:2px;font-size:14.5px}
+.links a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;color:#B5BAC0;transition:color .25s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.hl{position:absolute;top:0;height:100%;border-radius:999px;background:rgba(255,255,255,.07);opacity:0;transition:left .35s var(--spring),width .35s var(--spring),opacity .25s}
+.links:hover .hl{opacity:1}
+.cta{display:flex;align-items:center;gap:8px;margin-left:10px;padding:10px 14px 10px 18px;border-radius:999px;background:var(--gold);color:#14130F;font-weight:500;font-size:14.5px;box-shadow:0 0 0 0 rgba(232,199,126,.4),inset 0 1px 0 rgba(255,255,255,.4);transition:box-shadow .4s,transform .4s var(--spring)}
+.cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring)}
+.cta:hover{box-shadow:0 0 0 6px rgba(232,199,126,.15),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(-1px)}
+.cta:hover svg{transform:translateX(3px)}
+.burger{display:none;position:relative;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
+.burger i{position:absolute;left:12px;right:12px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s var(--spring),top .3s}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.open .burger i:first-child{top:20px;transform:rotate(45deg)}.open .burger i:last-child{top:20px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:45;background:rgba(10,11,14,.985);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;padding:110px 24px 40px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;background-image:radial-gradient(600px 400px at 100% 0%,rgba(232,199,126,.12),transparent 60%)}
+.mmenu.open{opacity:1;visibility:visible}
+.mmenu nav{display:flex;flex-direction:column}
+.mmenu nav a{display:flex;align-items:baseline;gap:14px;font:600 40px/1.1 var(--font-display);letter-spacing:-.04em;padding:14px 0;border-bottom:1px solid var(--bd);color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity .5s calc(var(--i)*.06s + .1s),transform .7s var(--spring) calc(var(--i)*.06s + .1s)}
+.mmenu nav a small{font:500 12px var(--font-mono);color:var(--gold);letter-spacing:.1em}
+.mfoot{display:flex;flex-direction:column;gap:14px;color:var(--mu);font-size:15px;opacity:0;transform:translateY(24px);transition:opacity .5s .4s,transform .7s var(--spring) .4s}
+.mfoot .btn{align-self:flex-start;padding:15px 26px;font-size:16px}
+.mmail{color:var(--ink)}
+.mmenu.open nav a,.mmenu.open .mfoot{opacity:1;transform:none}
+@media(max-width:860px){
+ .links,.cta{display:none}.burger{display:block}
+ .nav{top:10px;padding:0 12px}
+ .bar,.nav.solid .bar{padding:6px 6px 6px 16px}
+}
 </style>
+<script>
+const nav = document.getElementById('nav')!, burger = document.getElementById('burger')!, mm = document.getElementById('mmenu')!;
+let last = scrollY;
+const onS = () => { const y = scrollY; nav.classList.toggle('solid', y > 40); if (!nav.classList.contains('open')) nav.classList.toggle('hide', y > last && y > 500); last = y; };
+addEventListener('scroll', onS, { passive: true }); onS();
+const setOpen = (o: boolean) => { nav.classList.toggle('open', o); mm.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mm.setAttribute('aria-hidden', String(!o)); document.documentElement.style.overflow = o ? 'hidden' : ''; if (o) nav.classList.remove('hide'); };
+burger.addEventListener('click', () => setOpen(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+const links = document.getElementById('links')!, hl = document.getElementById('hl')!;
+links.querySelectorAll('a').forEach((a) => a.addEventListener('pointerenter', () => { hl.style.left = a.offsetLeft + 'px'; hl.style.width = a.offsetWidth + 'px'; }));
+const map = new Map([...links.querySelectorAll('a')].map((a) => [a.getAttribute('data-s'), a]));
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.querySelectorAll('a').forEach((x) => x.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } }), { rootMargin: '-45% 0px -50% 0px' });
+['help', 'how', 'projects', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
