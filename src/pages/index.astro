@@ -68,12 +68,12 @@ import HowScenes from '../components/HowScenes.astro';
 
 <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
 <div class="txt"><span class="soon">In development</span><h3>Cameras that read every plate.</h3><p>Roadside cameras read number plates day and night, so traffic police can find stolen or unregistered vehicles fast.</p><ul><li>Plate reading in real time</li><li>Alerts for vehicles of interest</li><li>Traffic counts for road planning</li></ul></div>
-<div class="stage anpr"><img src="/projects/anpr.jpg" alt="SomCivic's ANPR prototype: an Arduino with an ultrasonic sensor and LEDs wired on a breadboard"><div class="hud"><div class="plate" id="plate"><span class="beam" id="beam"></span></div><p class="read" id="read">Reading plate</p></div></div>
+<div class="stage shot"><img src="/projects/anpr.jpg" alt="ANPR demo: live camera dashboard reading a plate on a Hargeisa street, with a vehicle alert on an officer's phone" loading="lazy"></div>
 </div>
 
 <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
 <div class="txt"><span class="soon">In development</span><h3>Bins collected on time, every street.</h3><p>Plan collection routes, track trucks and see which areas were missed, so the city stays clean.</p><ul><li>Route planning for trucks</li><li>Live collection tracking</li><li>Missed pickup reports</li></ul></div>
-<div class="stage shot"><img src="/projects/wasteops.jpg" alt="WasteOps demo: Smart Operations map of Hargeisa with five truck routes and numbered collection stops" loading="lazy"></div>
+<div class="stage shot"><img src="/projects/wasteops.jpg" alt="WasteOps demo: route map of Hargeisa with five trucks, route progress, and the next stop on a driver's phone" loading="lazy"></div>
 </div>
 </div></section>
 
@@ -323,16 +323,10 @@ const tabs=[...document.querySelectorAll('[role=tab]')],pill=document.getElement
 function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';pill.style.top=b.offsetTop+'px';pill.style.height=b.offsetHeight+'px'}
 let plateTimer;
 function pick(i){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;const p=document.getElementById('p'+j);p.hidden=i!==j;p.classList.remove('show')});
- const p=document.getElementById('p'+i);void p.offsetWidth;p.classList.add('show');movePill(tabs[i]);if(i===1)runPlate()}
+ const p=document.getElementById('p'+i);void p.offsetWidth;p.classList.add('show');movePill(tabs[i]);}
 tabs.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:2))%3;pick(n);tabs[n].focus()}}});
 addEventListener('resize',()=>movePill(tabs.find(b=>b.getAttribute('aria-selected')==='true')));
 requestAnimationFrame(()=>movePill(tabs[0]));document.fonts&&document.fonts.ready.then(()=>movePill(tabs.find(b=>b.getAttribute('aria-selected')==='true')));
-/* plate scan */
-const plate=document.getElementById('plate'),beam=document.getElementById('beam'),read=document.getElementById('read');
-const TXT='SL 4827 HG';
-plate.insertAdjacentHTML('beforeend',[...TXT].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join(''));
-function runPlate(){clearInterval(plateTimer);const ch=[...plate.querySelectorAll('.ch')];ch.forEach(c=>c.classList.remove('on'));read.textContent='Reading plate';let k=0;
- plateTimer=setInterval(()=>{if(k<ch.length){ch[k].classList.add('on');beam.style.left=(ch[k].offsetLeft+ch[k].offsetWidth)+'px';k++}else{clearInterval(plateTimer);read.innerHTML='Read <b>SL 4827 HG</b> at 98% confidence, no alerts';setTimeout(()=>{if(!document.getElementById('p1').hidden)runPlate()},3200)}},140)}
 /* count up */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,to=+el.dataset.to,t0=performance.now();
  const step=t=>{const q=Math.min(1,(t-t0)/1400),v=1-Math.pow(1-q,3);el.textContent=Math.round(to*v);if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
