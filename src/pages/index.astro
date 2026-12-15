@@ -57,7 +57,7 @@ import HowScenes from '../components/HowScenes.astro';
 <section id="projects"><div class="wrap">
 <div class="intro2"><h2>What we're building now.</h2><p>Three projects in progress, each started as a demo for the client.</p></div>
 <div class="tabs" role="tablist" id="tabs"><span class="pill" id="pill"></span>
-<button role="tab" aria-selected="true" aria-controls="p0" id="t0">E-business Licensing</button>
+<button role="tab" aria-selected="true" aria-controls="p0" id="t0"><span class="dsk">E-business </span>Licensing</button>
 <button role="tab" aria-selected="false" aria-controls="p1" id="t1">ANPR</button>
 <button role="tab" aria-selected="false" aria-controls="p2" id="t2">WasteOps</button></div>
 
@@ -127,7 +127,7 @@ import HowScenes from '../components/HowScenes.astro';
 .lmark{width:84px;height:88px}
 #hero{position:relative;height:100svh;min-height:620px;overflow:hidden;margin-top:-65px}
 .hmedia{position:absolute;inset:0;overflow:hidden}
-.hbox{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*16/9));aspect-ratio:16/9;translate:-50% -50%;will-change:transform}
+.hbox{--hw:max(100vw,calc(max(100svh,620px)*16/9));position:absolute;width:var(--hw);aspect-ratio:16/9;left:calc(50% - var(--hw)/2);top:calc(50% - var(--hw)*9/32);will-change:transform}
 .hbox img,.hbox .hhud{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pulse{animation:pls 1.6s linear infinite}@keyframes pls{to{stroke-dashoffset:-300}}
 .ret{transform-origin:456px 299px;transform-box:view-box;animation:retp 2.4s ease-in-out infinite}
@@ -152,7 +152,7 @@ import HowScenes from '../components/HowScenes.astro';
 @keyframes mq{to{transform:translateX(-50%)}}
 .scrub .sw{opacity:.14;transition:opacity .2s}
 
-@media(max-width:700px){.hbox{top:34%;translate:calc(-50% - 90px) -50%}.htop{top:76px;font-size:10px}.hcopy{bottom:96px}.hshade{background:linear-gradient(0deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.6) 55%,rgba(11,13,16,.2) 100%)}}
+@media(max-width:700px){.hbox{top:calc(29% - var(--hw)*9/32);left:calc(50% - var(--hw)/2 - 90px)}.htop{top:76px;font-size:10px}.hcopy{bottom:96px}.hshade{background:linear-gradient(0deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.6) 55%,rgba(11,13,16,.2) 100%)}}
 @media(prefers-reduced-motion:reduce){#loader{display:none}.mq{animation:none}}
 @keyframes bl{50%{opacity:.2}}
 /* labels */
@@ -226,10 +226,16 @@ h2{font-size:clamp(32px,4.4vw,56px)}
 @media(max-width:900px){
  .secgrid{grid-template-columns:1fr;gap:0;margin-top:40px}
  .viscol{display:contents}
- .secvis{grid-column:1;grid-row:1;align-self:start;position:sticky;top:72px;height:40vh;z-index:2;border-radius:18px}
- .seclist{grid-row:2}
- .sec{min-height:58vh;justify-content:flex-start;padding-top:48px}
- .sec h3{font-size:36px}.sec p{font-size:16px}
+ .secvis{display:none}
+ .seclist{grid-row:1}
+ .sec{min-height:0;opacity:1;padding:36px 0 28px;border-top:1px solid var(--bd)}
+ .sec:first-child{border-top:0}
+ .secmini{position:relative;aspect-ratio:560/440;border-radius:18px;background:linear-gradient(160deg,#171A1F,#101215 70%);border:1px solid var(--bd);overflow:hidden;margin:0 0 22px}
+ .secmini .scene{inset:3%;width:94%;height:94%}
+ .sec h3{font-size:34px}.sec p{font-size:16px}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .tabs button{padding:10px 4px;font-size:13px}
+ .dsk{display:none}
  .vcap{bottom:10px;font-size:10px}
  #how{height:320vh}
  .hw{grid-template-columns:1fr;gap:20px}
@@ -314,8 +320,10 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});ad
 /* sectors */
 {const secs=[...document.querySelectorAll('.sec')],sc=[...document.querySelectorAll('#secvis .scene')],tk=[...document.querySelectorAll('.vticks i')],cap=document.getElementById('vcap');
 const names=['Government','Private sector','NGOs and partners','Health and education'];
-const setS=i=>{secs.forEach((x,j)=>x.classList.toggle('on',j===i));sc.forEach((x,j)=>x.classList.toggle('on',j===i));tk.forEach((x,j)=>x.classList.toggle('on',j===i));cap.textContent='0'+(i+1)+' '+names[i]};
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.i)}),{rootMargin:innerWidth<900?'-62% 0px -30% 0px':'-45% 0px -45% 0px'});
+const mob=matchMedia('(max-width:900px)').matches;
+if(mob)secs.forEach((x,j)=>{const m=document.createElement('div');m.className='secmini';m.setAttribute('aria-hidden','true');const c=sc[j].cloneNode(true);c.classList.toggle('on',j===0);m.append(c);x.querySelector('.no').after(m)});
+const setS=i=>{secs.forEach((x,j)=>{x.classList.toggle('on',j===i);const c=x.querySelector('.secmini .scene');if(c&&j===i)c.classList.add('on')});sc.forEach((x,j)=>x.classList.toggle('on',j===i));tk.forEach((x,j)=>x.classList.toggle('on',j===i));cap.textContent='0'+(i+1)+' '+names[i]};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.i)}),{rootMargin:mob?'-35% 0px -45% 0px':'-45% 0px -45% 0px'});
 secs.forEach(x=>so.observe(x));
 document.querySelectorAll('.secvis,.hstage').forEach(v=>v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();v.style.setProperty('--lx',(e.clientX-r.left)+'px');v.style.setProperty('--ly',(e.clientY-r.top)+'px')}));}
 /* tabs */
@@ -396,7 +404,8 @@ else {
   // reveals
   gsap.utils.toArray('#help > .wrap > .kick, .intro2, .svc, .note, .big, .tabs, .cpanel, .fcols').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   gsap.from('.secvis', { y: 80, opacity: 0, scale: .96, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.secgrid', start: 'top 85%' } });
-  gsap.from('.panel:not([hidden]) .stage', { y: 80, rotateX: 12, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#projects .panel', start: 'top 85%' } });
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => ScrollTrigger.refresh());
   // tilt on stages
   document.querySelectorAll('.stage').forEach((st) => {
     st.style.transformStyle = 'preserve-3d';
