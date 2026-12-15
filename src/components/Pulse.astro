@@ -1,0 +1,50 @@
+<div class="pulse" aria-label="Live activity across SomCivic demos, simulated">
+  <div class="p-head"><span class="p-live"><i></i>Live pulse</span><span class="p-tag">Demo data</span></div>
+  <div class="p-count"><b id="pc">0</b><span>events across our demos today</span></div>
+  <ul class="p-feed" id="pf" aria-live="off"></ul>
+</div>
+<style is:global>
+.pulse{position:relative;border-radius:22px;border:1px solid #2C3138;background:linear-gradient(160deg,#171A1F,#0F1114);padding:22px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.8)}
+.pulse::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 100% 0%,rgba(232,199,126,.10),transparent 60%);pointer-events:none}
+.p-head{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.p-live{display:flex;align-items:center;gap:8px;color:#C4C7CB}.p-live i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:lp 1.6s infinite}
+@keyframes lp{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.p-tag{color:var(--gold);border:1px solid rgba(232,199,126,.4);border-radius:999px;padding:3px 9px}
+.p-count{display:flex;align-items:baseline;gap:12px;margin:18px 0 14px;flex-wrap:wrap}
+.p-count b{font:600 44px/1 var(--font-mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.p-count span{color:var(--mu);font-size:14px}
+.p-feed{list-style:none;margin:0;padding:0;height:208px;overflow:hidden;mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.p-feed li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #22262C;font-size:13.5px;color:#C4C7CB;animation:pin .6s var(--spring)}
+.p-feed li time{font:500 11px var(--font-mono);color:#59636E}
+.p-feed li em{font:500 10px var(--font-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid #2C3138;color:#8A9097;white-space:nowrap}
+.p-feed li em.g{color:var(--gold);border-color:rgba(232,199,126,.45)}
+.p-feed li:first-child{color:var(--ink)}
+@keyframes pin{from{opacity:0;transform:translateY(-14px)}}
+@media(max-width:700px){.p-count b{font-size:36px}.p-feed li{grid-template-columns:54px 1fr;font-size:13px}.p-feed li em{display:none}}
+</style>
+<script>
+const pc = document.getElementById('pc')!, pf = document.getElementById('pf')!;
+const D = ['26 June', 'Ahmed Dhagax', 'Ibrahim Koodbuur', 'Mohamed Mooge', 'Gacan Libaax'];
+const B = ['Corner Pharmacy', 'Seaside Café', 'City Electronics', 'Express Transport', 'Family Clinic', 'Main Street Hardware'];
+const r = (a: any[]) => a[Math.floor(Math.random() * a.length)];
+const plate = () => `SL ${1000 + Math.floor(Math.random() * 8999)} ${r(['HG', 'BR', 'BO', 'BU'])}`;
+const ev = () => r([
+  () => [`Licence approved, ${r(B)}`, 'Licensing', true],
+  () => [`New application, ${r(D)}`, 'Licensing', false],
+  () => [`Plate read ${plate()}`, 'ANPR', false],
+  () => [`Watchlist match cleared`, 'ANPR', true],
+  () => [`Stop ${10 + Math.floor(Math.random() * 40)} collected, truck ${1 + Math.floor(Math.random() * 5)}`, 'WasteOps', false],
+  () => [`Route finished, ${r(D)}`, 'WasteOps', true],
+])();
+const now = new Date(); const secs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+let n = Math.floor(secs * 0.31); const fmt = (v: number) => v.toLocaleString('en-US');
+let shown = 0, started = false;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const push = () => { const [t, tag, g] = ev(); const li = document.createElement('li'); const ts = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Mogadishu' });
+  li.innerHTML = `<time>${ts}</time><span>${t}</span><em class="${g ? 'g' : ''}">${tag}</em>`; pf.prepend(li); while (pf.children.length > 7) pf.lastChild!.remove();
+  n += 1 + Math.floor(Math.random() * 3); window.dispatchEvent(new CustomEvent('sc-tick')); };
+const roll = () => { shown += Math.ceil((n - shown) / 8); pc.textContent = fmt(shown); if (shown < n) requestAnimationFrame(roll); };
+for (let i = 0; i < 5; i++) push();
+const loop = () => { push(); roll(); setTimeout(loop, 1400 + Math.random() * 1800); };
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting && !started) { started = true; o.disconnect(); roll(); if (!reduce) setTimeout(loop, 1200); else pc.textContent = fmt(n); } }).observe(pc);
+</script>

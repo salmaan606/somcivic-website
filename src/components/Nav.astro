@@ -6,6 +6,7 @@ const links = [['What we do','/#help'],['How we work','/#how'],['Projects','/#pr
   <div class="bar">
     <a class="brand" href="/#hero" aria-label="SomCivic home"><Logo /><span class="wm"><b>Som</b><span>Civic</span></span></a>
     <nav aria-label="Main" class="links" id="links"><span class="hl" id="hl" aria-hidden="true"></span>{links.map(([t,h]) => <a href={h} data-s={h.slice(2)}>{t}</a>)}</nav>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><i></i><i></i><i></i><i></i></button>
     <a class="cta" href="/#contact"><span>Book a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
   </div>
@@ -33,6 +34,12 @@ const links = [['What we do','/#help'],['How we work','/#how'],['Projects','/#pr
 .cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring)}
 .cta:hover{box-shadow:0 0 0 6px rgba(232,199,126,.15),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(-1px)}
 .cta:hover svg{transform:translateX(3px)}
+.snd{display:flex;align-items:center;justify-content:center;gap:2.5px;width:40px;height:40px;margin-left:6px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .3s}
+.snd i{width:2.5px;height:4px;border-radius:2px;background:#8A9097;transition:background .3s,height .3s}
+.snd:hover{border-color:rgba(232,199,126,.5)}
+.snd.on i{background:var(--gold);animation:eq 1s ease-in-out infinite}
+.snd.on i:nth-child(2){animation-delay:-.3s}.snd.on i:nth-child(3){animation-delay:-.6s}.snd.on i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
 .burger{display:none;position:relative;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
 .burger i{position:absolute;left:12px;right:12px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s var(--spring),top .3s}
 .burger i:first-child{top:16px}.burger i:last-child{top:24px}
@@ -47,7 +54,7 @@ const links = [['What we do','/#help'],['How we work','/#how'],['Projects','/#pr
 .mmail{color:var(--ink)}
 .mmenu.open nav a,.mmenu.open .mfoot{opacity:1;transform:none}
 @media(max-width:860px){
- .links,.cta{display:none}.burger{display:block}
+ .links,.cta{display:none}.burger{display:block}.snd{margin-left:auto;margin-right:6px}
  .nav{top:10px;padding:0 12px}
  .bar,.nav.solid .bar{padding:6px 6px 6px 16px}
 }
@@ -66,4 +73,26 @@ links.querySelectorAll('a').forEach((a) => a.addEventListener('pointerenter', ()
 const map = new Map([...links.querySelectorAll('a')].map((a) => [a.getAttribute('data-s'), a]));
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.querySelectorAll('a').forEach((x) => x.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } }), { rootMargin: '-45% 0px -50% 0px' });
 ['help', 'how', 'projects', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+// sound
+const snd = document.getElementById('snd')!;
+let ac: AudioContext | null = null, master: GainNode, on = false;
+const build = () => {
+  ac = new AudioContext(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.7; lp.connect(master);
+  const amb = ac.createGain(); amb.gain.value = 0.05; amb.connect(lp);
+  [55, 82.4, 110.3].forEach((f, i) => { const o = ac!.createOscillator(); o.type = i === 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = i * 4; const g = ac!.createGain(); g.gain.value = i === 2 ? 0.25 : 0.5; o.connect(g).connect(amb); o.start(); });
+  const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); let l = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; l = (l + 0.02 * w) / 1.02; d[i] = l * 3.5; }
+  const nz = ac.createBufferSource(); nz.buffer = buf; nz.loop = true; const ng = ac.createGain(); ng.gain.value = 0.35; nz.connect(ng).connect(amb); nz.start();
+  const lfo = ac.createOscillator(); lfo.frequency.value = 0.07; const lg = ac.createGain(); lg.gain.value = 160; lfo.connect(lg).connect(lp.frequency); lfo.start();
+};
+const blip = (f: number, v = 0.03, dur = 0.09) => { if (!on || !ac) return; const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, ac.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.5, ac.currentTime + dur);
+  g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + dur + 0.02); };
+const setSound = (v: boolean) => { on = v; if (v && !ac) build(); ac?.resume(); master?.gain.setTargetAtTime(v ? 0.9 : 0, ac!.currentTime, 0.6);
+  snd.classList.toggle('on', v); snd.setAttribute('aria-pressed', String(v)); snd.setAttribute('aria-label', v ? 'Turn sound off' : 'Turn sound on'); try { localStorage.setItem('sc-sound', v ? '1' : '0'); } catch {} if (v) blip(660, 0.05, 0.15); };
+snd.addEventListener('click', () => setSound(!on));
+if ((() => { try { return localStorage.getItem('sc-sound') === '1'; } catch { return false; } })()) addEventListener('pointerdown', () => { if (!on) setSound(true); }, { once: true });
+document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const t = (e.target as Element).closest('a,button,.bf,.stage'); if (t && !t.contains(e.relatedTarget as Node)) blip(1320, 0.012, 0.05); });
+document.addEventListener('click', (e) => { if ((e.target as Element).closest('a,button') && e.target !== snd && !snd.contains(e.target as Node)) blip(780, 0.035, 0.1); });
+addEventListener('sc-tick', () => blip(1760, 0.008, 0.04));
 </script>
