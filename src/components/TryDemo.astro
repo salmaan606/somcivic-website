@@ -1,0 +1,120 @@
+<section id="try" class="try">
+  <div class="wrap">
+    <div class="t-head">
+      <p class="kick">Try it now</p>
+      <h2 class="split rise">Apply for a licence in ten seconds.</h2>
+      <p class="t-sub">This is what a SomCivic demo feels like. Fill it in and watch it go through. Nothing is sent anywhere; it runs in your browser.</p>
+    </div>
+    <div class="t-grid">
+      <form class="t-form" id="tform" autocomplete="off">
+        <div class="t-fh"><span class="dotg"></span>E-Licensing <em>demo</em></div>
+        <label class="fld"><span>Business name</span><input id="tname" maxlength="28" placeholder="e.g. Hodan Pharmacy" required /></label>
+        <div class="fld"><span>Category</span>
+          <div class="cats" id="tcats" role="radiogroup" aria-label="Category">
+            <button type="button" role="radio" aria-checked="true" class="on">Pharmacy</button>
+            <button type="button" role="radio" aria-checked="false">Restaurant</button>
+            <button type="button" role="radio" aria-checked="false">Retail</button>
+            <button type="button" role="radio" aria-checked="false">Transport</button>
+          </div>
+        </div>
+        <label class="fld"><span>District</span>
+          <select id="tdist"><option>26 June</option><option>Ahmed Dhagax</option><option>Ibrahim Koodbuur</option><option>Mohamed Mooge</option><option>Gacan Libaax</option></select>
+        </label>
+        <button class="btn t-go" id="tgo" type="submit"><span>Submit application</span></button>
+        <ol class="t-steps" id="tsteps" aria-live="polite"><li>Submitted</li><li>Documents checked</li><li>Fee paid</li><li>Approved</li></ol>
+      </form>
+      <div class="t-phone" aria-hidden="true">
+        <div class="ph-notch"></div>
+        <div class="lcard" id="lcard">
+          <small>BUSINESS LICENCE</small>
+          <h3 id="lname">Your business</h3>
+          <p class="lno" id="lno">LIC-0000, pending</p>
+          <div class="lrow"><span>Type</span><b id="ltype">Pharmacy</b></div>
+          <div class="lrow"><span>District</span><b id="ldist">26 June</b></div>
+          <div class="lrow"><span>Fee</span><b id="lfee">Unpaid</b></div>
+          <svg class="lqr" id="lqr" viewBox="0 0 21 21"></svg>
+          <div class="lstamp" id="lstamp">APPROVED</div>
+        </div>
+        <p class="ph-note" id="phnote">Live preview</p>
+        <button class="t-again" id="tagain" type="button">Try another</button>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.try{padding:140px 0 100px;position:relative}
+.t-head{max-width:640px}
+.t-sub{color:#A4A9AF;font-size:18px;margin:20px 0 0;max-width:52ch}
+.t-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;margin-top:56px;padding:48px;border-radius:28px;border:1px solid var(--bd);background:radial-gradient(700px 400px at 100% 0%,rgba(232,199,126,.10),transparent 60%),linear-gradient(160deg,#171A1F,#101215 70%);position:relative;overflow:hidden}
+.t-form{display:flex;flex-direction:column;gap:20px}
+.t-fh{display:flex;align-items:center;gap:10px;font:600 16px var(--font-display)}
+.t-fh em{font:500 11px var(--font-mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,199,126,.5);border-radius:999px;padding:2px 8px}
+.dotg{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld>span{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.fld input,.fld select{font:500 17px var(--font-sans);color:var(--ink);background:#0F1114;border:1px solid #2C3138;border-radius:12px;padding:14px 16px;outline:none;transition:border-color .3s,box-shadow .3s;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,#8A9097 50%),linear-gradient(135deg,#8A9097 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fld input:focus,.fld select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,199,126,.12)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{font:500 14px var(--font-sans);color:#C4C7CB;background:rgba(255,255,255,.03);border:1px solid #2C3138;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .3s var(--spring)}
+.cats button.on{background:var(--gold);border-color:var(--gold);color:#14130F}
+.t-go{align-self:flex-start;border:0;cursor:pointer;font:500 16px var(--font-sans);padding:15px 26px}
+.t-go:disabled{cursor:default}
+.t-steps{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.t-steps li{font:500 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding-top:10px;border-top:3px solid #262A30;transition:color .3s,border-color .3s}
+.t-steps li.on{color:var(--gold);border-color:var(--gold)}
+.t-phone{position:relative;justify-self:center;width:290px;height:560px;border-radius:44px;background:#0B0D10;border:8px solid #2a2f36;box-shadow:0 0 0 1px #3a3f47,0 50px 100px -20px rgba(0,0,0,.8);padding:22px 16px;display:flex;flex-direction:column;transform:rotate(3deg);transition:transform .8s var(--spring)}
+.t-phone:hover{transform:rotate(0)}
+.ph-notch{width:90px;height:22px;border-radius:12px;background:#2a2f36;margin:-8px auto 18px}
+.lcard{position:relative;background:#F1F0EC;color:#1F2227;border-radius:18px;padding:18px;transition:transform .6s var(--spring)}
+.lcard small{font:500 9.5px var(--font-mono);letter-spacing:.1em;color:#59636E}
+.lcard h3{font:700 20px/1.15 var(--font-display);letter-spacing:-.02em;margin:6px 0 2px;min-height:23px;word-break:break-word}
+.lno{font-size:11.5px;color:#59636E;margin:0 0 10px}
+.lrow{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #D9D8D2}.lrow span{color:#59636E}
+.lqr{display:block;width:96px;height:96px;margin:14px auto 0;opacity:.18;transition:opacity .6s}
+.lqr rect{fill:#1F2227}
+.lstamp{position:absolute;right:-8px;top:128px;border:3px solid #B69A60;color:#B69A60;font:800 13px var(--font-brand);letter-spacing:.04em;padding:5px 10px;border-radius:8px;background:rgba(241,240,236,.92);transform:scale(2.4) rotate(-20deg);opacity:0}
+.done .lqr{opacity:1}
+.done .lstamp{animation:stampin .55s var(--spring) forwards}
+@keyframes stampin{to{transform:scale(1) rotate(-14deg);opacity:1}}
+.done .lcard{animation:bump .5s .1s}
+@keyframes bump{40%{transform:scale(1.04)}}
+.ph-note{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);text-align:center;margin:18px 0 0}
+.t-again{margin:12px auto 0;font:500 13px var(--font-sans);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid #3A4048;border-radius:999px;padding:9px 16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.done .t-again{opacity:1;pointer-events:auto}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);pointer-events:none;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(max-width:900px){
+ .try{padding:90px 0 60px}
+ .t-sub{font-size:16px}
+ .t-grid{grid-template-columns:1fr;padding:24px 18px 32px;gap:36px;margin-top:36px}
+ .t-phone{width:260px;height:500px;transform:none}
+ .t-steps li{font-size:9px}
+}
+</style>
+<script>
+const $ = (id: string) => document.getElementById(id)!;
+const form = $('tform') as HTMLFormElement, name = $('tname') as HTMLInputElement, dist = $('tdist') as HTMLSelectElement, go = $('tgo') as HTMLButtonElement;
+const phone = document.querySelector('.t-phone') as HTMLElement, steps = [...$('tsteps').children], cats = [...$('tcats').children] as HTMLButtonElement[];
+let cat = 'Pharmacy', busy = false;
+const upd = () => { $('lname').textContent = name.value.trim() || 'Your business'; $('ldist').textContent = dist.value; $('ltype').textContent = cat; };
+name.addEventListener('input', upd); dist.addEventListener('change', upd);
+cats.forEach((b) => b.addEventListener('click', () => { cats.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); }); cat = b.textContent!; upd(); }));
+const qr = (seed: string) => { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  let o = ''; const fin = (x: number, y: number) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#F1F0EC"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+  o += fin(0, 0) + fin(14, 0) + fin(0, 14);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (rnd() < .5) o += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+  $('lqr').innerHTML = o; };
+qr('somcivic');
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sparks = () => { const r = phone.getBoundingClientRect(); for (let i = 0; i < 18; i++) { const s = document.createElement('span'); s.className = 'spark'; const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90;
+  s.style.cssText = `left:${r.width / 2}px;top:${r.height * .35}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px`; phone.appendChild(s); setTimeout(() => s.remove(), 950); } };
+form.addEventListener('submit', async (e) => { e.preventDefault(); if (busy) return; if (!name.value.trim()) { name.focus(); return; } busy = true; go.disabled = true; upd(); if (innerWidth < 900) phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const no = 'LIC-' + (2047 + Math.floor(Math.random() * 900));
+  for (let i = 0; i < steps.length; i++) { steps[i].classList.add('on'); if (i === 2) $('lfee').textContent = 'Paid'; await sleep(550); }
+  $('lno').textContent = `${no}, valid to Dec ${new Date().getFullYear() + 1}`; qr(name.value + cat + dist.value); phone.classList.add('done'); $('phnote').textContent = 'Licence issued'; sparks(); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+  (go.querySelector('span') as HTMLElement).textContent = 'Approved'; });
+$('tagain').addEventListener('click', () => { busy = false; go.disabled = false; (go.querySelector('span') as HTMLElement).textContent = 'Submit application'; phone.classList.remove('done'); steps.forEach((s) => s.classList.remove('on'));
+  $('lfee').textContent = 'Unpaid'; $('lno').textContent = 'LIC-0000, pending'; $('phnote').textContent = 'Live preview'; name.value = ''; upd(); name.focus(); });
+</script>
