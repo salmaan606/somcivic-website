@@ -11,8 +11,8 @@ import Base from '../layouts/Base.astro';
 <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C77E" stop-opacity="0"/><stop offset=".5" stop-color="#FFE7A8"/><stop offset="1" stop-color="#E8C77E" stop-opacity="0"/></linearGradient></defs>
 <g class="lights"><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.2s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.6s" begin="1.3s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.6s" begin="1.3s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="2.9s" begin="2.4s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="2.9s" begin="2.4s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="0.6s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="3.1s" begin="1.9s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="3.1s" begin="1.9s" repeatCount="indefinite"/></ellipse></g>
 <line class="pulse" x1="497" y1="62" x2="456" y2="292" stroke="url(#bm)" stroke-width="3" stroke-dasharray="40 260"/>
-<g class="ret" id="ret"><path d="M414 276h12M414 276v10M498 276h-12M498 276v10M414 322h12M414 322v-10M498 322h-12M498 322v-10" stroke="#E8C77E" stroke-width="2" fill="none"/>
-<rect x="414" y="256" width="84" height="16" fill="#0E1013" opacity=".75"/><text x="419" y="268" class="rt" id="rt">SL 4827 HG</text></g>
+<g id="ret"><g class="ret"><path d="M414 276h12M414 276v10M498 276h-12M498 276v10M414 322h12M414 322v-10M498 322h-12M498 322v-10" stroke="#E8C77E" stroke-width="2" fill="none"/>
+<rect x="414" y="256" width="84" height="16" fill="#0E1013" opacity=".75"/><text x="419" y="268" class="rt" id="rt">SL 4827 HG</text></g></g>
 </svg></div></div>
 <div class="hshade"></div><div class="grain" aria-hidden="true"></div>
 <div class="htop" aria-hidden="true"><i class="rec"></i>CAM 04 <span>HARGEISA</span> <b id="clock">00:00:00</b></div>
@@ -339,7 +339,7 @@ else {
     .from('#h1 .w > i', { yPercent: 110, rotate: 4, stagger: 0.07, duration: 1.1 }, '-=1.7')
     .from('.hk, .hsub, .hc, .htop', { y: 24, opacity: 0, stagger: 0.1, duration: 0.9 }, '-=0.9')
     .from('.marquee', { yPercent: 100, duration: 0.9 }, '-=0.8')
-    .from('#ret', { opacity: 0, scale: 1.8, transformOrigin: '456px 299px', duration: 0.6, ease: 'back.out(2)' }, '-=0.6');
+    .from('#ret', { opacity: 0, duration: 0.6 }, '-=0.6');
   // hero scroll parallax
   gsap.to('#hbox', { yPercent: -12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hcopy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true } });
