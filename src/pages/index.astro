@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectorScenes from '../components/SectorScenes.astro';
+import HowScenes from '../components/HowScenes.astro';
 ---
 <Base title="SomCivic | Systems for government and business">
 <div id="loader" aria-hidden="true"><svg viewBox="0 0 100 104" class="lmark"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg></div>
@@ -28,24 +30,29 @@ import Base from '../layouts/Base.astro';
 <section id="help"><div class="wrap">
 <p class="kick">What we do</p>
 <h2 class="lead scrub">Ministries, municipalities, companies and NGOs bring us a problem. We build the system that solves it.</h2>
-<div class="who">
-<a class="whorow" href="#how"><span class="wn">Government</span><span class="wd">Slow paperwork, lost revenue, roads and services that can't be measured.</span></a>
-<a class="whorow" href="#how"><span class="wn">Private sector</span><span class="wd">Manual processes, scattered data, operations that don't scale.</span></a>
-<a class="whorow" href="#how"><span class="wn">NGOs and partners</span><span class="wd">Programmes that need reliable data, transparent reporting and tools that reach communities.</span></a>
-<a class="whorow" href="#how"><span class="wn">Health and education</span><span class="wd">Records, registrations and services that still run on paper.</span></a>
-</div>
+<div class="secgrid">
+<div class="viscol"><div class="secvis" id="secvis"><div class="vgrid" aria-hidden="true"></div><SectorScenes /><div class="vcap" aria-hidden="true"><span id="vcap">01 Government</span><span class="vticks"><i class="on"></i><i></i><i></i><i></i></span></div></div></div>
+<div class="seclist">
+<article class="sec on" data-i="0"><span class="no">01</span><h3>Government</h3><p>Slow paperwork, lost revenue, and roads and services that can't be measured. We put licences, fees and records online so ministries and municipalities can see what is happening.</p><div class="chips"><span>Licensing</span><span>Revenue</span><span>Traffic and roads</span></div></article>
+<article class="sec" data-i="1"><span class="no">02</span><h3>Private sector</h3><p>Manual steps, scattered spreadsheets and operations that don't scale. We connect the pieces so orders, stock and invoices move on their own.</p><div class="chips"><span>Automation</span><span>Operations</span><span>Reporting</span></div></article>
+<article class="sec" data-i="2"><span class="no">03</span><h3>NGOs and partners</h3><p>Programmes that need reliable data from the field, transparent reporting for donors, and tools that reach communities.</p><div class="chips"><span>Field data</span><span>Donor reporting</span><span>Community tools</span></div></article>
+<article class="sec" data-i="3"><span class="no">04</span><h3>Health and education</h3><p>Patient records, student registrations and services that still run on paper. We make them digital, searchable and safe.</p><div class="chips"><span>Records</span><span>Registration</span><span>Scheduling</span></div></article>
+</div></div>
 <p class="svc">Custom systems, process optimisation, data and automation, and support after launch.</p>
 </div></section>
 
 <section id="how"><div class="stick hstick">
 <div class="wrap hw">
+<div class="hl">
 <p class="kick">How we work</p>
 <h2>See it working before you commit.</h2>
 <div class="track"><div class="fill" id="fill"></div>
-<div class="step" data-i="0"><span class="sn">1</span><h3>Your problem</h3><p>We sit with your team and map what is slow, costly or broken.</p></div>
+<div class="step on" data-i="0"><span class="sn">1</span><h3>Your problem</h3><p>We sit with your team and map what is slow, costly or broken.</p></div>
 <div class="step" data-i="1"><span class="sn">2</span><h3>A working demo</h3><p>We build a demo you can click, try and test with your own people.</p></div>
 <div class="step" data-i="2"><span class="sn">3</span><h3>The full system</h3><p>Only when you are happy do we build, launch and support the real thing.</p></div>
-</div></div></div></section>
+</div></div>
+<div class="hstage" id="hstage"><div class="vgrid" aria-hidden="true"></div><HowScenes /><span class="hlabel" id="hlabel">Step 1 of 3</span></div>
+</div></div></section>
 
 <section id="projects"><div class="wrap">
 <div class="intro2"><h2>What we're building now.</h2><p>Three projects in progress, each started as a demo for the client.</p></div>
@@ -72,11 +79,10 @@ import Base from '../layouts/Base.astro';
 
 <section id="map"><div class="stick">
 <div class="reveal" id="reveal">
-<svg viewBox="0 0 100 58" role="img" aria-label="Map of Somaliland with six cities lighting up">
-<defs><pattern id="d" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".28" fill="#30343B"/></pattern></defs>
-<polygon points="97.0,6.61 97.0,10.74 97.0,14.75 97.0,18.96 97.0,25.84 97.0,28.32 96.99,31.96 96.99,33.65 94.83,36.92 92.18,40.93 89.37,45.2 87.04,48.73 84.85,52.04 82.63,55.41 77.53,55.41 72.57,55.41 67.67,55.41 66.79,54.98 62.68,53.6 57.46,51.85 50.98,49.68 46.38,48.14 41.46,46.53 36.47,44.89 32.56,43.61 27.69,42.0 23.45,40.61 22.86,40.27 20.51,38.15 17.43,35.36 16.84,35.31 15.36,34.73 14.04,33.22 12.68,31.29 11.41,28.88 10.86,27.24 9.17,26.55 8.36,25.25 6.83,23.33 5.77,22.4 5.39,21.59 4.9,19.91 4.03,18.08 3.19,16.95 3.0,16.46 3.05,16.14 4.6,13.67 5.29,12.78 6.09,11.93 6.74,11.07 6.98,10.49 8.87,7.57 10.53,5.01 11.82,3.0 14.74,5.29 17.58,9.95 20.9,13.71 25.47,17.2 27.28,18.38 28.89,19.0 37.21,18.91 43.12,15.72 48.48,13.41 50.29,12.93 53.4,13.57 56.83,13.75 59.92,14.46 61.48,14.28 67.6,11.6 71.44,8.98 74.05,7.87 75.08,7.86 78.65,8.8 83.24,8.39 89.52,6.14 91.52,5.68 93.05,5.65 96.47,6.66 97.0,6.61" fill="url(#d)"/>
-<g id="cities"></g></svg>
 <div class="maptitle" id="mtitle"><h2>Working across Somaliland.</h2><p>Each city lights up as a project reaches it.</p></div>
+<svg viewBox="0 0 100 58" role="img" aria-label="Map of Somaliland with six cities lighting up">
+<polygon id="shape" fill="rgba(232,199,126,.025)" stroke="rgba(232,199,126,.22)" stroke-width=".12" stroke-linejoin="round" points="97.0,6.61 97.0,10.74 97.0,14.75 97.0,18.96 97.0,25.84 97.0,28.32 96.99,31.96 96.99,33.65 94.83,36.92 92.18,40.93 89.37,45.2 87.04,48.73 84.85,52.04 82.63,55.41 77.53,55.41 72.57,55.41 67.67,55.41 66.79,54.98 62.68,53.6 57.46,51.85 50.98,49.68 46.38,48.14 41.46,46.53 36.47,44.89 32.56,43.61 27.69,42.0 23.45,40.61 22.86,40.27 20.51,38.15 17.43,35.36 16.84,35.31 15.36,34.73 14.04,33.22 12.68,31.29 11.41,28.88 10.86,27.24 9.17,26.55 8.36,25.25 6.83,23.33 5.77,22.4 5.39,21.59 4.9,19.91 4.03,18.08 3.19,16.95 3.0,16.46 3.05,16.14 4.6,13.67 5.29,12.78 6.09,11.93 6.74,11.07 6.98,10.49 8.87,7.57 10.53,5.01 11.82,3.0 14.74,5.29 17.58,9.95 20.9,13.71 25.47,17.2 27.28,18.38 28.89,19.0 37.21,18.91 43.12,15.72 48.48,13.41 50.29,12.93 53.4,13.57 56.83,13.75 59.92,14.46 61.48,14.28 67.6,11.6 71.44,8.98 74.05,7.87 75.08,7.86 78.65,8.8 83.24,8.39 89.52,6.14 91.52,5.68 93.05,5.65 96.47,6.66 97.0,6.61"/>
+<g id="mdots"></g><g id="arcs"></g><g id="cities"></g></svg>
 </div></div></section>
 
 <section id="numbers"><div class="wrap">
@@ -87,43 +93,19 @@ import Base from '../layouts/Base.astro';
 
 </Base>
 <style is:global>
-/* intro */
-#intro{height:100vh;min-height:560px;display:grid;place-items:center;position:relative;overflow:hidden}
-.intro-in{display:flex;flex-direction:column;align-items:center;gap:28px;will-change:transform,opacity}
-.mark polygon{opacity:0;animation:piece .7s var(--spring) forwards}
-.mark polygon:nth-child(1){--dx:0;--dy:-30px;animation-delay:.1s}
-.mark polygon:nth-child(2){--dx:-30px;--dy:0;animation-delay:.3s}
-.mark polygon:nth-child(3){--dx:-30px;--dy:20px;animation-delay:.5s}
-.mark polygon:nth-child(4){--dx:30px;--dy:10px;animation-delay:.7s}
-@keyframes piece{from{opacity:0;transform:translate(var(--dx),var(--dy))}to{opacity:1;transform:none}}
-.word{font:clamp(64px,17vw,250px)/.9 Montserrat,sans-serif;letter-spacing:-.045em;display:flex;overflow:hidden;padding-bottom:.05em}
-.word i{font-style:normal;display:inline-block;transform:translateY(105%);animation:up .9s var(--spring) forwards}
-.word i.b{font-weight:800}.word i.l{font-weight:300}
-@keyframes up{to{transform:none}}
-.scrollhint{position:absolute;bottom:28px;color:var(--mu);font-size:14px;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-/* grow hero */
-#grow{height:260vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
-.frame{position:relative;width:var(--w,56%);height:var(--h,58vh);border-radius:var(--r,20px);overflow:hidden;background:#07080A}
-.frame svg,.frame .heroimg{position:absolute;inset:0;width:100%;height:100%}.frame .heroimg{object-fit:cover;object-position:60% 50%}
-.frame h1{position:absolute;left:5vw;bottom:9vh;margin:0;max-width:11ch;font:800 clamp(40px,7vw,104px)/.95 Montserrat,sans-serif;letter-spacing:-.03em;opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * 40px))}
-.frame h1 em{font-style:normal;color:var(--gold)}
-.scan{animation:sweep 2.6s ease-in-out infinite}
-@keyframes sweep{0%,100%{transform:translateX(0)}50%{transform:translateX(70px)}}
-.blink{animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:.2}}
 /* products */
 #products{padding:140px 0 120px}
 .intro2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 .intro2 p{color:var(--mu);max-width:44ch;margin:0;font-size:18px}
 .tabs{position:relative;display:inline-flex;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:5px}
-.tabs button{position:relative;z-index:1;font:600 15px "Public Sans",sans-serif;color:var(--mu);background:none;border:0;padding:12px 22px;border-radius:999px;cursor:pointer;transition:color .3s;min-height:44px}
+.tabs button{position:relative;z-index:1;font:600 15px var(--font-sans);color:var(--mu);background:none;border:0;padding:12px 22px;border-radius:999px;cursor:pointer;transition:color .3s;min-height:44px}
 .tabs button[aria-selected=true]{color:#14130F}
 .tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pill{position:absolute;top:5px;height:calc(100% - 10px);background:var(--gold);border-radius:999px;transition:left .55s var(--spring),width .55s var(--spring)}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;margin-top:40px}
 .panel[hidden]{display:none}
-.panel .txt h3{font:700 32px/1.1 Montserrat,sans-serif;margin:0 0 16px}
+.panel .txt h3{font:600 32px/1.1 var(--font-display);margin:0 0 16px}
 .panel .txt p{color:#C4C7CB;font-size:18px;margin:0 0 20px}
 .panel .txt ul{margin:0;padding:0;list-style:none;color:var(--mu)}
 .panel .txt li{padding:10px 0;border-top:1px solid var(--bd)}
@@ -132,32 +114,14 @@ import Base from '../layouts/Base.astro';
 .panel.show .txt{animation:fade .5s ease}
 @keyframes pop{from{transform:scale(.9) translateY(30px);opacity:0}}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}}
-.soon{display:inline-block;font:500 12px "IBM Plex Mono",monospace;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin-bottom:16px}
-/* licence stage */
-.lic{width:62%;background:#F1F0EC;color:#1F2227;border-radius:10px;padding:26px;position:relative;transform:rotate(-3deg);transition:transform .6s var(--spring);box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.stage:hover .lic{transform:rotate(0) scale(1.04)}
-.lic small{font:500 11px "IBM Plex Mono",monospace;color:#59636E}
-.lic b{display:block;font:700 22px Montserrat,sans-serif;margin:6px 0 14px}
-.lic .ln{height:8px;background:#D9D8D2;border-radius:4px;margin:8px 0}
-.stamp{position:absolute;right:-18px;bottom:-18px;width:108px;height:108px;border-radius:50%;border:4px solid var(--gold);color:#B69A60;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;background:rgba(241,240,236,.9);transform:scale(2.4) rotate(-20deg);opacity:0}
-.panel.show .stamp{animation:stamp .5s .6s var(--spring) forwards}
-@keyframes stamp{to{transform:scale(1) rotate(-12deg);opacity:1}}
+.soon{display:inline-block;font:500 12px var(--font-mono);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin-bottom:16px}
 /* plate stage */
-.plate{font:700 clamp(30px,4.4vw,56px) "IBM Plex Mono",monospace;background:#F1F0EC;color:#14130F;padding:14px 26px;border-radius:10px;border:4px solid #14130F;outline:3px solid #F1F0EC;position:relative;letter-spacing:.06em}
+.plate{font:600 clamp(30px,4.4vw,56px) var(--font-mono);background:#F1F0EC;color:#14130F;padding:14px 26px;border-radius:10px;border:4px solid #14130F;outline:3px solid #F1F0EC;position:relative;letter-spacing:.06em}
 .plate .ch{opacity:.15;transition:opacity .2s,color .2s}
 .plate .ch.on{opacity:1}
 .beam{position:absolute;top:-14px;bottom:-14px;width:3px;background:var(--gold);box-shadow:0 0 18px var(--gold);left:0}
-.read{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 13px "IBM Plex Mono",monospace;color:var(--mu)}
+.read{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 13px var(--font-mono);color:var(--mu)}
 .read b{color:var(--gold);font-weight:500}
-/* route stage */
-.route{width:88%}
-.route path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
-.panel.show .route path{animation:draw 2.4s .3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.route .bin{opacity:.35;transition:opacity .3s}
-.panel.show .route .bin{animation:binon .3s forwards}
-@keyframes binon{to{opacity:1}}
-
 /* hero v2 */
 #loader{position:fixed;inset:0;z-index:100;background:#0B0D10;display:grid;place-items:center}
 .lmark{width:84px;height:88px}
@@ -168,15 +132,15 @@ import Base from '../layouts/Base.astro';
 .pulse{animation:pls 1.6s linear infinite}@keyframes pls{to{stroke-dashoffset:-300}}
 .ret{transform-origin:456px 299px;transform-box:view-box;animation:retp 2.4s ease-in-out infinite}
 @keyframes retp{50%{transform:scale(1.06)}}
-.rt{font:500 10px "IBM Plex Mono",monospace;fill:#E8C77E;letter-spacing:.08em}
+.rt{font:500 10px var(--font-mono);fill:#E8C77E;letter-spacing:.08em}
 .hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,16,.92) 0%,rgba(11,13,16,.55) 38%,rgba(11,13,16,0) 65%),linear-gradient(0deg,#0E1013 0%,rgba(14,16,19,0) 30%)}
 .grain{position:absolute;inset:-50%;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(4) infinite}
 @keyframes gr{25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-4%)}}
-.htop{position:absolute;top:84px;right:4vw;display:flex;align-items:center;gap:10px;font:500 12px "IBM Plex Mono",monospace;color:#C4C7CB;letter-spacing:.1em}
+.htop{position:absolute;top:84px;right:4vw;display:flex;align-items:center;gap:10px;font:500 12px var(--font-mono);color:#C4C7CB;letter-spacing:.1em}
 .htop span{color:var(--mu)}.htop b{color:var(--gold);font-weight:500}
 .rec{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:bl 1.2s steps(2) infinite}
 .hcopy{position:absolute;left:5vw;right:5vw;bottom:120px;max-width:760px}
-#hero h1{font:800 clamp(48px,8.4vw,124px)/.92 var(--font-display);letter-spacing:-.04em;margin:0}
+#hero h1{font:600 clamp(48px,8.4vw,124px)/.92 var(--font-display);letter-spacing:-.04em;margin:0}
 #hero h1 em{font-style:normal;color:var(--gold)}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit}
 .hsub{color:#C4C7CB;font-size:clamp(16px,1.4vw,19px);max-width:46ch;margin:22px 0 30px}
@@ -187,33 +151,95 @@ import Base from '../layouts/Base.astro';
 .mq-hex{width:14px;height:15px;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 .scrub .sw{opacity:.14;transition:opacity .2s}
-.whorow,.step,.intro2,.kick,.svc{will-change:transform}
+
 @media(max-width:700px){.hbox{top:34%;translate:calc(-50% - 90px) -50%}.htop{top:76px;font-size:10px}.hcopy{bottom:96px}.hshade{background:linear-gradient(0deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.6) 55%,rgba(11,13,16,.2) 100%)}}
 @media(prefers-reduced-motion:reduce){#loader{display:none}.mq{animation:none}}
-/* who + how */
-#help{padding:140px 0 60px}
-.kick{font:600 15px "Public Sans",sans-serif;color:var(--gold);margin:0 0 18px}
-.lead{max-width:22ch}
-.who{margin-top:56px;border-top:1px solid var(--bd)}
-.whorow{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--bd);transition:padding .5s var(--spring)}
-.whorow:hover{padding-left:18px}
-.wn{font:700 clamp(36px,6vw,80px)/1 Montserrat,sans-serif;letter-spacing:-.03em;flex:0 0 auto;transition:color .3s}
-.whorow:hover .wn{color:var(--gold)}
-.wd{color:var(--mu);font-size:18px;max-width:40ch}
-.svc{color:#C4C7CB;font-size:18px;margin:32px 0 0}
-#how{height:260vh;position:relative}
-.hw{width:100%}
-.track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px;padding-top:40px}
-.track::before,.fill{content:"";position:absolute;top:0;left:0;height:3px;background:var(--bd);width:100%}
-.fill{background:var(--gold);width:var(--f,0%);box-shadow:0 0 14px var(--gold)}
-.step{opacity:.3;transform:translateY(24px);transition:opacity .5s,transform .7s var(--spring)}
-.step.on{opacity:1;transform:none}
-.sn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);font:700 18px Montserrat,sans-serif;margin-bottom:18px;transition:.4s}
-.step.on .sn{background:var(--gold);border-color:var(--gold);color:#14130F}
-.step h3{font:700 26px/1.15 Montserrat,sans-serif;margin:0 0 10px}
-.step p{color:var(--mu);margin:0;font-size:17px}
-.step[data-i="1"] h3{color:var(--gold)}
-@media(max-width:800px){.track{grid-template-columns:1fr;gap:20px}}
+@keyframes bl{50%{opacity:.2}}
+/* labels */
+.kick{display:flex;align-items:center;gap:10px;font:500 12px var(--font-mono);text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin:0 0 22px}
+.kick::before{content:"";width:9px;height:10px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+/* who */
+#help{padding:150px 0 60px;position:relative}
+.lead{max-width:24ch;font-size:clamp(30px,4vw,52px);line-height:1.08}
+.secgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;margin-top:80px}
+.viscol{grid-column:2;grid-row:1}
+.seclist{grid-column:1;grid-row:1}
+.secvis{position:sticky;top:max(90px,calc(50vh - 290px));height:min(580px,calc(100vh - 140px));border-radius:24px;background:linear-gradient(160deg,#171A1F,#101215 70%);border:1px solid var(--bd);overflow:hidden;box-shadow:0 40px 120px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.secvis::after,.hstage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(600px circle at var(--lx,80%) var(--ly,0%),rgba(232,199,126,.10),transparent 45%)}
+.vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
+.scene{position:absolute;inset:6% 5% 12%;width:90%;height:82%;opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px);transition:opacity .6s,transform .9s var(--spring),filter .6s;pointer-events:none}
+.scene.on{opacity:1;transform:none;filter:none}
+.vcap{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font:500 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.vticks{display:flex;gap:6px}.vticks i{width:18px;height:3px;border-radius:2px;background:#2C3138;transition:background .4s,width .5s var(--spring)}.vticks i.on{background:var(--gold);width:34px}
+.sec{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity .6s}
+.sec.on{opacity:1}
+.sec .no{font:500 13px var(--font-mono);color:var(--gold);letter-spacing:.1em;margin-bottom:18px}
+.sec h3{font-size:clamp(38px,4.6vw,64px);font-weight:600;letter-spacing:-.035em;margin-bottom:20px}
+.sec p{color:#A4A9AF;font-size:18px;max-width:40ch;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;color:#C4C7CB;padding:7px 14px;border-radius:999px;border:1px solid #2C3138;background:rgba(255,255,255,.02)}
+.sec.on .chips span{border-color:#3A4048}
+.svc{color:#C4C7CB;font-size:18px;margin:48px 0 0}
+/* scenes */
+.scene text{font-family:var(--font-sans)}
+.scene .m{font:500 10px var(--font-mono);letter-spacing:.12em;fill:#8A9097}
+.scene .t{font:600 18px var(--font-sans);fill:#F1F0EC;letter-spacing:-.01em}
+.scene .s{font:400 13px var(--font-sans);fill:#C4C7CB}
+.scene .card{fill:#171A1F;stroke:#2C3138}
+.scene .card.hi{fill:#1A1E23;stroke:#3A4048}
+.scene .paper{fill:#1C2025;stroke:#3A4048}.scene .paper.top{fill:#22272D;stroke:#59636E}
+.scene .ln{fill:none;stroke:#2C3138;stroke-width:1.5}.scene .ln.thin{stroke-width:1}.scene .ln.dash{stroke-dasharray:4 6}
+.scene .bar{fill:#262A30}
+.scene .fillbar{fill:#E8C77E;transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--spring) calc(var(--d,0)*1s)}
+.scene .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--spring) calc(var(--d,0)*1s)}
+.scene .pop{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.8);transition:opacity .4s calc(var(--d,0)*1s),transform .7s var(--spring) calc(var(--d,0)*1s)}
+.scene .draw{fill:none;stroke:#8A9097;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease calc(var(--d,0)*1s)}
+.scene .draw.gold{stroke:#E8C77E;stroke-width:2.5}
+.scene .draw.solid{stroke-width:3}
+.scene.on .fillbar{transform:scaleX(1)}.scene.on .grow{transform:scaleY(1)}.scene.on .pop{opacity:1;transform:none}.scene.on .draw{stroke-dashoffset:0}
+.scene .flow{fill:none;stroke:#E8C77E;stroke-width:2;stroke-dasharray:3 7;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.scene .float1{animation:fl 7s ease-in-out infinite}.scene .float2{animation:fl 8s ease-in-out -3s infinite}.scene .float3{animation:fl 6s ease-in-out -1s infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.scene .blinkdot{animation:bl 1.4s steps(2) infinite}
+.scene .spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.scene .ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}@keyframes ping{to{transform:scale(3.4);opacity:0}}
+.scene .btnpulse{animation:bp 4.5s ease infinite}@keyframes bp{0%,74%,100%{opacity:1}78%{opacity:.6}}
+.scene .hand{font:500 20px "Caveat","Segoe Print",cursive;fill:#C4C7CB}.scene .hand.sm{font-size:18px}
+/* how */
+#how{height:300vh;position:relative}
+#how .stick{background:radial-gradient(1000px 600px at 85% 50%,rgba(232,199,126,.05),transparent 60%)}
+.hw{width:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.track{position:relative;margin-top:44px;padding-left:44px;display:grid;gap:30px}
+.track::before,.fill{content:"";position:absolute;left:11px;top:6px;width:2px;height:calc(100% - 12px);background:var(--bd)}
+.fill{background:var(--gold);height:calc((100% - 12px) * var(--f,0) / 100);box-shadow:0 0 14px var(--gold)}
+.step{position:relative;opacity:.35;transition:opacity .5s}
+.step.on{opacity:1}
+.sn{position:absolute;left:-44px;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid #3A4048;font:500 11px var(--font-mono);transition:.4s}
+.step.on .sn{background:var(--gold);border-color:var(--gold);color:#14130F;box-shadow:0 0 0 6px rgba(232,199,126,.12)}
+.step h3{font-size:24px;letter-spacing:-.03em;margin:0 0 8px}
+.step p{color:#A4A9AF;margin:0;font-size:16px;max-width:36ch}
+.hstage{position:relative;aspect-ratio:560/470;max-height:72vh;border-radius:24px;background:linear-gradient(160deg,#171A1F,#101215 70%);border:1px solid var(--bd);overflow:hidden;box-shadow:0 40px 120px -40px rgba(0,0,0,.8)}
+.hstage .scene{inset:4% 3% 9%;width:94%;height:87%}
+.hlabel{position:absolute;left:22px;bottom:16px;font:500 11px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+@media(max-width:900px){
+ .secgrid{grid-template-columns:1fr;gap:0;margin-top:40px}
+ .viscol{display:contents}
+ .secvis{grid-column:1;grid-row:1;align-self:start;position:sticky;top:72px;height:40vh;z-index:2;border-radius:18px}
+ .seclist{grid-row:2}
+ .sec{min-height:58vh;justify-content:flex-start;padding-top:48px}
+ .sec h3{font-size:36px}.sec p{font-size:16px}
+ .vcap{bottom:10px;font-size:10px}
+ #how{height:320vh}
+ .hw{grid-template-columns:1fr;gap:20px}
+ .hl h2{font-size:28px}.hl .kick{margin-bottom:10px}
+ .hstage{grid-row:1;max-height:36vh;width:100%;margin-top:40px}
+ .track{margin-top:18px;gap:14px}
+ .step p{font-size:14px;max-height:0;overflow:hidden;transition:max-height .5s}
+ .step.on p{max-height:80px}
+ .step h3{font-size:19px;margin-bottom:4px}
+}
 .stage.shot{display:block}
 .stage.shot img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;display:block;transform-origin:45% 55%;transition:transform 1.2s var(--spring)}
 .panel.show .stage.shot img{animation:kb 14s ease-in-out infinite alternate}
@@ -227,30 +253,34 @@ import Base from '../layouts/Base.astro';
 /* map reveal */
 #map{height:240vh;position:relative}
 #map .stick{background:#07080A}
-.reveal{position:absolute;inset:0;clip-path:circle(var(--c,0%) at 50% 55%);background:radial-gradient(circle at 50% 55%,#1C2025,#0E1013 70%);display:grid;place-items:center}
-.reveal svg{width:min(92vw,1100px);height:auto}
-.city circle.dot{fill:#59636E;transition:fill .4s,r .4s var(--spring)}
-.city.lit circle.dot{fill:var(--gold);r:1.5}
-.city circle.ring{fill:none;stroke:var(--gold);stroke-width:.25;opacity:0}
-.city.lit circle.ring{animation:ring 2s ease-out infinite}
-@keyframes ring{from{r:1.5;opacity:.9}to{r:6;opacity:0}}
-.city text{font:500 2.2px "IBM Plex Mono",monospace;fill:var(--mu);transition:fill .4s}
+.reveal{position:absolute;inset:0;clip-path:circle(var(--c,0%) at 50% 55%);background:radial-gradient(ellipse at 50% 60%,#171A1F,#0B0D10 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding-top:64px}
+.reveal::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 55%,#000 20%,transparent 70%)}
+.reveal svg{position:relative;width:min(90vw,1080px,calc((100vh - 260px)*1.72));height:auto;overflow:visible}
+#mdots circle{fill:#3A4048;transition:fill .8s}
+#mdots.lit circle.nr{fill:#8A7A52}
+#arcs path{fill:none;stroke:var(--gold);stroke-width:.14;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7;transition:stroke-dashoffset 1.4s ease}
+#arcs path.on{stroke-dashoffset:0}
+.city circle.dot{fill:#59636E;transition:fill .4s}
+.city.lit circle.dot{fill:var(--gold)}
+.city circle.ring{fill:none;stroke:var(--gold);stroke-width:.15;opacity:0}
+.city.lit circle.ring{animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{r:.8;opacity:.9}to{r:4;opacity:0}}
+.city .lab{opacity:.35;transition:opacity .5s}
+.city.lit .lab{opacity:1}
+.city .lab rect{fill:rgba(14,16,19,.85);stroke:#2C3138;stroke-width:.08}
+.city text{font:500 1.5px var(--font-sans);fill:#C4C7CB;letter-spacing:.01em}
 .city.lit text{fill:var(--ink)}
-.maptitle{position:absolute;top:13vh;left:0;right:0;text-align:center;opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0))*30px))}
+.city tspan{fill:var(--gold);font:500 1.1px var(--font-mono);letter-spacing:.1em}
+.maptitle{position:relative;text-align:center;opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0))*30px))}
 .maptitle p{color:var(--mu);margin:10px 0 0}
+@media(max-width:700px){.reveal svg{width:100vw}.city text{font-size:2.7px}.city tspan{font-size:1.9px}#arcs path{stroke-width:.22}}
 /* numbers */
 #numbers{padding:140px 0}
-.big{font:700 clamp(30px,4.6vw,60px)/1.2 Montserrat,sans-serif;letter-spacing:-.02em;max-width:22ch;margin:0}
+.big{font:600 clamp(30px,4.6vw,60px)/1.2 var(--font-display);letter-spacing:-.02em;max-width:22ch;margin:0}
 .big .n{color:var(--gold);font-variant-numeric:tabular-nums}
 .note{color:var(--mu);font-size:14px;margin-top:20px}
-/* footer */
-footer{border-top:1px solid var(--bd);padding:100px 0 0;overflow:hidden}
-.fcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-.fcta .cta{padding:16px 26px;font-size:17px}
-.fword{font:800 21vw/.8 Montserrat,sans-serif;letter-spacing:-.05em;color:var(--s2);margin-top:80px;white-space:nowrap;text-align:center}
-.fword span{font-weight:300}
-@media(max-width:800px){.links{display:none}.panel{grid-template-columns:1fr}.frame h1{bottom:6vh}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.word i{transform:none}.mark polygon{opacity:1}.stamp{opacity:1;transform:rotate(-12deg)}}
+@media(max-width:800px){.panel{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.scene .fillbar,.scene .grow,.scene .pop{transform:none!important;opacity:1!important}.scene .draw{stroke-dashoffset:0!important}}
 
 </style>
 <script is:inline>
@@ -258,19 +288,36 @@ footer{border-top:1px solid var(--bd);padding:100px 0 0;overflow:hidden}
 {
 const C=[["Hargeisa", 24.0, 32.03], ["Berbera", 38.22, 18.86], ["Borama", 10.83, 26.34], ["Burao", 46.0, 32.62], ["Erigavo", 73.53, 16.16], ["Las Anod", 73.38, 48.19]];
 const g=document.getElementById('cities');
-g.innerHTML=C.map(([n,x,y])=>`<g class="city"><circle class="ring" cx="${x}" cy="${y}" r="1.5"/><circle class="dot" cx="${x}" cy="${y}" r="1"/><text x="${x+2.2}" y="${y+.8}">${n}</text></g>`).join('');
+const H=C[0];
+g.innerHTML=C.map(([n,x,y],i)=>`<g class="city${i===0?' hq':''}"><circle class="ring" cx="${x}" cy="${y}" r=".8"/><circle class="dot" cx="${x}" cy="${y}" r=".55"/><g class="lab" transform="translate(${x+1.6} ${y-1.4})"><rect x="0" y="-1.75" width="${n.length*1.02+(i===0?4.6:1.8)}" height="2.9" rx="1.45"/><text x=".9" y=".66">${n}${i===0?'<tspan dx=".8">HQ</tspan>':''}</text></g></g>`).join('');
+document.getElementById('arcs').innerHTML=C.slice(1).map(([n,x,y])=>{const mx=(H[1]+x)/2,my=Math.min(H[2],y)-6;return `<path pathLength="1" d="M${H[1]} ${H[2]} Q${mx} ${my} ${x} ${y}"/>`}).join('');
+const arcs=[...document.querySelectorAll('#arcs path')];
+const fitLabs=()=>g.querySelectorAll('.lab').forEach(l=>{const t=l.querySelector('text'),r=l.querySelector('rect');try{const b=t.getBBox();if(b.width)r.setAttribute('width',(b.width+1.8).toFixed(2));r.setAttribute('height',(b.height+.9).toFixed(2));r.setAttribute('y',(b.y-.45).toFixed(2));r.setAttribute('rx',((b.height+.9)/2).toFixed(2))}catch(e){}});
+fitLabs();document.fonts&&document.fonts.ready.then(fitLabs);addEventListener('resize',fitLabs);
+{const sh=document.getElementById('shape'),md=document.getElementById('mdots'),sv=sh.ownerSVGElement,pt=sv.createSVGPoint();let o='';
+for(let y=3.4;y<56;y+=1.15)for(let x=3.2;x<97;x+=1.15){pt.x=x;pt.y=y;if(sh.isPointInFill(pt)){const near=C.some(c=>Math.hypot(c[1]-x,c[2]-y)<5);o+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".2"${near?' class="nr"':''}/>`}}
+md.innerHTML=o;}
 const cities=[...g.querySelectorAll('.city')];
 const map=document.getElementById('map'),reveal=document.getElementById('reveal'),mt=document.getElementById('mtitle');
 const how=document.getElementById('how'),fill=document.getElementById('fill'),steps=[...document.querySelectorAll('.step')];
+let hcur=0;const hsc=[...document.querySelectorAll('#hstage .scene')],hlab=document.getElementById('hlabel');
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 function onScroll(){
  const y=scrollY,h=innerHeight;
  
- const m=prog(map);reveal.style.setProperty('--c',Math.min(80,m*160)+'%');mt.style.setProperty('--t',Math.max(0,(m-.15)/.25).toFixed(3));
- cities.forEach((c,i)=>c.classList.toggle('lit',m>.35+i*.08));
- const hp=prog(how);fill.style.setProperty('--f',Math.min(100,hp*125)+'%');steps.forEach((s,i)=>s.classList.toggle('on',hp>i*.33));
+ const m=prog(map);reveal.style.setProperty('--c',Math.min(110,m*200)+'%');mt.style.setProperty('--t',Math.max(0,(m-.15)/.25).toFixed(3));
+ cities.forEach((c,i)=>c.classList.toggle('lit',m>.35+i*.08));arcs.forEach((a,i)=>a.classList.toggle('on',m>.43+i*.08));document.getElementById('mdots').classList.toggle('lit',m>.35);
+ const hp=prog(how);fill.style.setProperty('--f',Math.min(100,hp*125).toFixed(1));let hi=0;steps.forEach((s,i)=>{const on=i===0||hp>i*.3;s.classList.toggle('on',on);if(on)hi=i});
+ if(hi!==hcur){hcur=hi;hsc.forEach((x,j)=>x.classList.toggle('on',j===hi));hlab.textContent='Step '+(hi+1)+' of 3'}
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);onScroll();
+/* sectors */
+{const secs=[...document.querySelectorAll('.sec')],sc=[...document.querySelectorAll('#secvis .scene')],tk=[...document.querySelectorAll('.vticks i')],cap=document.getElementById('vcap');
+const names=['Government','Private sector','NGOs and partners','Health and education'];
+const setS=i=>{secs.forEach((x,j)=>x.classList.toggle('on',j===i));sc.forEach((x,j)=>x.classList.toggle('on',j===i));tk.forEach((x,j)=>x.classList.toggle('on',j===i));cap.textContent='0'+(i+1)+' '+names[i]};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.i)}),{rootMargin:innerWidth<900?'-62% 0px -30% 0px':'-45% 0px -45% 0px'});
+secs.forEach(x=>so.observe(x));
+document.querySelectorAll('.secvis,.hstage').forEach(v=>v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();v.style.setProperty('--lx',(e.clientX-r.left)+'px');v.style.setProperty('--ly',(e.clientY-r.top)+'px')}));}
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')],pill=document.getElementById('pill');
 function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';pill.style.top=b.offsetTop+'px';pill.style.height=b.offsetHeight+'px'}
@@ -347,14 +394,15 @@ else {
   gsap.to('.hcopy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true } });
   // mouse parallax
   const qx = gsap.quickTo('.hmedia', 'x', { duration: 1.2, ease: 'power3' }), qy = gsap.quickTo('.hmedia', 'y', { duration: 1.2, ease: 'power3' });
-  addEventListener('pointermove', (e) => { qx((e.clientX / innerWidth - 0.5) * -24); qy((e.clientY / innerHeight - 0.5) * -16); });
+  const root = document.documentElement;
+  addEventListener('pointermove', (e) => { root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px'); qx((e.clientX / innerWidth - 0.5) * -24); qy((e.clientY / innerHeight - 0.5) * -16); });
+  gsap.to('.amb-topo', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
   // statement scrub
   gsap.to('.scrub .sw', { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.scrub', start: 'top 80%', end: 'bottom 45%', scrub: true } });
   // reveals
-  gsap.utils.toArray('.kick:not(.hk), .intro2, .svc, .note, .big, .tabs, #numbers .wrap, footer .top').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  gsap.from('.whorow', { x: -80, opacity: 0, stagger: 0.15, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.who', start: 'top 80%' } });
+  gsap.utils.toArray('#help > .wrap > .kick, .intro2, .svc, .note, .big, .tabs, .cpanel, .fcols').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  gsap.from('.secvis', { y: 80, opacity: 0, scale: .96, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.secgrid', start: 'top 85%' } });
   gsap.from('.panel:not([hidden]) .stage', { y: 80, rotateX: 12, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#projects .panel', start: 'top 85%' } });
-  gsap.from('footer .word', { yPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: 'footer .word', start: 'top 95%' } });
   // tilt on stages
   document.querySelectorAll('.stage').forEach((st) => {
     st.style.transformStyle = 'preserve-3d';
