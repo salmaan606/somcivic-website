@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 <section id="hero">
 <div class="hmedia"><div class="hbox" id="hbox">
 <img src="/hero.jpg" alt="A Hargeisa street at night where a roadside camera reads a passing car's number plate">
-<svg class="hud" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
+<svg class="hhud" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
 <defs><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>
 <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C77E" stop-opacity="0"/><stop offset=".5" stop-color="#FFE7A8"/><stop offset="1" stop-color="#E8C77E" stop-opacity="0"/></linearGradient></defs>
 <g class="lights"><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.2s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="3.6s" begin="1.3s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="3.6s" begin="1.3s" repeatCount="indefinite"/></ellipse><ellipse rx="7" ry="2.2" fill="#ff3b30" opacity=".9" filter="url(#gl)"><animateMotion dur="2.9s" begin="2.4s" repeatCount="indefinite" path="M440 300 L330 290 L215 285"/><animate attributeName="opacity" values="0;.9;.9;0" dur="2.9s" begin="2.4s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="0.6s" repeatCount="indefinite"/></ellipse><ellipse rx="10" ry="3" fill="#fff6dc" filter="url(#gl)"><animateMotion dur="3.1s" begin="1.9s" repeatCount="indefinite" path="M205 288 L300 300 L470 330 L760 380"/><animate attributeName="opacity" values="0;1;1;0" dur="3.1s" begin="1.9s" repeatCount="indefinite"/></ellipse></g>
@@ -162,7 +162,7 @@ import Base from '../layouts/Base.astro';
 #hero{position:relative;height:100svh;min-height:620px;overflow:hidden;margin-top:-65px}
 .hmedia{position:absolute;inset:0;overflow:hidden}
 .hbox{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*16/9));aspect-ratio:16/9;translate:-50% -50%;will-change:transform}
-.hbox img,.hbox .hud{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hbox img,.hbox .hhud{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pulse{animation:pls 1.6s linear infinite}@keyframes pls{to{stroke-dashoffset:-300}}
 .ret{transform-origin:456px 299px;transform-box:view-box;animation:retp 2.4s ease-in-out infinite}
 @keyframes retp{50%{transform:scale(1.06)}}
