@@ -64,7 +64,7 @@ import Pulse from '../components/Pulse.astro';
 <button role="tab" aria-selected="false" aria-controls="p2" id="t2">WasteOps</button></div>
 
 <div class="panel show" role="tabpanel" id="p0" aria-labelledby="t0">
-<div class="txt"><span class="soon">In development</span><h3>Business licences without the queue.</h3><p>Owners apply, pay and renew online. Officers review in one place, and every licence can be checked by anyone.</p><ul><li>Online applications and renewals</li><li>Fee payment with receipts</li><li>Public licence check</li></ul></div>
+<div class="txt"><span class="soon">In development</span><h3>Business licences without the queue.</h3><p>Owners apply, pay and renew online. Officers review in one place, and every licence can be checked by anyone.</p><ul><li>Online applications and renewals</li><li>Fee payment with receipts</li><li>Public licence check</li></ul><a class="btn live" href="https://somaliland-licensing.pages.dev/login/" target="_blank" rel="noopener">Open the live demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <div class="stage shot"><img src="/projects/licensing.jpg" alt="E-business Licensing demo: officer dashboard of licence applications and an approved licence on a phone" loading="lazy"><div class="demo" aria-hidden="true">
 <span class="d-row" style="left:23.3%;top:40.8%;width:42.5%;height:5.1%"></span>
 <span class="d-toast" style="left:39%;top:9.4%"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg> LIC-2042 approved, owner notified</span>
@@ -122,6 +122,7 @@ import Pulse from '../components/Pulse.astro';
 .panel .txt p{color:#C4C7CB;font-size:18px;margin:0 0 20px}
 .panel .txt ul{margin:0;padding:0;list-style:none;color:var(--mu)}
 .panel .txt li{padding:10px 0;border-top:1px solid var(--bd)}
+.panel .txt .btn.live{display:inline-flex;align-items:center;gap:8px;margin-top:22px}
 .stage{aspect-ratio:5/4;border-radius:20px;background:var(--sf);border:1px solid var(--bd);position:relative;overflow:hidden;display:grid;place-items:center}
 .panel.show .stage{animation:pop .7s var(--spring)}
 .panel.show .txt{animation:fade .5s ease}
