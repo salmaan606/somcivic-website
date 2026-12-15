@@ -25,5 +25,25 @@ const { title = 'SomCivic', description = 'SomCivic builds systems that solve pr
   <Nav />
   <main><slot /></main>
   <Footer />
+  <div class="sprog" aria-hidden="true"></div>
+  <div class="cur" aria-hidden="true"><span>Play</span></div><div class="cdot" aria-hidden="true"></div>
+  <script>
+  const root = document.documentElement;
+  addEventListener('scroll', () => { const m = document.body.scrollHeight - innerHeight; root.style.setProperty('--sp', m > 0 ? (scrollY / m).toFixed(4) : '0'); }, { passive: true });
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) {
+    const cur = document.querySelector('.cur') as HTMLElement, dot = document.querySelector('.cdot') as HTMLElement, lab = cur.querySelector('span')!;
+    let x = -100, y = -100, cx = -100, cy = -100;
+    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; root.classList.add('hascur'); dot.style.transform = `translate(${x}px,${y}px)`; }, { passive: true });
+    document.addEventListener('pointerleave', () => root.classList.remove('hascur'));
+    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.translate = `${cx}px ${cy}px`; requestAnimationFrame(loop); }; loop();
+    addEventListener('pointerover', (e) => { const t = e.target as Element; const st = t.closest('.stage.shot'); const a = t.closest('a,button,.bf,.chips span,.secvis,.hstage');
+      cur.classList.toggle('lbl', !!st); lab.textContent = st ? (st.classList.contains('play') ? 'Playing' : 'Play') : ''; cur.classList.toggle('big', !st && !!a); });
+    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
+  }
+  addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; const t = (e.target as Element).closest('.btn,.tabs button,.chips span,.bf'); if (!t) return;
+    const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span'); s.className = 'rip';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`; t.appendChild(s); setTimeout(() => s.remove(), 650); }, { passive: true });
+  </script>
 </body>
 </html>
