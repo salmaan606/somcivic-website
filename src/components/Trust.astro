@@ -1,0 +1,56 @@
+---
+const qs = [
+  ['Who owns the system and the data?', 'You do. Your data is always yours, and on a full build you get the source code, admin access and the documentation, so you are never locked in to us.'],
+  ['Where is the data kept?', 'Where your policy says. On your own government servers, or with a cloud provider you approve. We set it up either way and show you exactly where everything lives.'],
+  ['Can we try it before a big rollout?', 'Yes, that is how we work. First a demo you can click. Then a small pilot in one office or district. Only when it works there do we roll it out wider.'],
+  ['How do payments and SMS work?', 'During the pilot we connect to Zaad, eDahab and local SMS providers, with your finance team signing off on every fee and account. In our demos these are simulated.'],
+  ['How do you keep it secure?', 'Each person only sees what their role needs. Every action is written to an audit log, nobody can approve their own work, and data is backed up every day.'],
+  ['Who trains our staff, and what happens after launch?', 'We train your officers in person in Hargeisa, in Somali and English, and leave simple written guides. After launch a support agreement covers fixes, updates and agreed response times.'],
+];
+---
+<section id="trust"><div class="wrap tgrid">
+  <div class="thead">
+    <p class="kick">Working with us</p>
+    <h2 class="split rise">The questions a ministry asks first.</h2>
+    <p class="tlead">Straight answers, before you ever sign anything.</p>
+  </div>
+  <div class="tlist">
+    {qs.map(([q, a], i) => (
+      <details class="tq" open={i === 0}>
+        <summary><span class="tn">{String(i + 1).padStart(2, '0')}</span><span class="tqt">{q}</span><i class="tx" aria-hidden="true"></i></summary>
+        <div class="ta"><p>{a}</p></div>
+      </details>
+    ))}
+  </div>
+</div></section>
+<style is:global>
+#trust{padding:140px 0 120px;position:relative}
+#trust .tgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+#trust .thead{position:sticky;top:120px}
+#trust .kick{font:500 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+#trust h2{font:600 clamp(36px,4.6vw,60px)/1.02 var(--font-display);letter-spacing:-.035em;margin:0 0 18px}
+#trust .tlead{color:var(--mu);font-size:18px;margin:0}
+#trust .tlist{border-top:1px solid var(--bd)}
+#trust .tq{border-bottom:1px solid var(--bd)}
+#trust summary{list-style:none;display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:10px;padding:26px 0;cursor:pointer;transition:color .3s}
+#trust summary::-webkit-details-marker{display:none}
+#trust .tn{font:500 13px var(--font-mono);color:var(--mu);transition:color .3s}
+#trust .tqt{font:500 clamp(18px,1.8vw,22px)/1.3 var(--font-display);letter-spacing:-.01em}
+#trust summary:hover .tqt,#trust .tq[open] .tn{color:var(--gold)}
+#trust .tx{position:relative;width:16px;height:16px;justify-self:end}
+#trust .tx::before,#trust .tx::after{content:'';position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:currentColor;transition:transform .45s var(--spring)}
+#trust .tx::after{transform:rotate(90deg)}
+#trust .tq[open] .tx::after{transform:rotate(0)}
+#trust .tq[open] .tx{color:var(--gold)}
+#trust .ta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--spring)}
+#trust .tq[open] .ta{grid-template-rows:1fr}
+#trust .ta p{overflow:hidden;margin:0;padding:0 40px 0 54px;color:#C4C7CB;font-size:17px;line-height:1.6}
+#trust .tq[open] .ta p{padding-bottom:28px}
+@media(max-width:900px){#trust{padding:80px 0 60px}#trust .tgrid{grid-template-columns:1fr;gap:36px}#trust .thead{position:static}#trust summary{grid-template-columns:34px 1fr 22px;padding:22px 0}#trust .ta p{padding:0 10px 0 44px;font-size:16px}}
+</style>
+<script>
+document.querySelectorAll('#trust .tq').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('#trust .tq').forEach(o => { if (o !== d) o.open = false; });
+  window.dispatchEvent(new Event('sc-tick'));
+}));
+</script>
