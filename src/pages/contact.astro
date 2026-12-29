@@ -121,6 +121,15 @@ function upd() {
   const w = document.getElementById('bwa') as HTMLAnchorElement | null;
   if (w && wa) w.href = `https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n\n' + t)}`;
 }
+{
+  const q = new URLSearchParams(location.search);
+  const set = (n: string, v: string | null) => { const el = f.elements.namedItem(n) as HTMLInputElement | null; if (el && v) el.value = v; };
+  set('org', q.get('org')); set('problem', q.get('problem'));
+  const need = q.get('need') || '';
+  const map: [RegExp, string][] = [[/licens|revenue/i, 'Licences and permits'], [/anpr|plate/i, 'Roads and traffic'], [/waste/i, 'City services'], [/patient|student|registry/i, 'Records and registration'], [/field/i, 'Field data and reporting']];
+  const hit = map.find(([r]) => r.test(need));
+  if (hit) f.querySelectorAll<HTMLInputElement>('input[name=need]').forEach((c) => (c.checked = c.value === hit[1]));
+}
 f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
 document.getElementById('bcopy')!.addEventListener('click', async (e) => {
   const b = e.currentTarget as HTMLButtonElement;
