@@ -56,7 +56,7 @@ const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffi
 .ct-l{position:sticky;top:120px}
 .ct-kick{font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
 .ct h1{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.045em;margin:0 0 22px}
-.ct-lead{color:#C4C7CB;font-size:18px;margin:0 0 34px}
+.ct-lead{color:var(--tx2,#C4C7CB);font-size:18px;margin:0 0 34px}
 .ct-next{list-style:none;padding:0;margin:0 0 36px;counter-reset:n}
 .ct-next li{counter-increment:n;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--bd)}
 .ct-next li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:16px;font:500 12px var(--font-mono);color:var(--gold)}
@@ -75,7 +75,7 @@ const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffi
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:9px 15px;border:1px solid var(--bd);border-radius:999px;color:#C4C7CB;font-size:15px;transition:all .3s var(--spring)}
+.chips span{display:inline-block;padding:9px 15px;border:1px solid var(--bd);border-radius:999px;color:var(--tx2,#C4C7CB);font-size:15px;transition:all .3s var(--spring)}
 .chips label:hover span{border-color:var(--mu)}
 .chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#14130F;transform:scale(1.03)}
 .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
@@ -87,7 +87,7 @@ const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffi
 .ct-brief{border:1px dashed var(--bd);border-radius:16px;padding:18px 20px;margin:6px 0 22px;background:var(--bg)}
 .bh{display:flex;justify-content:space-between;font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
 .bh b{color:var(--gold);font-weight:500}
-.ct-brief pre{margin:0;white-space:pre-wrap;font:14px/1.6 var(--font-mono);color:#C4C7CB}
+.ct-brief pre{margin:0;white-space:pre-wrap;font:14px/1.6 var(--font-mono);color:var(--tx2,#C4C7CB)}
 .ct-send{display:flex;gap:10px;flex-wrap:wrap}
 .ct-send .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:500}
 .ct-send .btn.ghost{border-color:var(--bd)}

@@ -41,22 +41,22 @@
 .sk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:center}
 .sk-kick{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
 .sk-kick i{width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
-.sk-h{font-size:clamp(36px,4.8vw,64px);letter-spacing:-.045em;margin:0 0 20px}
+.sk-h{font-size:clamp(38px,4.3vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px}
 .sk-h span{color:var(--mu)}
-.sk-lead{color:#C4C7CB;font-size:18px;margin:0 0 28px;max-width:46ch}
+.sk-lead{color:var(--tx2,#C4C7CB);font-size:18px;margin:0 0 28px;max-width:46ch}
 .sk-f{display:block;margin-bottom:14px}
 .sk-f span{display:block;font-size:14px;color:var(--mu);margin-bottom:7px}
 .sk-f input,.sk-f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(14,16,19,.7);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;resize:none;transition:border-color .3s,box-shadow .3s}
 .sk-f input:focus,.sk-f textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,199,126,.12)}
 .sk-chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 22px}
-.sk-chips button{font:inherit;font-size:13px;color:#C4C7CB;background:transparent;border:1px dashed #3A3F46;border-radius:999px;padding:7px 12px;cursor:pointer;transition:all .3s var(--spring)}
+.sk-chips button{font:inherit;font-size:13px;color:var(--tx2,#C4C7CB);background:transparent;border:1px dashed #3A3F46;border-radius:999px;padding:7px 12px;cursor:pointer;transition:all .3s var(--spring)}
 .sk-chips button:hover{border-style:solid;border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
 .sk-go{display:inline-flex;align-items:center;gap:10px;border:0;font:inherit;font-weight:500;font-size:16px;padding:15px 24px;cursor:pointer;position:relative;overflow:hidden}
 .sk-go::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:skshine 3.2s 1s infinite}
 @keyframes skshine{40%,100%{transform:translateX(120%)}}
 .sk-go[disabled]{opacity:.6;cursor:wait}
 
-.sk-stage{position:relative;border:1px solid var(--bd);border-radius:22px;background:linear-gradient(180deg,#14171B,#101215);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden;min-height:540px;display:flex;flex-direction:column}
+.sk-stage{--ink:#F1F0EC;--mu:#9AA1A8;--bd:#262A30;--sf:#15181C;--tx2:#C4C7CB;--gold:#E8C77E;color:var(--ink);position:relative;border:1px solid var(--bd);border-radius:22px;background:linear-gradient(180deg,#14171B,#101215);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden;min-height:540px;display:flex;flex-direction:column}
 .sk-stage::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
 .sk-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--bd);font:500 12px var(--font-mono);color:var(--mu);position:relative}
 .sk-bar i{width:9px;height:9px;border-radius:50%;background:#2A2E34}
@@ -86,7 +86,7 @@
 .sk-node b{display:block;font:600 15px var(--font-display);margin:6px 0 2px}
 .sk-node em{font-style:normal;font-size:12px;color:var(--mu)}
 .sk-node i{display:block;font:500 10px var(--font-mono);color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
-.sk-quote{margin-top:30px;border:1px dashed #3A3F46;border-radius:14px;padding:16px 18px;color:#C4C7CB;font-size:15px;animation:skpop .6s var(--spring) both}
+.sk-quote{margin-top:30px;border:1px dashed #3A3F46;border-radius:14px;padding:16px 18px;color:var(--tx2,#C4C7CB);font-size:15px;animation:skpop .6s var(--spring) both}
 .sk-quote span{display:block;font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
 .sk-quote mark{background:rgba(232,199,126,.18);color:var(--ink);border-radius:4px;padding:0 3px}
 .sk-note{margin-top:22px;font:500 21px/1.3 Caveat,cursive;color:#E8C77E;transform:rotate(-1.5deg);animation:skpop .6s var(--spring) both}
@@ -137,10 +137,15 @@
 
 .sk-done{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px 16px;opacity:0;transform:translateY(10px);transition:all .5s var(--spring);pointer-events:none;position:relative}
 .sk-stage[data-phase=app] .sk-done.show{opacity:1;transform:none;pointer-events:auto}
-.sk-done p{margin:0;font-size:13.5px;color:#C4C7CB;max-width:46ch}
+.sk-done p{margin:0;font-size:13.5px;color:var(--tx2,#C4C7CB);max-width:46ch}
 .sk-done div{display:flex;gap:8px;flex:none}
 .sk-done .btn{font:inherit;font-size:14px;font-weight:500;padding:10px 16px;cursor:pointer;border:1px solid transparent}
 
+.t-sand .sk-f input,.t-sand .sk-f textarea{background:#fff;border-color:#D9CFBC;color:#16140F}
+.t-sand .sk-chips button{border-color:#BFB49E;color:#3B3833}
+.t-sand .sk-chips button:hover{border-color:#16140F;color:#16140F}
+.t-sand .sk-go{background:#16140F;color:#F1F0EC}
+.t-sand .sk-stage{box-shadow:0 50px 120px rgba(60,45,20,.35)}
 @media(max-width:1000px){.sk-grid{grid-template-columns:1fr;gap:36px}#sketch{padding:90px 0 70px}}
 @media(max-width:600px){.sk-stage{min-height:0}.sk-canvas{min-height:440px;margin:12px 10px}.sk-app{grid-template-columns:1fr}.sk-side{display:none}.sk-flow{grid-template-columns:1fr 1fr}.sk-flow svg{display:none}.sk-tr{grid-template-columns:56px 1fr 74px}.sk-tr>:nth-child(3){display:none}.sk-phone{width:118px;right:8px}.sk-bar span{display:none}.sk-done{flex-direction:column;align-items:flex-start}.sk-kpi b{font-size:19px}}
 </style>
