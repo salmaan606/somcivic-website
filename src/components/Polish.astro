@@ -1,0 +1,63 @@
+<style is:global>
+#h1 .ch{display:inline-block;font-variation-settings:'wght' var(--w,600);font-weight:600;transition:font-variation-settings .35s ease,transform .35s ease;will-change:transform}
+.scr{font-variant-numeric:tabular-nums}
+</style>
+<script>
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 1. Living hero letters: weight follows the cursor
+const h1 = document.getElementById('h1');
+if (h1 && fine && !reduce) {
+  setTimeout(() => {
+    h1.querySelectorAll('.w > i').forEach((i) => {
+      if (i.children.length) return;
+      i.innerHTML = [...(i.textContent || '')].map((c) => `<span class="ch">${c}</span>`).join('');
+    });
+    const chs = [...h1.querySelectorAll<HTMLElement>('.ch')];
+    let raf = 0, mx = -9999, my = -9999;
+    const upd = () => {
+      raf = 0;
+      for (const c of chs) {
+        const r = c.getBoundingClientRect(), dx = r.left + r.width / 2 - mx, dy = r.top + r.height / 2 - my;
+        const f = Math.max(0, 1 - Math.hypot(dx, dy) / 260);
+        c.style.setProperty('--w', String(Math.round(600 - f * 310)));
+        c.style.transform = `translateY(${(-f * 6).toFixed(1)}px)`;
+      }
+    };
+    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    document.getElementById('hero')?.addEventListener('mouseleave', () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(upd); });
+  }, 2600);
+}
+
+// 2. Decode effect on small labels when they enter view
+const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+';
+function decode(el: HTMLElement) {
+  const tn = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent!.trim()) as Text | undefined;
+  if (!tn) return;
+  const final = tn.textContent!; let f = 0; const total = 22;
+  const step = () => {
+    f++;
+    tn.textContent = final.split('').map((c, i) => (c === ' ' || i < (f / total) * final.length) ? c : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+    if (f < total) requestAnimationFrame(step); else tn.textContent = final;
+  };
+  step();
+}
+if (!reduce) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { decode(e.target as HTMLElement); io.unobserve(e.target); } }), { threshold: 1 });
+  document.querySelectorAll<HTMLElement>('.kick, .sk-kick, .fx-kick, .rv-kick, .cs-kick, .sx-kick, .ct-kick, .p-tag').forEach((el) => io.observe(el));
+}
+
+// 3. Magnetic buttons
+if (fine && !reduce) {
+  document.querySelectorAll<HTMLElement>('.btn, .kbtn, .fab').forEach((b) => {
+    if (b.closest('.cmd')) return;
+    b.addEventListener('mousemove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px`;
+    });
+    b.addEventListener('mouseleave', () => { b.style.translate = ''; });
+    b.style.transition = (getComputedStyle(b).transition ? getComputedStyle(b).transition + ',' : '') + 'translate .35s cubic-bezier(.34,1.56,.64,1)';
+  });
+}
+</script>
