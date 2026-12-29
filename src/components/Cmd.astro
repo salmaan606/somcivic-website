@@ -1,0 +1,121 @@
+---
+import { PHONE, WHATSAPP, EMAIL } from '../data/contact';
+---
+<div class="cmd" id="cmd" hidden>
+  <div class="cmd-bg" data-close></div>
+  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Ask SomCivic">
+    <div class="cmd-in"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="cmd-q" placeholder="What does your office need? Try hospital, taxes, trucks…" autocomplete="off" spellcheck="false" />
+      <kbd data-close>Esc</kbd></div>
+    <div class="cmd-body">
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      <div class="cmd-ans" id="cmd-ans"></div>
+    </div>
+    <div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span class="r">SomCivic</span></div>
+  </div>
+</div>
+<script define:vars={{ PHONE, WHATSAPP, EMAIL }}>
+window.__SC_CONTACT = { PHONE, WHATSAPP, EMAIL };
+</script>
+<style is:global>
+.cmd{position:fixed;inset:0;z-index:200;display:grid;place-items:start center;padding-top:12vh}
+.cmd[hidden]{display:none}
+.cmd-bg{position:absolute;inset:0;background:rgba(6,7,9,.6);backdrop-filter:blur(6px);animation:cmdf .25s ease}
+@keyframes cmdf{from{opacity:0}}
+.cmd-box{position:relative;width:min(720px,92vw);border-radius:20px;background:rgba(21,24,28,.96);border:1px solid #2E333A;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(232,199,126,.08);overflow:hidden;animation:cmdin .35s var(--spring)}
+@keyframes cmdin{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+.cmd-in{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #262A30;color:var(--mu)}
+.cmd-in input{flex:1;font:inherit;font-size:17px;color:var(--ink);background:none;border:0;outline:0}
+.cmd kbd{font:500 11px var(--font-mono);color:var(--mu);border:1px solid #333840;border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:#1A1D22;cursor:pointer}
+.cmd-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:340px;max-height:56vh}
+.cmd-list{overflow:auto;padding:8px;border-right:1px solid #262A30}
+.cmd-g{font:500 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#5E646B;padding:10px 10px 6px}
+.cmd-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:14.5px;color:#C4C7CB;background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer}
+.cmd-it i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#1E2227;font-style:normal;font-size:13px;color:var(--gold)}
+.cmd-it.on{background:#22262C;color:var(--ink)}
+.cmd-it.on i{background:var(--gold);color:#14130F}
+.cmd-ans{padding:20px 22px;overflow:auto}
+.cmd-ans small{font:500 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cmd-ans h3{font-size:24px;margin:8px 0 10px;letter-spacing:-.02em}
+.cmd-ans p{color:#C4C7CB;font-size:14.5px;margin:0 0 14px}
+.cmd-ans ul{margin:0 0 18px;padding:0;list-style:none}
+.cmd-ans li{font-size:14px;padding:7px 0;border-top:1px solid #262A30;color:#C4C7CB}
+.cmd-ans li::before{content:'→ ';color:var(--gold)}
+.cmd-ans .b{display:flex;gap:8px;flex-wrap:wrap}
+.cmd-ans .btn{font:inherit;font-size:14px;font-weight:500;padding:9px 15px;cursor:pointer;border:1px solid transparent}
+.cmd-ans>*{animation:cmdA .35s var(--spring) both}
+.cmd-ans>*:nth-child(2){animation-delay:.04s}.cmd-ans>*:nth-child(3){animation-delay:.08s}.cmd-ans>*:nth-child(4){animation-delay:.12s}.cmd-ans>*:nth-child(5){animation-delay:.16s}
+@keyframes cmdA{from{opacity:0;transform:translateY(6px)}}
+.cmd-foot{display:flex;gap:16px;padding:10px 18px;border-top:1px solid #262A30;font-size:12px;color:#5E646B}
+.cmd-foot kbd{margin-right:3px}
+.cmd-foot .r{margin-left:auto}
+@media(max-width:700px){.cmd{padding-top:8vh}.cmd-body{grid-template-columns:1fr;max-height:70vh}.cmd-list{border-right:0;border-bottom:1px solid #262A30;max-height:30vh}.cmd-foot{display:none}}
+</style>
+<script>
+type A = { g: string; i: string; t: string; k: string; h?: string; s?: string; p?: string; li?: string[]; sketch?: string; href?: string; ext?: boolean };
+const C = (window as any).__SC_CONTACT as { PHONE: string; WHATSAPP: string; EMAIL: string };
+const items: A[] = [
+  { g: 'What we would build', i: '⌂', t: 'A ministry or municipality', k: 'ministry municipality government council revenue tax fees licence permit', h: 'Licences, fees and revenue online', p: 'Most councils lose money to cash payments and paper files. We put applications, payments and receipts online, with a full audit log.', li: ['Online licences and permits', 'Mobile money with numbered receipts', 'Revenue reports by district'], sketch: 'Business licences and fees are on paper and we cannot see who has paid.' },
+  { g: 'What we would build', i: '+', t: 'A hospital or clinic', k: 'hospital clinic health patient doctor nurse medical records', h: 'Patient records that never get lost', p: 'One record per patient, a fair queue, and reports for the ministry without extra paperwork.', li: ['Registration once, history forever', 'Queue and triage screens', 'Monthly health reports'], sketch: 'Patients wait for hours and their records get lost.' },
+  { g: 'What we would build', i: '✎', t: 'A school or university', k: 'school university student teacher exam registration education', h: 'Registration day without the queue', p: 'Parents register and pay online, schools approve places, and the ministry sees enrolment live.', li: ['Online registration', 'Fee payments by phone', 'Results and report cards'], sketch: 'Student registration and fee payments are done by hand every term.' },
+  { g: 'What we would build', i: '⛟', t: 'City cleaning and waste', k: 'waste garbage truck bins cleaning sanitation route', h: 'WasteOps', p: 'Plan routes, track trucks and see which streets were missed, every day.', li: ['Routes on drivers\' phones', 'Live truck map', 'Missed pickup reports'], sketch: 'Garbage trucks miss streets and nobody can track them.' },
+  { g: 'What we would build', i: '◎', t: 'Traffic police and roads', k: 'police traffic plate car vehicle road anpr checkpoint stolen camera', h: 'ANPR plate checks', p: 'Cameras read plates and alert officers within seconds when a vehicle of interest passes.', li: ['Plate reading day and night', 'Watchlist alerts to phones', 'Traffic counts for planning'], sketch: 'Stolen cars pass checkpoints and police can\'t check plates fast.' },
+  { g: 'What we would build', i: '◈', t: 'An NGO or donor programme', k: 'ngo donor field survey programme aid beneficiaries report data', h: 'Field data that reports itself', p: 'Field teams collect on phones, supervisors check, and donors get live dashboards instead of late spreadsheets.', li: ['Offline forms on phones', 'Review and approval', 'Donor dashboards'], sketch: 'Our field teams collect survey data on paper and donors want reports.' },
+  { g: 'What we would build', i: '▦', t: 'A company or bank', k: 'company business bank telecom stock inventory orders invoices automation', h: 'Operations that run themselves', p: 'We connect orders, stock, invoices and approvals so work moves without chasing paper.', li: ['Approvals with a full log', 'Dashboards for managers', 'Links to the tools you already use'], sketch: 'Orders, stock and invoices are tracked in spreadsheets and nothing is in one place.' },
+  { g: 'Go to', i: '▶', t: 'Open the SEBR live demo', k: 'sebr demo live licensing try', href: 'https://somaliland-licensing.pages.dev/', ext: true },
+  { g: 'Go to', i: '❖', t: 'Licensing case study', k: 'case study licensing sebr', href: '/projects/licensing' },
+  { g: 'Go to', i: '❖', t: 'ANPR case study', k: 'case study anpr plates', href: '/projects/anpr' },
+  { g: 'Go to', i: '❖', t: 'WasteOps case study', k: 'case study waste', href: '/projects/wasteops' },
+  { g: 'Go to', i: '⛨', t: 'Security and data', k: 'security data audit privacy safe', href: '/security' },
+  { g: 'Go to', i: '⤓', t: 'Capability statement (PDF)', k: 'pdf capability profile download company', href: '/somcivic-capability-statement.pdf', ext: true },
+  { g: 'Talk to us', i: '✆', t: `WhatsApp ${C.PHONE}`, k: 'whatsapp chat message phone', href: `https://wa.me/${C.WHATSAPP}`, ext: true },
+  { g: 'Talk to us', i: '☏', t: `Call ${C.PHONE}`, k: 'call phone ring', href: `tel:${C.PHONE.replace(/\s/g, '')}` },
+  { g: 'Talk to us', i: '✉', t: 'Request a demo', k: 'request demo book meeting contact email', href: '/contact' },
+];
+const box = document.getElementById('cmd')!, q = document.getElementById('cmd-q') as HTMLInputElement, list = document.getElementById('cmd-list')!, ans = document.getElementById('cmd-ans')!;
+let shown: A[] = [], sel = 0, lastFocus: Element | null = null;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+function score(a: A, s: string) { if (!s) return 1; const w = s.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const x of w) { if ((a.t + ' ' + a.k).toLowerCase().includes(x)) n += 2; else if (a.k.split(' ').some((k) => k.startsWith(x.slice(0, 3)))) n += 1; } return n; }
+function render() {
+  const s = q.value.trim();
+  shown = items.filter((a) => score(a, s) > 0);
+  if (!shown.length) shown = items.filter((a) => a.g !== 'Go to').slice(0, 7);
+  sel = Math.min(sel, shown.length - 1);
+  let g = '';
+  list.innerHTML = shown.map((a, i) => { const head = a.g !== g ? `<div class="cmd-g">${a.g}</div>` : ''; g = a.g; return `${head}<button class="cmd-it${i === sel ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === sel}"><i>${a.i}</i>${esc(a.t)}</button>`; }).join('');
+  show();
+}
+function show() {
+  const a = shown[sel]; if (!a) return;
+  list.querySelectorAll('.cmd-it').forEach((b, i) => { b.classList.toggle('on', i === sel); b.setAttribute('aria-selected', String(i === sel)); });
+  list.querySelector('.cmd-it.on')?.scrollIntoView({ block: 'nearest' });
+  if (a.h) ans.innerHTML = `<small>For ${esc(a.t.replace(/^an? /i, '').toLowerCase())}</small><h3>${esc(a.h)}</h3><p>${esc(a.p!)}</p><ul>${a.li!.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="b"><button class="btn" data-sketch>Sketch it for me</button><a class="btn ghost" href="/contact">Talk to us</a></div>`;
+  else ans.innerHTML = `<small>${esc(a.g)}</small><h3>${esc(a.t)}</h3><p>Press Enter to open.</p>`;
+  ans.querySelector('[data-sketch]')?.addEventListener('click', () => go(a));
+}
+function go(a: A) {
+  if (a.href) { close(); if (a.ext) window.open(a.href, '_blank', 'noopener'); else location.href = a.href; return; }
+  close();
+  if (!document.getElementById('sketch')) { location.href = '/#sketch'; return; }
+  const p = document.getElementById('sk-p') as HTMLTextAreaElement; p.value = a.sketch!;
+  document.getElementById('sketch')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => (document.getElementById('skf') as HTMLFormElement).requestSubmit(), 900);
+}
+function open() { lastFocus = document.activeElement; box.hidden = false; document.body.style.overflow = 'hidden'; q.value = ''; sel = 0; render(); setTimeout(() => q.focus(), 20); window.dispatchEvent(new Event('sc-tick')); }
+function close() { box.hidden = true; document.body.style.overflow = ''; (lastFocus as HTMLElement | null)?.focus?.(); }
+(window as any).scCmdOpen = open;
+addEventListener('keydown', (e) => {
+  const tag = (e.target as HTMLElement).tagName;
+  if (box.hidden) { if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey || !/INPUT|TEXTAREA|SELECT/.test(tag)) && !e.altKey) { e.preventDefault(); open(); } return; }
+  if (e.key === 'Escape') { e.preventDefault(); close(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % shown.length; show(); window.dispatchEvent(new Event('sc-tick')); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; show(); window.dispatchEvent(new Event('sc-tick')); }
+  else if (e.key === 'Enter') { e.preventDefault(); go(shown[sel]); }
+  else if (e.key === 'Tab') { e.preventDefault(); q.focus(); }
+});
+q.addEventListener('input', () => { sel = 0; render(); });
+list.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('.cmd-it') as HTMLElement | null; if (!b) return; const i = +b.dataset.i!; if (i === sel) go(shown[i]); else { sel = i; show(); } });
+list.addEventListener('mousemove', (e) => { const b = (e.target as HTMLElement).closest('.cmd-it') as HTMLElement | null; if (b && +b.dataset.i! !== sel) { sel = +b.dataset.i!; show(); } });
+box.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', open));
+</script>
