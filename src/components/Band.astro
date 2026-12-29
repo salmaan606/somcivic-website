@@ -8,7 +8,7 @@ const row = [...a, ...a, ...a];
   <div class="bd-row r2">{row.slice().reverse().map((t) => <span class="bd-t o"><Fragment set:html={hex} />{t}</span>)}</div>
 </section>
 <style is:global>
-.band{padding:90px 0;overflow:hidden;--x:0}
+.band{padding:50px 0;overflow:hidden;--x:0}
 .bd-row{display:flex;gap:0;white-space:nowrap;will-change:transform}
 .r1{transform:translateX(calc(var(--x) * -1px))}
 .r2{transform:translateX(calc(var(--x) * 1px - 60%));margin-top:6px}

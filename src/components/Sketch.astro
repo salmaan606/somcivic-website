@@ -37,7 +37,7 @@
 </section>
 
 <style is:global>
-#sketch{padding:150px 0 130px;position:relative}
+#sketch{padding:110px 0 100px;position:relative}
 .sk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:center}
 .sk-kick{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
 .sk-kick i{width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
@@ -224,7 +224,7 @@ form.addEventListener('submit', async (e) => {
     </div>`;
   $('sk-app').querySelectorAll<HTMLElement>('.sk-kpi b').forEach((b) => { const u = b.dataset.u!; count(b, +b.dataset.v!, u === '$' ? '$' : '', u === '%' ? '%' : ''); });
   tick();
-  $('sk-sum').innerHTML = `<b>${esc(t.sys)}</b> for ${esc(org)}. Sketched in seconds from your words. The next step is a real demo built on your own forms and rules.`;
+  $('sk-sum').innerHTML = `<b>${esc(t.sys)}</b> for ${esc(org)}. Sketched in seconds from your words. Sample data only. The next step is a real demo built on your own forms and rules.`;
   const q = new URLSearchParams({ org: orgI.value.trim(), problem, need: t.sys });
   $<HTMLAnchorElement>('sk-send').href = `/contact?${q.toString()}`;
   await wait(1200); if (me !== run) return;

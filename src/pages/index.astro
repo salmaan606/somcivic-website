@@ -36,6 +36,16 @@ import Band from '../components/Band.astro';
 
 <Reveal />
 
+<div class="paper paper-w">
+<section id="worth"><div class="wrap">
+<p class="kick">What it's worth</p>
+<h2 class="split rise">Every unlicensed shop is a fee that never arrives.</h2>
+<p class="wlead">Move the sliders to a district you know. This is the revenue a licensing system like SEBR can bring onto the books in its first year.</p>
+<Calc />
+<a class="wlink" href="/projects/licensing">See the full Licensing case study</a>
+</div></section>
+</div>
+
 
 <section id="help"><div class="wrap">
 <p class="kick">What we do</p>
@@ -77,13 +87,7 @@ import Band from '../components/Band.astro';
 <Pilot />
 </div></section>
 
-<section id="worth"><div class="wrap">
-<p class="kick">What it's worth</p>
-<h2 class="split rise">Every unlicensed shop is a fee that never arrives.</h2>
-<p class="wlead">Move the sliders to a district you know. This is the revenue a licensing system like SEBR can bring onto the books in its first year.</p>
-<Calc />
-<a class="wlink" href="/projects/licensing">See the full Licensing case study</a>
-</div></section>
+
 </div>
 
 <TryDemo />
@@ -142,7 +146,7 @@ import Band from '../components/Band.astro';
 <style is:global>
 .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
 /* products */
-#projects{padding:140px 0 120px}
+#projects{padding:110px 0 100px}
 .intro2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 .intro2 p{color:var(--mu);max-width:44ch;margin:0;font-size:18px}
 .tabs{position:relative;display:inline-flex;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:5px}
@@ -209,7 +213,7 @@ import Band from '../components/Band.astro';
 .mq{display:flex;align-items:center;gap:28px;width:max-content;animation:mq 38s linear infinite;font:600 15px var(--font-sans);color:#C4C7CB;white-space:nowrap}
 .mq-hex{width:14px;height:15px;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
-.scrub .sw{opacity:.3;transition:opacity .2s}
+.scrub .sw{opacity:.45;transition:opacity .2s}
 
 @media(max-width:700px){.net .tag{display:none}.net .arc{opacity:.5}.hbox{top:calc(30% - var(--hw)*9/32);left:calc(50% - var(--hw)/2 - 260px)}.htop{top:76px;font-size:10px}.hcopy{bottom:96px}.hshade{background:linear-gradient(0deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.6) 55%,rgba(11,13,16,.2) 100%)}}
 @media(prefers-reduced-motion:reduce){#loader{display:none}.mq{animation:none}}
@@ -219,7 +223,7 @@ import Band from '../components/Band.astro';
 .kick::before{content:"";width:9px;height:10px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 h2{font-size:clamp(32px,4.4vw,56px)}
 /* who */
-#help{padding:150px 0 60px;position:relative}
+#help{padding:110px 0 50px;position:relative}
 .lead{max-width:24ch;font-size:clamp(30px,4vw,52px);line-height:1.08}
 .secgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;margin-top:80px}
 .viscol{grid-column:2;grid-row:1}
@@ -394,7 +398,7 @@ h2{font-size:clamp(32px,4.4vw,56px)}
 @keyframes hpp{70%{box-shadow:0 0 0 8px rgba(91,211,138,0)}100%{box-shadow:0 0 0 0 rgba(91,211,138,0)}}
 .hproof b{font-weight:500;color:#9BE3B0}
 .hproof em{font-style:normal}
-#worth{padding:130px 0 60px}#worth h2{font-size:clamp(34px,4.6vw,60px);max-width:17ch;margin:0 0 18px}#worth .wlead{color:#C4C7CB;font-size:18px;max-width:60ch;margin:0}
+#worth{padding:110px 0 30px}#worth h2{font-size:clamp(34px,4.6vw,60px);max-width:17ch;margin:0 0 18px}#worth .wlead{color:#C4C7CB;font-size:18px;max-width:60ch;margin:0}
 #worth .wlink{display:inline-block;margin-top:26px;border-bottom:1px solid var(--gold);padding-bottom:2px}#worth .wlink:hover{color:var(--gold)}
 @media(max-width:900px){#worth{padding:80px 0 30px}.hproof{font-size:12.5px;gap:8px;padding:6px 12px 6px 10px}.hproof .pd{display:none}}
 .paper{position:relative;background:#EFEBE1;color:#14130F;border-radius:44px;margin:20px 0 40px;padding-bottom:110px;--ink:#14130F;--mu:#5C6269;--bd:#D6D1C4;--sf:#FFFFFF;--s2:#F7F4EC;--gold:#A9802B;box-shadow:0 -30px 80px rgba(0,0,0,.35)}
