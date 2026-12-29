@@ -6,6 +6,7 @@ import TryDemo from '../components/TryDemo.astro';
 import Map3D from '../components/Map3D.astro';
 import Pulse from '../components/Pulse.astro';
 import Pilot from '../components/Pilot.astro';
+import Calc from '../components/Calc.astro';
 ---
 <Base title="SomCivic | Systems for government and business">
 <div id="loader" aria-hidden="true"><svg viewBox="0 0 100 104" class="lmark"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg></div>
@@ -19,7 +20,7 @@ import Pilot from '../components/Pilot.astro';
 <div class="hshade"></div><div class="grain" aria-hidden="true"></div>
 <div class="htop" aria-hidden="true"><i class="rec"></i>LIVE <span>HARGEISA</span> <b id="clock">00:00:00</b></div>
 <div class="hcopy">
-<p class="kick hk">Systems for government and business</p>
+<a class="hproof hk" href="https://somaliland-licensing.pages.dev/" target="_blank" rel="noopener"><i></i><span>New: <em class="pd">our licensing system </em>SEBR is live<em class="pd"> as a demo</em></span><b>Open it</b><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <h1 class="split" id="h1">We fix how things <em>work.</em></h1>
 <p class="hsub">We turn slow, manual processes into systems that run themselves, and you try a working demo before you commit.</p>
 <div class="ctas hc"><a class="btn mag" href="/contact">Book a demo</a><a class="btn ghost mag" href="#projects">See our work</a></div>
@@ -102,6 +103,14 @@ import Pilot from '../components/Pilot.astro';
 <span class="d-toast" style="left:40%;top:9.4%"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg> Stop 37 collected, route 74% done</span>
 </div><span class="dhint"><i></i><b class="hd">Hover to play the demo</b><b class="ht">Live demo</b></span></div>
 </div>
+</div></section>
+
+<section id="worth"><div class="wrap">
+<p class="kick">What it's worth</p>
+<h2 class="split rise">Every unlicensed shop is a fee that never arrives.</h2>
+<p class="wlead">Move the sliders to a district you know. This is the revenue a licensing system like SEBR can bring onto the books in its first year.</p>
+<Calc />
+<a class="wlink" href="/projects/licensing">See the full Licensing case study</a>
 </div></section>
 
 <Map3D />
@@ -362,6 +371,15 @@ h2{font-size:clamp(32px,4.4vw,56px)}
 @media(max-width:700px){.builtfor{flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px}.bfm{width:100%}.bft{animation-duration:36s}}
 #pilot{padding:130px 0 40px}#pilot h2{font-size:clamp(34px,4.6vw,60px);max-width:15ch;margin:0 0 18px}#pilot .plead{color:#C4C7CB;font-size:18px;max-width:58ch;margin:0}
 @media(max-width:900px){#pilot{padding:80px 0 20px}}
+.hproof{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;margin:0 0 22px;border-radius:999px;background:rgba(14,16,19,.55);border:1px solid rgba(155,227,176,.35);backdrop-filter:blur(10px);font-size:14px;color:#E7E9EB;transition:border-color .3s,transform .4s var(--spring)}
+.hproof:hover{border-color:#9BE3B0;transform:translateY(-2px)}
+.hproof i{width:7px;height:7px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 0 rgba(91,211,138,.6);animation:hpp 1.8s infinite}
+@keyframes hpp{70%{box-shadow:0 0 0 8px rgba(91,211,138,0)}100%{box-shadow:0 0 0 0 rgba(91,211,138,0)}}
+.hproof b{font-weight:500;color:#9BE3B0}
+.hproof em{font-style:normal}
+#worth{padding:130px 0 60px}#worth h2{font-size:clamp(34px,4.6vw,60px);max-width:17ch;margin:0 0 18px}#worth .wlead{color:#C4C7CB;font-size:18px;max-width:60ch;margin:0}
+#worth .wlink{display:inline-block;margin-top:26px;border-bottom:1px solid var(--gold);padding-bottom:2px}#worth .wlink:hover{color:var(--gold)}
+@media(max-width:900px){#worth{padding:80px 0 30px}.hproof{font-size:12.5px;gap:8px;padding:6px 12px 6px 10px}.hproof .pd{display:none}}
 </style>
 <script is:inline>
 

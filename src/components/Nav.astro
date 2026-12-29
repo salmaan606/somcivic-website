@@ -14,7 +14,7 @@ const links = [['What we do','/#help'],['How we work','/#how'],['Projects','/#pr
 </header>
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <nav aria-label="Mobile">{links.map(([t,h],i) => <a href={h} style={`--i:${i}`}><small>0{i+1}</small>{t}</a>)}</nav>
-  <div class="mfoot" style="--i:4"><a class="btn" href="/contact">Book a demo</a><a class="mmail" href={`mailto:${EMAIL}`}>{EMAIL}</a><span>Hargeisa, Somaliland</span></div>
+  <div class="mfoot" style="--i:4"><a class="btn" href="/contact">Book a demo</a><a class="mmail" href={`tel:${PHONE.replace(/\s/g,"")}`}>{PHONE}</a><a class="mmail" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener">WhatsApp us</a><a class="mmail" href={`mailto:${EMAIL}`}>{EMAIL}</a><span>Hargeisa, Somaliland</span></div>
 </div>
 <style>
 .nav{position:fixed;left:0;right:0;top:14px;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
