@@ -1,0 +1,27 @@
+---
+const a = ['Fewer queues', 'Less paper', 'Every fee counted', 'Decisions on record', 'Services you can measure'];
+const hex = '<svg viewBox="0 0 100 104" class="bd-hex" aria-hidden="true"><polygon points="6,29.4 50,4 94,29.4 94,46 82,46 82,36.3 50,17.9 18,36.3 18,43 6,36" fill="#D9D8D2"/><polygon points="6,36 54,63.7 54,77.7 6,50" fill="#8A9097"/><polygon points="6,60.6 50,86 50,100 6,74.6" fill="#59636E"/><polygon points="46,33 94,60.7 94,74.6 50,100 50,86 82,67.6 46,47" fill="#E8C77E"/></svg>';
+const row = [...a, ...a, ...a];
+---
+<section class="band" aria-label="What changes">
+  <div class="bd-row r1">{row.map((t) => <span class="bd-t"><Fragment set:html={hex} />{t}</span>)}</div>
+  <div class="bd-row r2">{row.slice().reverse().map((t) => <span class="bd-t o"><Fragment set:html={hex} />{t}</span>)}</div>
+</section>
+<style is:global>
+.band{padding:90px 0;overflow:hidden;--x:0}
+.bd-row{display:flex;gap:0;white-space:nowrap;will-change:transform}
+.r1{transform:translateX(calc(var(--x) * -1px))}
+.r2{transform:translateX(calc(var(--x) * 1px - 60%));margin-top:6px}
+.bd-t{flex:none;display:inline-flex;align-items:center;gap:.35em;font:600 clamp(48px,8vw,124px)/1.05 var(--font-display);letter-spacing:-.05em;padding-right:.4em;color:var(--ink)}
+.bd-t.o{color:transparent;-webkit-text-stroke:1.2px rgba(241,240,236,.35)}
+.bd-t.o:hover{color:var(--gold);-webkit-text-stroke-color:var(--gold)}
+.bd-hex{width:.5em;height:.5em;flex:none;margin:0 .15em}
+.bd-t.o .bd-hex{opacity:.35}
+@media(max-width:900px){.band{padding:50px 0}}
+</style>
+<script>
+const b = document.querySelector<HTMLElement>('.band')!;
+let t = false;
+const go = () => { t = false; const r = b.getBoundingClientRect(); b.style.setProperty('--x', String(((innerHeight - r.top) * 0.6).toFixed(1))); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(go); } }, { passive: true }); go(); }
+</script>
