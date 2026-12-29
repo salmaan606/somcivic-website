@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+const controls = [
+  ['Role-based access', 'Each person sees only what their job needs. An owner sees their own business, an officer sees their queue, a supervisor approves, and only the ministry sees revenue.'],
+  ['Two-person approval', 'The officer who grades an application cannot approve it. Sensitive decisions always need a second person.'],
+  ['Full audit log', 'Every sign-in, edit, approval and payment is recorded with who did it and when.'],
+  ['Phone code sign-in', 'Owners sign in with a one-time code sent to their phone, so there are no shared passwords to leak.'],
+  ['Numbered receipts', 'Every payment produces an official receipt with its own number, so finance can match money to licences.'],
+  ['Public verification', 'Anyone can check a licence by its number or QR code, which makes fake certificates easy to spot.'],
+];
+const setup = [
+  ['Where the data lives', 'Agreed with you before the pilot: your own servers, or a cloud provider your policy allows.'],
+  ['Backups', 'Automatic daily backups, with a tested way to restore them.'],
+  ['Encryption', 'All traffic is encrypted in transit, and stored data is encrypted at rest.'],
+  ['Handover', 'Documentation, admin access and exports, so your team is never stuck without us.'],
+];
+---
+<Base title="Security and data | SomCivic" description="How SomCivic systems protect public data: role-based access, two-person approval, full audit logs and public verification.">
+<section class="sx wrap">
+  <p class="sx-kick">Security and data</p>
+  <h1>Built for public money and public records.</h1>
+  <p class="sx-lead">Government systems handle fees, identities and decisions people can challenge. These are the controls already built into our licensing system, SEBR, and you can try every one of them in the live demo.</p>
+  <a class="btn" href="https://somaliland-licensing.pages.dev/" target="_blank" rel="noopener">See them in the live demo</a>
+
+  <h2>Already in SEBR today</h2>
+  <div class="sx-grid">{controls.map(([t, d], k) => <div class="sx-c" style={`--k:${k}`}><span class="sx-n">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
+
+  <div class="sx-log" aria-hidden="true">
+    <div class="sx-lh"><span>Audit log</span><em>sample</em></div>
+    <ol id="sxlog"></ol>
+  </div>
+</section>
+<style is:global>
+.sx{padding-top:150px;padding-bottom:120px}
+.sx-kick{font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.sx h1{font-size:clamp(42px,6.4vw,88px);letter-spacing:-.045em;max-width:14ch;margin:0 0 24px}
+.sx-lead{color:#C4C7CB;font-size:19px;max-width:62ch;margin:0 0 30px}
+.sx h2{font-size:clamp(28px,3.4vw,44px);margin:120px 0 36px}
+.sx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--bd)}
+.sx-c{padding:30px 34px 34px 0;border-bottom:1px solid var(--bd);position:relative}
+.sx-c:nth-child(even){padding:30px 0 34px 34px;border-left:1px solid var(--bd)}
+.sx-n{font:500 12px var(--font-mono);color:var(--gold)}
+.sx-c h3{font-size:24px;margin:16px 0 10px}
+.sx-c p{margin:0;color:var(--mu)}
+.sx-dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.sx-dl div{padding:22px 0;border-top:1px solid var(--bd)}
+.sx-dl dt{font:600 20px var(--font-display)}
+.sx-dl dd{margin:6px 0 0;color:var(--mu)}
+.sx-log{margin-top:100px;border:1px solid var(--bd);border-radius:20px;background:var(--sf);padding:22px 26px;font:13px/1.5 var(--font-mono);overflow:hidden}
+.sx-lh{display:flex;justify-content:space-between;color:var(--mu);text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin-bottom:14px}
+.sx-lh em{font-style:normal;color:var(--gold)}
+.sx-log ol{list-style:none;margin:0;padding:0;height:170px;overflow:hidden;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.sx-log li{display:grid;grid-template-columns:90px 190px 1fr;gap:14px;padding:6px 0;border-top:1px solid var(--bd);color:#C4C7CB;animation:sxi .5s var(--spring)}
+.sx-log li b{color:var(--gold);font-weight:500}
+@keyframes sxi{from{opacity:0;transform:translateY(-10px)}}
+@media(max-width:900px){.sx{padding-top:120px;padding-bottom:70px}.sx h2{margin:80px 0 24px}.sx-grid,.sx-dl{grid-template-columns:1fr}.sx-c,.sx-c:nth-child(even){padding:24px 0;border-left:0}.sx-log li{grid-template-columns:70px 1fr;}.sx-log li span:nth-child(2){display:none}}
+</style>
+<script>
+const ev = [['Officer A. Warsame','graded LIC-2051 as Category B'],['Supervisor H. Jama','approved LIC-2051'],['Owner of Seaside Café','paid $60, receipt RC-88213'],['System','sent renewal reminder to 14 owners'],['Officer A. Warsame','tried to approve own grading: blocked'],['Public','verified LIC-2042 by QR code'],['Ministry user','exported revenue report, December']];
+const ol = document.getElementById('sxlog')!;
+let i = 0;
+function add() {
+  const [who, what] = ev[i++ % ev.length];
+  const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Mogadishu' });
+  const li = document.createElement('li');
+  li.innerHTML = `<span>${t}</span><span>${who}</span><span>${what.includes('blocked') ? what.replace('blocked', '<b>blocked</b>') : what}</span>`;
+  ol.appendChild(li);
+  while (ol.children.length > 6) ol.firstElementChild!.remove();
+}
+for (let k = 0; k < 4; k++) add();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(add, 2200);
+</script>
+</Base>

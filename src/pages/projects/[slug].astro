@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pilot from '../../components/Pilot.astro';
+import Calc from '../../components/Calc.astro';
+import { projects } from '../../data/projects';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const i = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(i + 1) % projects.length];
+const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base title={`${p.name} | SomCivic`} description={p.lead}>
+<article class="case">
+  <header class="cs-hero wrap">
+    <nav class="cs-crumb" aria-label="Breadcrumb"><a href="/#projects">Projects</a><span aria-hidden="true">/</span><span>{p.short}</span></nav>
+    <span class={`cs-status ${p.live ? 'is-live' : ''}`}>{p.status}</span>
+    <h1 class="cs-title">{p.title.split(' ').map((w, k) => <span class="w"><i style={`--k:${k}`}>{w}</i></span>)}</h1>
+    <p class="cs-lead">{p.lead}</p>
+    <div class="cs-meta"><div><span>Built for</span><b>{p.who}</b></div><div><span>Status</span><b>{p.live ? 'Working demo you can open today' : 'Designed and in development'}</b></div></div>
+    <div class="cs-ctas">
+      {p.live && <a class="btn" href={p.live} target="_blank" rel="noopener">Open the live demo <Fragment set:html={arrow} /></a>}
+      <a class={p.live ? 'btn ghost' : 'btn'} href="/contact">Request a demo for your office</a>
+    </div>
+  </header>
+
+  <figure class="cs-shot wrap"><div class="cs-frame"><img src={p.img} alt={p.alt} width="1400" height="1120" /></div></figure>
+
+  <section class="cs-sec wrap">
+    <p class="cs-kick">The problem</p>
+    <h2>What changes on day one.</h2>
+    <div class="cs-cmp" role="table" aria-label="Today compared with the new system">
+      <div class="cs-row cs-hd" role="row"><span role="columnheader">Today</span><span role="columnheader">With {p.slug === "licensing" ? "SEBR" : p.short}</span></div>
+      {p.today.map(([a, b]) => <div class="cs-row" role="row"><span role="cell" class="a">{a}</span><span role="cell" class="b">{b}</span></div>)}
+    </div>
+  </section>
+
+  <section class="cs-sec wrap">
+    <p class="cs-kick">How it works</p>
+    <h2>From first step to last.</h2>
+    <ol class="cs-flow">
+      {p.flow.map((f, k) => <li style={`--k:${k}`}><span class="fn">{String(k + 1).padStart(2, '0')}</span><span class="fw">{f.who}</span><h3>{f.step}</h3><p>{f.text}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="cs-sec wrap">
+    <p class="cs-kick">Who uses it</p>
+    <h2>One system, every desk.</h2>
+    <div class="cs-roles">
+      <div class="cs-rtabs" role="tablist">{p.roles.map((r, k) => <button role="tab" aria-selected={k === 0 ? 'true' : 'false'} data-k={k}>{r.role}</button>)}</div>
+      {p.roles.map((r, k) => <ul class="cs-rlist" data-k={k} hidden={k !== 0}>{r.items.map((it, j) => <li style={`--j:${j}`}>{it}</li>)}</ul>)}
+    </div>
+  </section>
+
+  {p.calc && (
+    <section class="cs-sec wrap">
+      <p class="cs-kick">The money</p>
+      <h2>What unlicensed businesses cost a district.</h2>
+      <p class="cs-sub">Every business trading without a licence is a fee that never reaches the ministry. Put in your own numbers.</p>
+      <Calc />
+    </section>
+  )}
+
+  <section class="cs-sec wrap">
+    <p class="cs-kick">The pilot</p>
+    <h2>Proven in 90 days, small first.</h2>
+    <p class="cs-sub">{p.pilot}</p>
+    <Pilot context={p.who.split(',')[0].toLowerCase().startsWith('ministry') ? 'the ministry team' : 'your team'} />
+  </section>
+
+  <section class="cs-sec wrap">
+    <p class="cs-kick">What we'd measure</p>
+    <h2>Numbers you can hold us to.</h2>
+    <dl class="cs-measure">{p.measure.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="cs-next wrap">
+    <a href={`/projects/${next.slug}`} class="cs-nx"><span>Next project</span><b>{next.name}</b><em>{next.title}</em></a>
+  </section>
+</article>
+
+<style is:global>
+.case{padding-top:130px}
+.cs-crumb{display:flex;gap:10px;color:var(--mu);font-size:14px;margin-bottom:34px}
+.cs-crumb a:hover{color:var(--gold)}
+.cs-status{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--font-mono);color:var(--gold);border:1px solid rgba(232,199,126,.5);border-radius:999px;padding:4px 12px}
+.cs-status.is-live{color:#9BE3B0;border-color:rgba(155,227,176,.35)}
+.cs-status.is-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#5BD38A;animation:csb 1.6s infinite}
+@keyframes csb{50%{opacity:.25}}
+.cs-title{font-size:clamp(48px,8.4vw,120px);line-height:.98;letter-spacing:-.045em;margin:26px 0 28px;max-width:12ch}
+.cs-title .w{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.22em;padding-bottom:.06em}
+.cs-title .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:csw 1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.1s + var(--k)*.07s)}
+@keyframes csw{to{transform:none}}
+.cs-lead{font-size:clamp(18px,1.6vw,22px);color:#C4C7CB;max-width:58ch;margin:0 0 36px}
+.cs-meta{display:flex;gap:56px;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-bottom:34px}
+.cs-meta span{display:block;font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.cs-meta b{font-weight:500}
+.cs-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cs-ctas .btn{display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+.btn.ghost:hover{border-color:var(--gold)}
+.cs-shot{margin:90px auto 0}
+.cs-frame{border-radius:24px;border:1px solid var(--bd);overflow:hidden;background:var(--sf);transform:perspective(1400px) rotateX(14deg) scale(.94);transform-origin:50% 0;opacity:.4;transition:transform 1.2s cubic-bezier(.2,.9,.2,1),opacity 1s}
+.cs-frame.on{transform:none;opacity:1}
+.cs-frame img{display:block;width:100%;height:auto}
+.cs-sec{padding-top:140px}
+.cs-kick{font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.cs-sec h2{font-size:clamp(34px,4.6vw,60px);max-width:16ch}
+.cs-sub{color:#C4C7CB;font-size:18px;max-width:60ch;margin:20px 0 0}
+.cs-cmp{margin-top:48px;border-top:1px solid var(--bd)}
+.cs-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:22px 0;border-bottom:1px solid var(--bd)}
+.cs-row.cs-hd{font:500 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);padding:16px 0}
+.cs-row.cs-hd span+span{color:var(--gold)}
+.cs-row .a{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(138,144,151,0);transition:text-decoration-color .8s .3s}
+.cs-row.on .a{text-decoration-color:rgba(138,144,151,.6)}
+.cs-row .b{font-size:18px;opacity:0;transform:translateX(-12px);transition:opacity .6s .5s,transform .8s .5s var(--spring)}
+.cs-row.on .b{opacity:1;transform:none}
+.cs-flow{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;counter-reset:f}
+.cs-flow li{position:relative;padding:28px 26px 30px;border:1px solid var(--bd);margin:-1px 0 0 -1px;background:rgba(14,16,19,.6);transition:background .4s}
+.cs-flow li:hover{background:var(--sf)}
+.cs-flow li::after{content:'';position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .9s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--k)*.25s)}
+.cs-flow.on li::after{width:100%}
+.cs-flow .fn{font:500 12px var(--font-mono);color:var(--mu)}
+.cs-flow .fw{float:right;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.cs-flow h3{font-size:28px;margin:34px 0 10px}
+.cs-flow p{margin:0;color:var(--mu);font-size:15px}
+.cs-roles{margin-top:44px}
+.cs-rtabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.cs-rtabs button{white-space:nowrap}
+.cs-rtabs button{font:inherit;color:var(--mu);background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;transition:color .3s,background .3s}
+.cs-rtabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.cs-rlist[hidden]{display:none!important}
+.cs-rlist{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.cs-rlist li{font-size:clamp(20px,2vw,26px);font-family:var(--font-display);letter-spacing:-.015em;padding:20px 0;border-bottom:1px solid var(--bd);animation:csr .6s var(--spring) both;animation-delay:calc(var(--j)*.07s)}
+@keyframes csr{from{opacity:0;transform:translateY(14px)}}
+.cs-measure{margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.cs-measure div{padding:24px 0;border-top:1px solid var(--bd)}
+.cs-measure dt{font:600 clamp(20px,2vw,26px)/1.2 var(--font-display);letter-spacing:-.015em}
+.cs-measure dd{margin:6px 0 0;color:var(--mu)}
+.cs-next{padding:150px 20px 40px}
+.cs-nx{display:block;padding:44px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.cs-nx span{font:500 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.cs-nx b{display:block;font:600 clamp(40px,7vw,96px)/1 var(--font-display);letter-spacing:-.045em;margin:14px 0 10px;transition:color .3s,transform .6s var(--spring)}
+.cs-nx em{font-style:normal;color:var(--mu)}
+.cs-nx:hover b{color:var(--gold);transform:translateX(12px)}
+@media(max-width:900px){.case{padding-top:110px}.cs-rtabs button{padding:9px 13px;font-size:14px}.cs-shot{margin-top:56px}.cs-sec{padding-top:90px}.cs-row{grid-template-columns:1fr;gap:6px}.cs-row.cs-hd{display:none}.cs-row .b{font-size:17px}.cs-rlist,.cs-measure{grid-template-columns:1fr}.cs-meta{gap:20px}.cs-next{padding-top:100px}}
+@media(prefers-reduced-motion:reduce){.cs-title .w i{transform:none}.cs-frame{transform:none;opacity:1}.cs-row .b{opacity:1;transform:none}}
+</style>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.cs-frame,.cs-row,.cs-flow').forEach((el) => io.observe(el));
+document.querySelectorAll('.cs-rtabs button').forEach((b) => b.addEventListener('click', () => {
+  const k = (b as HTMLElement).dataset.k;
+  document.querySelectorAll('.cs-rtabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  document.querySelectorAll<HTMLElement>('.cs-rlist').forEach((l) => (l.hidden = l.dataset.k !== k));
+  window.dispatchEvent(new Event('sc-tick'));
+}));
+</script>
+</Base>

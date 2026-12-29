@@ -1,0 +1,40 @@
+---
+const { context = 'your team' } = Astro.props;
+const steps = [
+  ['Weeks 1–2', 'Map', `We sit with ${context}, map how the work runs today, and agree what success looks like in numbers.`],
+  ['Weeks 3–4', 'Tune the demo', 'The demo is changed to your real forms, fees, rules and language, and your staff click through it.'],
+  ['Weeks 5–6', 'Set up and train', 'Accounts, hosting and connections are set up. We train the people who will use it, in person.'],
+  ['Weeks 7–12', 'Run it for real', 'Real users, real work. We check in every week and fix what gets in the way.'],
+  ['Week 13', 'Decide', 'We review the results against the numbers agreed in week one. You decide whether to roll it out.'],
+];
+---
+<div class="pilot">
+  <div class="pl-track" aria-hidden="true"><i class="pl-fill"></i></div>
+  <ol class="pl-steps">
+    {steps.map(([when, title, text], i) => (
+      <li class="pl-step" style={`--i:${i}`}><span class="pl-dot" aria-hidden="true"></span><span class="pl-when">{when}</span><h3>{title}</h3><p>{text}</p></li>
+    ))}
+  </ol>
+</div>
+<style is:global>
+.pilot{position:relative;margin-top:56px}
+.pl-track{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--bd);border-radius:2px;overflow:hidden}
+.pl-fill{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),#F4DFA8);transform-origin:left;transform:scaleX(0);transition:transform 2.4s cubic-bezier(.65,0,.35,1)}
+.pilot.on .pl-fill{transform:scaleX(1)}
+.pl-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.pl-step{position:relative;padding-top:38px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--spring);transition-delay:calc(var(--i)*.42s)}
+.pilot.on .pl-step{opacity:1;transform:none}
+.pl-dot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--bd);transition:border-color .3s,background .3s;transition-delay:calc(var(--i)*.48s)}
+.pilot.on .pl-dot{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 3px,var(--bg) 4px)}
+.pl-step:last-child .pl-dot{box-shadow:0 0 0 0 rgba(232,199,126,.5)}
+.pilot.on .pl-step:last-child .pl-dot{animation:plp 2s 2.4s infinite}
+@keyframes plp{70%{box-shadow:0 0 0 12px rgba(232,199,126,0)}100%{box-shadow:0 0 0 0 rgba(232,199,126,0)}}
+.pl-when{display:block;font:500 12px var(--font-mono);letter-spacing:.08em;color:var(--gold);margin-bottom:8px}
+.pl-step h3{font-size:22px;margin:0 0 8px}
+.pl-step p{margin:0;color:var(--mu);font-size:15px;line-height:1.55}
+@media(max-width:900px){.pl-track{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.pl-fill{background:linear-gradient(180deg,var(--gold),#F4DFA8);transform-origin:top;transform:scaleY(0)}.pilot.on .pl-fill{transform:scaleY(1)}.pl-steps{grid-template-columns:1fr;gap:30px}.pl-step{padding:0 0 0 38px}.pl-dot{top:2px}}
+</style>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.3 });
+document.querySelectorAll('.pilot').forEach((p) => io.observe(p));
+</script>

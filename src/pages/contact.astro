@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, PHONE, WHATSAPP, ADDRESS } from '../data/contact';
+const types = ['Ministry', 'Municipality', 'Company', 'NGO', 'Hospital or school', 'Other'];
+const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffic', 'City services', 'Records and registration', 'Field data and reporting', 'Something else'];
+---
+<Base title="Request a demo | SomCivic" description="Tell SomCivic what is slow or broken. We come back with a working demo you can click.">
+<section class="ct wrap">
+  <div class="ct-l">
+    <p class="ct-kick">Request a demo</p>
+    <h1>Tell us what's slow. We'll show you a demo.</h1>
+    <p class="ct-lead">Answer a few questions and we'll prepare a brief you can send in one tap. No long proposal first.</p>
+    <ol class="ct-next">
+      <li><b>We reply and set a time to talk</b><span>in person in Hargeisa, or by phone.</span></li>
+      <li><b>We map the problem with your team</b><span>and agree what a good result looks like.</span></li>
+      <li><b>You get a working demo to click</b><span>before anyone commits to a full system.</span></li>
+    </ol>
+    <div class="ct-direct">
+      <span>Or reach us directly</span>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      {PHONE && <a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a>}
+      <em>{ADDRESS}</em>
+    </div>
+  </div>
+
+  <form class="ct-form" id="brief" data-email={EMAIL} data-wa={WHATSAPP}>
+    <fieldset><legend><i>01</i> Who are you with?</legend>
+      <div class="chips">{types.map((t, k) => <label><input type="radio" name="type" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
+      <div class="two"><label class="f"><span>Organisation</span><input name="org" placeholder="e.g. Hargeisa Local Government" autocomplete="organization" /></label>
+      <label class="f"><span>Your name and role</span><input name="who" placeholder="e.g. Head of Revenue" autocomplete="name" /></label></div>
+    </fieldset>
+    <fieldset><legend><i>02</i> What needs fixing?</legend>
+      <div class="chips">{needs.map((t, k) => <label><input type="checkbox" name="need" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
+      <label class="f"><span>In a sentence or two, what is slow, costly or broken?</span><textarea name="problem" rows="3" placeholder="e.g. Renewals are done on paper and we can't see who has paid."></textarea></label>
+    </fieldset>
+    <fieldset><legend><i>03</i> How soon?</legend>
+      <div class="chips">{['Exploring', 'This quarter', 'Urgent'].map((t, k) => <label><input type="radio" name="when" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
+    </fieldset>
+
+    <div class="ct-brief" aria-live="polite">
+      <div class="bh"><span>Your brief</span><b id="bref">SC-0000</b></div>
+      <pre id="btext"></pre>
+    </div>
+    <div class="ct-send">
+      <a class="btn" id="bmail" href="#">Send by email <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      {WHATSAPP && <a class="btn ghost" id="bwa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>}
+      <button type="button" class="btn ghost" id="bcopy">Copy brief</button>
+    </div>
+    <p class="ct-priv">Nothing is sent until you press send. This page stores nothing. See our <a href="/privacy">privacy page</a>.</p>
+  </form>
+</section>
+
+<style is:global>
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;padding-top:150px;padding-bottom:120px;align-items:start}
+.ct-l{position:sticky;top:120px}
+.ct-kick{font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.ct h1{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.045em;margin:0 0 22px}
+.ct-lead{color:#C4C7CB;font-size:18px;margin:0 0 34px}
+.ct-next{list-style:none;padding:0;margin:0 0 36px;counter-reset:n}
+.ct-next li{counter-increment:n;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--bd)}
+.ct-next li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:16px;font:500 12px var(--font-mono);color:var(--gold)}
+.ct-next b{display:block;font-weight:500}
+.ct-next span{color:var(--mu);font-size:15px}
+.ct-direct{display:flex;flex-direction:column;gap:4px}
+.ct-direct span{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.ct-direct a{font-size:18px}
+.ct-direct a:hover{color:var(--gold)}
+.ct-direct em{font-style:normal;color:var(--mu)}
+.ct-form{border:1px solid var(--bd);border-radius:24px;background:rgba(21,24,28,.75);backdrop-filter:blur(10px);padding:34px}
+.ct-form fieldset{border:0;padding:0;margin:0 0 30px}
+.ct-form legend{font:600 22px var(--font-display);letter-spacing:-.015em;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+.ct-form legend i{font:500 12px var(--font-mono);font-style:normal;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1px solid var(--bd);border-radius:999px;color:#C4C7CB;font-size:15px;transition:all .3s var(--spring)}
+.chips label:hover span{border-color:var(--mu)}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#14130F;transform:scale(1.03)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:block}
+.f span{display:block;font-size:14px;color:var(--mu);margin-bottom:8px}
+.f input,.f textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;transition:border-color .3s,box-shadow .3s;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,199,126,.12)}
+.ct-brief{border:1px dashed var(--bd);border-radius:16px;padding:18px 20px;margin:6px 0 22px;background:var(--bg)}
+.bh{display:flex;justify-content:space-between;font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.bh b{color:var(--gold);font-weight:500}
+.ct-brief pre{margin:0;white-space:pre-wrap;font:14px/1.6 var(--font-mono);color:#C4C7CB}
+.ct-send{display:flex;gap:10px;flex-wrap:wrap}
+.ct-send .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:500}
+.ct-send .btn.ghost{border-color:var(--bd)}
+.ct-priv{color:var(--mu);font-size:13px;margin:16px 0 0}
+.ct-priv a{color:var(--gold)}
+@media(max-width:900px){.ct{grid-template-columns:1fr;gap:44px;padding-top:120px;padding-bottom:70px}.ct-l{position:static}.ct-form{padding:22px}.two{grid-template-columns:1fr}}
+</style>
+<script>
+const f = document.getElementById('brief') as HTMLFormElement;
+const email = f.dataset.email!, wa = f.dataset.wa;
+const ref = 'SC-' + String(Date.now() % 10000).padStart(4, '0');
+document.getElementById('bref')!.textContent = ref;
+function brief() {
+  const d = new FormData(f);
+  const needs = d.getAll('need').join(', ') || 'Not chosen yet';
+  const lines = [
+    `Organisation: ${d.get('org') || '...'} (${d.get('type')})`,
+    `From: ${d.get('who') || '...'}`,
+    `Area: ${needs}`,
+    `Timing: ${d.get('when')}`,
+    '',
+    `The problem: ${d.get('problem') || '...'}`,
+  ];
+  return lines.join('\n');
+}
+function upd() {
+  const t = brief();
+  document.getElementById('btext')!.textContent = t;
+  const subj = `Demo request ${ref}: ${new FormData(f).get('org') || new FormData(f).get('type')}`;
+  (document.getElementById('bmail') as HTMLAnchorElement).href = `mailto:${email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t + '\n\nSent from somcivic website')}`;
+  const w = document.getElementById('bwa') as HTMLAnchorElement | null;
+  if (w && wa) w.href = `https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n\n' + t)}`;
+}
+f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+document.getElementById('bcopy')!.addEventListener('click', async (e) => {
+  const b = e.currentTarget as HTMLButtonElement;
+  try { await navigator.clipboard.writeText(brief()); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy above'; }
+  setTimeout(() => (b.textContent = 'Copy brief'), 1800);
+});
+</script>
+</Base>
