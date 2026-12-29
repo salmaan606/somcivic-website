@@ -15,10 +15,18 @@ const { title = 'SomCivic', description = 'SomCivic builds systems that solve pr
   <meta property="og:description" content={description} />
   <meta property="og:image" content="https://somcivic-website.pages.dev/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, 'https://somcivic-website.pages.dev')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SomCivic" />
+  <meta name="theme-color" content="#0E1013" />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"SomCivic Ltd","url":"https://somcivic-website.pages.dev","logo":"https://somcivic-website.pages.dev/favicon.svg","description":"Systems for government, business and NGOs in Somaliland.","address":{"@type":"PostalAddress","addressLocality":"Hargeisa","addressCountry":"Somaliland"}})} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" rel="stylesheet" /></noscript>
+  {Astro.url.pathname === "/" && <link rel="preload" as="image" href="/hero.webp" fetchpriority="high" />}
 </head>
 <body>
   <div class="amb" aria-hidden="true"><div class="amb-topo"></div><div class="amb-dots"></div><div class="amb-spot"></div><div class="amb-grain"></div></div>

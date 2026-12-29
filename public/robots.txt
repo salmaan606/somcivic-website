@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://somcivic-website.pages.dev/sitemap.xml

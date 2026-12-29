@@ -30,9 +30,9 @@ const year = new Date().getFullYear();
         <a class="fbrand" href="/" aria-label="SomCivic home"><Logo /><span><b>Som</b>Civic</span></a>
         <p>Systems for government, business and NGOs. Built in Hargeisa.</p>
       </div>
-      <nav aria-label="Footer"><h4>Company</h4><a href="/#help">What we do</a><a href="/#how">How we work</a><a href="/#projects">Projects</a></nav>
-      <div><h4>Projects</h4><a href="/#projects">E-business Licensing</a><a href="/#projects">ANPR</a><a href="/#projects">WasteOps</a></div>
-      <div><h4>Contact</h4><a href={`mailto:${EMAIL}`}>{EMAIL}</a>{PHONE && <a href={`tel:${PHONE.replace(/\s/g,"")}`}>{PHONE}</a>}<span>Hargeisa, Somaliland</span><span class="lt">Local time <b id="ltime">--:--</b></span></div>
+      <nav aria-label="Footer"><h2 class="fh">Company</h2><a href="/#help">What we do</a><a href="/#how">How we work</a><a href="/#projects">Projects</a></nav>
+      <div><h2 class="fh">Projects</h2><a href="/#projects">E-business Licensing</a><a href="/#projects">ANPR</a><a href="/#projects">WasteOps</a></div>
+      <div><h2 class="fh">Contact</h2><a href={`mailto:${EMAIL}`}>{EMAIL}</a>{PHONE && <a href={`tel:${PHONE.replace(/\s/g,"")}`}>{PHONE}</a>}<span>Hargeisa, Somaliland</span><span class="lt">Local time <b id="ltime">--:--</b></span></div>
     </div>
     <div class="fbar"><span>© {year} SomCivic Ltd. Registered in Somaliland.</span><span class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></span></div>
   </div>
@@ -66,7 +66,7 @@ footer{position:relative;padding:40px 0 0;overflow:hidden}
 .req-s span{flex:1;font:500 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding-top:10px;border-top:3px solid #2C3138;transition:color .4s,border-color .4s}
 .req-s span.on{color:var(--gold);border-color:var(--gold)}
 .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding:80px 0 56px;border-bottom:1px solid var(--bd)}
-.fcols h4{font:500 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 18px}
+.fcols .fh{font:500 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 18px}
 .fcols nav,.fcols>div{display:flex;flex-direction:column;gap:12px;font-size:15px;color:#C4C7CB}
 .fcols a{width:fit-content;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s,color .3s}
 .fcols a:hover{color:var(--ink);background-size:100% 1px}
