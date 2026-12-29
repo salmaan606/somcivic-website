@@ -1,4 +1,5 @@
 ---
+import { EMAIL, PHONE, WHATSAPP } from '../data/contact';
 import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
@@ -11,7 +12,7 @@ const year = new Date().getFullYear();
         <p class="kick">Start with a demo</p>
         <h2>Tell us the problem.<br /><span>We'll show you a demo.</span></h2>
         <p class="cp-sub">No long proposal first. Send us what is slow or broken, and we come back with something you can click.</p>
-        <div class="cp-ctas"><a class="btn big" href="mailto:info@somcivic.com">Email info@somcivic.com</a><a class="btn ghost big" href="/#how">How it works</a></div>
+        <div class="cp-ctas"><a class="btn big" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>{WHATSAPP && <a class="btn ghost big" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener">WhatsApp us</a>}<a class="btn ghost big" href="/#how">How it works</a></div>
       </div>
       <div class="cp-r" aria-hidden="true">
         <div class="req">
@@ -31,9 +32,9 @@ const year = new Date().getFullYear();
       </div>
       <nav aria-label="Footer"><h4>Company</h4><a href="/#help">What we do</a><a href="/#how">How we work</a><a href="/#projects">Projects</a></nav>
       <div><h4>Projects</h4><a href="/#projects">E-business Licensing</a><a href="/#projects">ANPR</a><a href="/#projects">WasteOps</a></div>
-      <div><h4>Contact</h4><a href="mailto:info@somcivic.com">info@somcivic.com</a><span>Hargeisa, Somaliland</span><span class="lt">Local time <b id="ltime">--:--</b></span></div>
+      <div><h4>Contact</h4><a href={`mailto:${EMAIL}`}>{EMAIL}</a>{PHONE && <a href={`tel:${PHONE.replace(/\s/g,"")}`}>{PHONE}</a>}<span>Hargeisa, Somaliland</span><span class="lt">Local time <b id="ltime">--:--</b></span></div>
     </div>
-    <div class="fbar"><span>© {year} SomCivic Ltd. Registered in Somaliland.</span><span class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#hero">Back to top</a></span></div>
+    <div class="fbar"><span>© {year} SomCivic Ltd. Registered in Somaliland.</span><span class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></span></div>
   </div>
   <div class="fword" id="fword" aria-hidden="true"><span class="o"><b>Som</b>Civic</span><span class="f"><b>Som</b>Civic</span></div>
 </footer>

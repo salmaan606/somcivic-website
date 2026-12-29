@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { EMAIL } from '../data/contact';
+---
+<Legal title="Privacy" updated="29 December 2026">
+<p>SomCivic Ltd is a company registered in Somaliland. This page explains what this website collects. The short version: almost nothing.</p>
+<h2>What this website collects</h2>
+<ul>
+<li>We do not use analytics, advertising or tracking cookies.</li>
+<li>The "Try it now" licence demo runs only in your browser. Nothing you type there is sent to us or stored anywhere.</li>
+<li>If you turn on sound, your browser remembers that choice on your device. We never see it.</li>
+<li>Our hosting provider, Cloudflare, keeps standard technical logs (such as IP address and time of visit) to keep the site secure and running.</li>
+<li>Fonts are loaded from Google Fonts, which receives your IP address when the page loads.</li>
+</ul>
+<h2>When you contact us</h2>
+<p>If you email or message us, we use your name, contact details and what you send only to reply and to discuss your project. We do not sell or share it, and we delete it when it is no longer needed. You can ask us to delete it at any time.</p>
+<h2>Systems we build for clients</h2>
+<p>Data inside the systems we build belongs to the client who runs them, such as a ministry or company. Each project agreement sets out where that data is stored, who can access it, and how it is handed back.</p>
+<h2>Our demos</h2>
+<p>Every demo on this website, and every linked demo, uses made-up businesses, people, plates and routes. None of it is real data.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+</Legal>

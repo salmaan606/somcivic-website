@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+const { title, updated } = Astro.props;
+---
+<Base title={`${title} | SomCivic`}>
+<article class="legal wrap">
+  <a class="back" href="/">← Back to SomCivic</a>
+  <h1>{title}</h1>
+  <p class="upd">Last updated {updated}</p>
+  <div class="body"><slot /></div>
+</article>
+<style is:global>
+.legal{max-width:760px;padding:150px 20px 110px}
+.legal .back{color:var(--mu);font-size:14px}
+.legal .back:hover{color:var(--gold)}
+.legal h1{font:600 clamp(40px,6vw,64px)/1.02 var(--font-display);letter-spacing:-.03em;margin:28px 0 10px}
+.legal .upd{color:var(--mu);font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 48px}
+.legal h2{font:600 22px var(--font-display);margin:44px 0 12px;letter-spacing:-.01em}
+.legal p,.legal li{color:#C4C7CB;font-size:17px;line-height:1.65}
+.legal ul{padding-left:20px}
+.legal a:not(.back){color:var(--gold)}
+</style>
+</Base>
