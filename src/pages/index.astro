@@ -107,8 +107,8 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
         <div class="aw-frame">
           <div class="aw-bar"><i></i><i></i><i></i><span class="mono" id="awurl">School System</span></div>
           <div class="aw-scenes">
-            <div class="aw-scene on"><SchoolUI id="w-sch" /></div>
-            <div class="aw-scene"><div class="realshot"><img class="m" src="/foodie/menu.webp" alt="Foodie guest menu with The Big One burger in 3D" width="1320" height="558" loading="lazy" decoding="async" /><img class="k" src="/foodie/kitchen.webp" alt="Foodie kitchen screen with table orders" width="761" height="362" loading="lazy" decoding="async" /></div></div>
+            <div class="aw-scene on"><div class="shot" style="--r:.74"><img class="m" src="/school/fees.webp" alt="School System fees overview: billed, received, still owed and overdue" width="1336" height="623" decoding="async" /><div class="ps"><img src="/school/parent.webp" alt="Parent view of results, attendance and fees" width="360" height="680" loading="lazy" decoding="async" /><img src="/school/report.webp" alt="Report card on a phone" width="360" height="680" loading="lazy" decoding="async" /></div></div></div>
+            <div class="aw-scene"><div class="shot" style="--r:.6"><img class="m" src="/foodie/menu.webp" alt="Foodie guest menu with The Big One burger in 3D" width="1320" height="558" loading="lazy" decoding="async" /><img class="k" src="/foodie/kitchen.webp" alt="Foodie kitchen screen with table orders" width="761" height="362" loading="lazy" decoding="async" /></div></div>
             <div class="aw-scene"><BakeryUI id="w-bake" /></div>
           </div>
         </div>
@@ -243,8 +243,14 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .aw-scene .ui{transform:scale(var(--sc-s,.92))}
 .aw-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}.aw-dots i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s,width .4s var(--spring)}.aw-dots i.on{background:var(--gold);width:44px}
 .aw-mob{display:none}
-.realshot{position:relative;width:86%;margin:-40px auto 0}.realshot img{display:block;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}.realshot .m{width:100%}.realshot .k{position:absolute;right:-7%;bottom:-30%;width:60%;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
-.aw-mob .realshot{width:88%;margin:0 auto 60px}
+.shot{position:relative;width:min(100%,calc((min(62vh,560px) - 40px) / var(--r)));margin:0 auto;padding:18px}
+.shot img{display:block;height:auto;max-width:none}
+.shot .m{width:100%;border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.06)}
+.shot .k{position:relative;width:60%;margin:-12% 0 0 auto;border-radius:10px;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}
+.shot .ps{position:relative;display:flex;gap:12px;justify-content:flex-end;margin:-14% 4% 0 0}
+.shot .ps img{width:22%;border-radius:16px;border:4px solid #0C0E10;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}
+.aw-mob .shot{width:100%;padding:0 14px;margin:0}
+.aw-mob .shot .ps img{width:28%}
 .gv-sec{margin-top:80px;padding-top:60px;border-top:1px solid var(--bd)}.gv-sec.gv-first{margin:0 0 90px;padding-top:40px}
 .pr-head{padding-top:60px;border-top:1px solid var(--bd);position:relative}.pr-head h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em;max-width:640px}
 .gv-head{display:grid;grid-template-columns:auto 1fr;gap:6px 40px;align-items:end;margin-bottom:30px}.gv-head .kick{grid-column:1/-1}.gv-head h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em}.gv-head p{margin:0;color:var(--mu);justify-self:end}
@@ -319,7 +325,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
  .sec-head,.aw-head,.gv-head{grid-template-columns:1fr}.sec-head .lede,.aw-head .lede,.gv-head p{justify-self:start}
  .bd-row{grid-template-columns:44px 1fr;gap:8px 14px}.bd-body,.bd-go{grid-column:2}
  .aw-grid{grid-template-columns:1fr}.aw-stage{display:none}.aw-item{min-height:0;opacity:1;padding:20px 0 60px}
- .aw-mob{display:block;margin-top:36px;border-radius:20px;border:1px solid var(--bd);background:#0E1013;padding:30px 0 50px;overflow:hidden}
+ .aw-mob{display:block;margin-top:36px;border-radius:20px;border:1px solid var(--bd);background:#0E1013;padding:30px 0 50px;overflow:hidden}.aw-mob:has(.shot){padding:16px 0 20px}
  .gv-cards{grid-template-columns:1fr}
  .st-grid{grid-template-columns:1fr;gap:30px}.feed{position:relative;top:0}#feed{height:360px}
  .hw-steps{grid-template-columns:1fr;gap:0;margin-bottom:70px}.hw-steps::before,.hw-steps::after{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}.hw-steps::after{transform-origin:top;transform:scaleY(var(--p))}
