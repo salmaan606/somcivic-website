@@ -14,7 +14,7 @@ export const projects: Project[] = [
     slug: 'school', name: 'School System', short: 'School', status: 'Ready to demo', group: 'product', color: '#3FA77A',
     title: 'Your whole school, in your hand.',
     lead: 'Fees, attendance, report cards and messages in one system, with every parent able to see their child\'s day on the phone they already have. Each school gets its own system, with its own name, logo and colours.',
-    img: '/projects/school.webp', alt: 'School System parent app showing attendance, fees and a report card, with an office receipt',
+    img: '/projects/school.webp', alt: 'Hanaqaad School System fees overview, with the parent view and principal view on phones',
     who: 'Private and public schools, from one campus to a group of schools',
     today: [
       ['Fees are tracked in exercise books, and nobody can say who owes what.', 'Who paid, who owes and since when, on one screen.'],
@@ -81,23 +81,23 @@ export const projects: Project[] = [
   {
     slug: 'divyas', name: 'Divya\'s Healthy Treats', short: 'Divya\'s', status: 'In progress', group: 'product', color: '#E27D98',
     title: 'A 19-year-old bakery, online at last.',
-    lead: 'Divya\'s Healthy Treats is a bakery in Khar West, Mumbai, run by Divya and Hitesh for 19 years, with a large following on Instagram. We are building their new online shop, so people can find cakes by what they eat and order in a few taps.',
-    img: '/projects/divyas.webp', alt: 'Divya\'s Healthy Treats online shop filtered by diet, with cakes and prices',
+    lead: 'Divya\'s Healthy Treats is a bakery in Khar West, Mumbai, run by Divya and Hitesh for 19 years, with a large following on Instagram. We are building their new online shop, so people can find the right cake and order in a few taps.',
+    img: '/projects/divyas.webp', alt: 'Divya\'s Healthy Treats online shop with cakes, loaves and prices',
     who: 'A family bakery in Mumbai, India',
     today: [
       ['A menu of more than 180 treats is hard to browse on a phone.', 'Every treat with a photo, grouped the way people shop.'],
       ['Most customers arrive from Instagram on their phone.', 'A shop built to open fast on a phone, one tap from Instagram.'],
-      ['People can\'t find what suits their diet.', 'Shop by need: gluten-free, keto, vegan, eggless and high protein.'],
+      ['Finding the right treat means scrolling through posts.', 'Clear categories, sizes and ingredients for every product.'],
       ['Custom and wedding cakes start as long chats.', 'A proper custom cake enquiry with size, date and preferences.'],
     ],
     flow: [
-      { who: 'Customer', step: 'Find', text: 'Opens the shop from Instagram and filters by what they eat.' },
+      { who: 'Customer', step: 'Find', text: 'Opens the shop from Instagram and browses by category.' },
       { who: 'Customer', step: 'Choose', text: 'Picks a cake, a size and a message, or a gift box.' },
       { who: 'Customer', step: 'Order', text: 'Pays and picks a delivery or collection time.' },
       { who: 'Bakery', step: 'Bake', text: 'Sees the order with every detail, ready for the kitchen.' },
     ],
     roles: [
-      { role: 'Customers', items: ['Shop by diet', 'Gift boxes for festivals', 'Custom cake enquiries', 'Fast on any phone'] },
+      { role: 'Customers', items: ['Shop by category', 'Gift boxes for festivals', 'Custom cake enquiries', 'Fast on any phone'] },
       { role: 'The bakery', items: ['Orders with every detail', 'Menu and photos they can update', 'Festival and seasonal boxes', 'Enquiries in one place'] },
     ],
     measure: [

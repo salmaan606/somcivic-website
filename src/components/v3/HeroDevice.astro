@@ -1,10 +1,11 @@
 ---
+import ShopUI from './ShopUI.astro';
 const pad = (n:number)=>String(n).padStart(2,'0');
 ---
 <div class="hd" id="hd" data-k="gov">
   <div class="hd-win">
     <div class="hd-chrome"><i></i><i></i><i></i>
-      <span class="hd-title"><b class="hd-dot"></b><span class="hd-tt" data-k="school">Hillside Academy · School System</span><span class="hd-tt" data-k="food">Burger House · Foodie</span><span class="hd-tt" data-k="bake">Divya's Healthy Treats · Online shop</span><span class="hd-tt on" data-k="gov">WasteOps · Operations control center</span></span>
+      <span class="hd-title"><b class="hd-dot"></b><span class="hd-tt" data-k="school">Hanaqaad · School System</span><span class="hd-tt" data-k="food">Burger House · Foodie</span><span class="hd-tt" data-k="bake">Divya's Healthy Treats · Online shop, in progress</span><span class="hd-tt on" data-k="gov">WasteOps · Operations control center</span></span>
     </div>
     <div class="hd-body">
       <!-- SCHOOL -->
@@ -16,14 +17,8 @@ const pad = (n:number)=>String(n).padStart(2,'0');
         <img class="hs hreal" style="--d:0" src="/foodie/owner-left.webp" alt="Foodie owner dashboard with orders, reviews and what to do next" width="740" height="543" loading="lazy" decoding="async" />
       </section>
       <!-- SHOP -->
-      <section class="pn" data-k="bake" aria-label="Online shop">
-        <div class="hsp">
-          <div class="sp-h hs" style="--d:0"><b>Divya's Healthy Treats</b><span>Cakes</span><span>Gift boxes</span><span>Custom cakes</span><em>Cart 2</em></div>
-          <p class="hs sp-t" style="--d:1">Shop by what you eat</p>
-          <div class="sp-c hs" style="--d:2">{['All','Gluten-free','Keto','Vegan','Eggless'].map((c,i)=>(<span class={i===1?'on':''}>{c}</span>))}</div>
-          <div class="sp-g">{[['Flourless chocolate cake','500 g','₹1,525','#4A2A22','#EADCD6'],['Keto cheesecake','300 g','₹749','#F1D9A4','#FBEFD9'],['Almond flour brownies','6 pieces','₹540','#6B3A22','#EFE2D6']].map(([n,w,p,c,bg],i)=>(
-            <div class="hpc hs" style={`--d:${3+i}`}><div class="hph" style={`background:${bg}`}><span style={`background:${c}`}></span></div><b>{n}</b><small>{w}</small><em>{p}</em></div>))}</div>
-        </div>
+      <section class="pn" data-k="bake" aria-label="Online shop for Divya's Healthy Treats, in progress">
+        <ShopUI variant="store" cls="in-hero" />
       </section>
       <!-- GOV -->
       <section class="pn on" data-k="gov" aria-label="WasteOps operations control center">
@@ -35,7 +30,7 @@ const pad = (n:number)=>String(n).padStart(2,'0');
     <div class="ph-notch"></div>
     <section class="pp" data-k="school"><img class="hs hpreal" style="--d:1" src="/school/parent.webp" alt="School System parent view with a child's results, attendance and fees" width="360" height="680" loading="lazy" decoding="async" /></section>
     <section class="pp" data-k="food"><img class="hs hpreal" style="--d:1" src="/foodie/phone-builder.webp" alt="Foodie guest app building a burger layer by layer" width="299" height="606" loading="lazy" decoding="async" /></section>
-    <section class="pp" data-k="bake"><p class="hs hpg" style="--d:2">Order placed</p><div class="hs hpcard hcol" style="--d:3"><small>Order #218</small><b>Flourless chocolate cake</b><small>500 g · eggless</small></div><div class="hs hpcard" style="--d:4"><div><small>Delivery</small><b>Today, 6 to 7 pm</b></div></div><span class="hs hcta2" style="--d:5">Track order</span></section>
+    <section class="pp" data-k="bake"><ShopUI variant="product" /></section>
     <section class="pp on" data-k="gov"><img class="hs hpreal" style="--d:1" src="/gov/map.webp" alt="WasteOps route map with each truck's stops across Hargeisa" width="478" height="307" decoding="async" /><span class="hmapl">Smart Operations · today's routes</span></section>
   </div>
 </div>
@@ -52,8 +47,8 @@ const pad = (n:number)=>String(n).padStart(2,'0');
 .hd-body{position:relative;height:400px;color:#15181C;font-size:12.5px}
 .pn,.pp{position:absolute;inset:0;visibility:hidden}
 .pn.on,.pp.on{visibility:visible}
-.hs{opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
-.on>.hs,.on .hs{opacity:1;transform:none;transition:opacity .5s calc(var(--d,0)*60ms + 120ms),transform .7s var(--ease) calc(var(--d,0)*60ms + 120ms)}
+.hd .hs{opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.hd .on>.hs,.hd .on .hs{opacity:1;transform:none;transition:opacity .5s calc(var(--d,0)*60ms + 120ms),transform .7s var(--ease) calc(var(--d,0)*60ms + 120ms)}
 /* school pane */
 .pn[data-k=school]{display:block}
 .hsb{border-right:1px solid rgba(11,13,16,.07);padding:16px 10px;display:flex;flex-direction:column;gap:2px;background:#FBFBFA}
@@ -120,7 +115,7 @@ const pad = (n:number)=>String(n).padStart(2,'0');
 @media(max-width:1180px){.hsb{display:none}.hgm{grid-template-columns:1fr}.htl{display:none}}
 @media(max-width:700px){.pp[data-k=school] .hpcard.hcol{display:none}.sp-g{margin-left:0}.hd{padding:0 0 30px 0}.hkd{padding:12px}.hd-chrome>i{display:none}.hd-title{margin:0;width:100%}.hd-body{height:340px}.hd-ph{width:150px;height:290px;left:auto;right:-6px;bottom:-10px;transform-origin:bottom right}.pp{padding:34px 10px 10px}.hpg{font-size:14px}.hd-title{min-width:0;padding:0 10px}.hd-tt{left:26px;font-size:10.5px}.hkd{grid-template-columns:1fr 1fr}.hkd .hkc:nth-child(3){display:none}.sp-g{grid-template-columns:1fr 1fr}.sp-g .hpc:nth-child(3){display:none}.sp-h span{display:none}.hkp b{font-size:15px}}
 .hreal{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-.pp[data-k=food],.pp[data-k=school],.pp[data-k=gov]{padding:0;overflow:hidden;border-radius:23px}.hpreal{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pp[data-k=food],.pp[data-k=school],.pp[data-k=gov],.pp[data-k=bake]{padding:0;overflow:hidden;border-radius:23px}.hpreal{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .hd[data-k=food] .ph-notch{opacity:0}.ph-notch{transition:opacity .3s}
 .hd-ph{transition:width .6s var(--ease,ease),height .6s var(--ease,ease),border-radius .6s}
 .hd[data-k=gov] .hd-ph{width:290px;height:200px;border-radius:18px;padding:6px}
@@ -131,4 +126,8 @@ const pad = (n:number)=>String(n).padStart(2,'0');
 .hmapl{position:absolute;left:8px;bottom:8px;font:600 10px/1 var(--fm);letter-spacing:.04em;color:#E9F5EE;background:rgba(8,14,12,.78);border:1px solid rgba(255,255,255,.1);padding:6px 8px;border-radius:999px}
 .hd[data-k=gov] .hd-body,.hd[data-k=school] .hd-body{background:#0E1211}
 @media(max-width:700px){.hd[data-k=gov] .hd-ph{width:200px;height:140px}}
+.hd[data-k=bake] .ph-notch{opacity:0}
+.in-hero .shp-hero,.in-hero .shp-row{margin-left:124px}.in-hero .shp-grid{padding-left:124px;grid-template-columns:repeat(3,1fr)}.in-hero .shp-grid article:nth-child(4){display:none}
+@media(max-width:700px){.in-hero .shp-hero,.in-hero .shp-row{margin-left:18px}.in-hero .shp-grid{padding-left:18px;grid-template-columns:repeat(2,1fr);padding-right:150px}.in-hero .shp-grid article:nth-child(3){display:none}.in-hero .shp-nav nav{display:none}.in-hero .shp-hero{height:120px}}
+.pp .shp-pimg{height:42%}.pp .shp-pb p{display:none}
 </style>

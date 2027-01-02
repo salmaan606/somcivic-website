@@ -1,9 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import SchoolUI from '../components/v3/SchoolUI.astro';
-import FoodieUI from '../components/v3/FoodieUI.astro';
-import BakeryUI from '../components/v3/BakeryUI.astro';
-import GovUI from '../components/v3/GovUI.astro';
+import ShopUI from '../components/v3/ShopUI.astro';
 import HeroDevice from '../components/v3/HeroDevice.astro';
 import { projects } from '../data/projects';
 const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -24,7 +21,7 @@ const sectors = [
 const work = [
  {p:P.school,pts:['Receipts are cancelled with a reason, never deleted','Parents see an absence the same day','Report cards calculated and published in one step','The school\'s own name and colours on every screen'],cta:'See it with your school\'s name',href:'/contact?need=School%20System'},
  {p:P.foodie,pts:['Table ordering with no app to install','Guests build their meal layer by layer in 3D','Reviews, guest videos and returning-guest rewards','English, Somali and Arabic'],cta:'Open the live demo',href:P.foodie.live,ext:true},
- {p:P.divyas,pts:['Shop by diet: gluten-free, keto, vegan, eggless','Gift boxes and custom cake enquiries','Built to open fast on a phone','Being built with the owners now'],cta:'Read the project',href:'/projects/divyas'},
+ {p:P.divyas,pts:['Every treat with a photo, grouped by category','Gift boxes and custom cake enquiries','Built to open fast on a phone','Being built with the owners now'],cta:'Read the project',href:'/projects/divyas'},
 ];
 const gov = projects.filter(p => p.group === 'government');
 const steps = [
@@ -107,9 +104,9 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
         <div class="aw-frame">
           <div class="aw-bar"><i></i><i></i><i></i><span class="mono" id="awurl">School System</span></div>
           <div class="aw-scenes">
-            <div class="aw-scene on"><div class="shot" style="--r:.74"><img class="m" src="/school/fees.webp" alt="School System fees overview: billed, received, still owed and overdue" width="1336" height="623" decoding="async" /><div class="ps"><img src="/school/parent.webp" alt="Parent view of results, attendance and fees" width="360" height="680" loading="lazy" decoding="async" /><img src="/school/report.webp" alt="Report card on a phone" width="360" height="680" loading="lazy" decoding="async" /></div></div></div>
+            <div class="aw-scene on"><div class="shot" style="--r:.74"><img class="m" src="/school/fees.webp" alt="School System fees overview: billed, received, still owed and overdue" width="1336" height="680" decoding="async" /><div class="ps"><img src="/school/parent.webp" alt="Parent view of results, attendance and fees" width="360" height="680" loading="lazy" decoding="async" /><img src="/school/attn.webp" alt="Principal view on a phone: what needs attention and students by grade" width="360" height="680" loading="lazy" decoding="async" /></div></div></div>
             <div class="aw-scene"><div class="shot" style="--r:.6"><img class="m" src="/foodie/menu.webp" alt="Foodie guest menu with The Big One burger in 3D" width="1320" height="558" loading="lazy" decoding="async" /><img class="k" src="/foodie/kitchen.webp" alt="Foodie kitchen screen with table orders" width="761" height="362" loading="lazy" decoding="async" /></div></div>
-            <div class="aw-scene"><BakeryUI id="w-bake" /></div>
+            <div class="aw-scene"><div class="shopwin"><ShopUI variant="store" /></div></div>
           </div>
         </div>
         <div class="aw-dots">{work.map((_,i)=>(<i class={i===0?'on':''}></i>))}</div>
@@ -127,10 +124,10 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
       <button type="button" class="b2" id="brnd">Try an example</button>
     </div>
     <div class="by-row" id="byrow">
-      <div class="by-cell"><div class="by-lab mono">Operations</div><div class="by-fit"><GovUI id="y-gov" /></div></div>
-      <div class="by-cell"><div class="by-lab mono">School System</div><div class="by-fit"><SchoolUI id="y-sch" /></div></div>
-      <div class="by-cell"><div class="by-lab mono">Foodie</div><div class="by-fit"><FoodieUI id="y-food" /></div></div>
-      <div class="by-cell"><div class="by-lab mono">Online shop</div><div class="by-fit"><BakeryUI id="y-bake" /></div></div>
+      <div class="by-cell"><div class="by-lab mono">Operations</div><div class="by-fit"><div class="bp bp-dark" style="--sc:#17694C"><div class="bp-bar"><span class="bp-ini" data-b-init>CO</span><b data-b-name>City Operations</b><i></i></div><img src="/gov/ops-m.webp" alt="Operations control center on a phone" width="470" height="860" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab mono">School System</div><div class="by-fit"><div class="bp" style="--sc:#12302A"><div class="bp-bar"><span class="bp-ini" data-b-init>H</span><b data-b-name>Hanaqaad</b><i></i></div><img src="/school/parent-m.webp" alt="Parent view of results, attendance and fees" width="420" height="728" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab mono">Foodie</div><div class="by-fit"><div class="bp" style="--sc:#D9711C"><div class="bp-bar"><span class="bp-ini" data-b-init>BH</span><b data-b-name>Burger House</b><i></i></div><img src="/foodie/builder-m.webp" alt="Guest building a burger layer by layer" width="299" height="562" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab mono">Online shop</div><div class="by-fit"><div class="bp bp-shop"><ShopUI variant="mobile" /></div></div></div>
     </div>
   </div>
 </section>
@@ -273,8 +270,17 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .by-cell{border:1px solid var(--bd);border-radius:20px;background:linear-gradient(180deg,#14171B,#0C0E11);padding:14px 0 0;overflow:hidden;position:relative}
 .by-cell::after{content:'';position:absolute;inset:0;background:radial-gradient(300px 200px at 50% 0%,color-mix(in srgb,var(--yc) 22%,transparent),transparent);pointer-events:none;transition:background .5s}
 .by-lab{color:#8E959D;font-size:10.5px;padding:0 16px}
-.by-fit{height:440px;display:grid;place-items:center}.by-fit .ui{transform:scale(.64)}
-.by-fit .toast,.by-fit .rcpt,.by-fit .prog,.by-fit .burger{display:none}
+.by-fit{height:470px;display:grid;place-items:center;padding:6px 0 0}
+.bp{--sc:#1F6B4F;position:relative;width:226px;height:452px;border-radius:34px;background:#0B0D10;padding:7px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 40px 70px -30px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column}
+.bp>img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;border-radius:0 0 27px 27px}
+.bp-bar{display:flex;align-items:center;gap:8px;padding:26px 12px 10px;background:var(--sc);color:#fff;border-radius:27px 27px 0 0;transition:background .5s;flex:none}
+.bp-bar b{font:600 13px/1.1 var(--fd);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bp-ini{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center;font:600 10px var(--fm);flex:none}
+.bp-bar i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);flex:none}
+.bp-shop{padding:7px}.bp-shop .shp{border-radius:27px}
+.shopwin{width:calc(100% - 36px);height:calc(100% - 36px);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.aw-mob .shopwin{width:auto;height:auto;margin:0 14px}.aw-mob .shp-store{height:auto}.aw-mob .shp-store .shp-nav nav{display:none}.aw-mob .shp-store .shp-grid{grid-template-columns:1fr 1fr}
+
 .b-pulse{animation:bp .6s var(--spring)}@keyframes bp{50%{transform:scale(1.12)}}
 /* standards */
 .st{padding:140px 0}
@@ -332,7 +338,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
  .hw-steps li{padding:0 0 30px 36px}
  .fc{grid-template-columns:1fr}.fc-l,.fc-r{padding:30px 24px}
 }
-@media(max-width:700px){.aw-mob .burger{display:none}.seg button{font-size:12px;padding:8px 2px}.by-row{grid-template-columns:1fr}.by-fit{height:400px}.by-fit .ui{transform:scale(.72)}}
+@media(max-width:700px){.seg button{font-size:12px;padding:8px 2px}.by-row{grid-template-columns:1fr}.by-fit{height:480px}}
 @media(max-width:560px){.bh-h{font-size:10.2vw}.feed-f button{padding:5px 6px;font-size:11px}}
 </style>
 <script>
@@ -366,18 +372,18 @@ const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const
 items.forEach(it=>wio.observe(it));if(!mob)set(0);
 /* brand */
 const row=document.getElementById('byrow')!,inp=document.getElementById('bname') as HTMLInputElement,sws=[...document.querySelectorAll<HTMLButtonElement>('.by-sw button')],by=document.querySelector<HTMLElement>('.by')!;
-const DEF=['City Operations','Hillside Academy','Burger House',"Divya's Healthy Treats"];
+const DEF=['City Operations','Hanaqaad','Burger House',"Divya's Healthy Treats"];
 const ini=(s:string)=>s.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'S';
 const apply=()=>{const v=inp.value.trim();row.querySelectorAll<HTMLElement>('.by-cell').forEach((c,j)=>{const n=v||DEF[j];c.querySelectorAll('[data-b-name]').forEach(e=>e.textContent=n);c.querySelectorAll('[data-b-init]').forEach(e=>e.textContent=ini(n));});};
 let pt=0;inp.addEventListener('input',()=>{apply();clearTimeout(pt);pt=window.setTimeout(()=>row.querySelectorAll('[data-b-init]').forEach(e=>{e.classList.remove('b-pulse');void (e as HTMLElement).offsetWidth;e.classList.add('b-pulse');}),120);});
-const col=(c:string)=>{sws.forEach(s=>s.classList.toggle('on',s.dataset.c===c));row.querySelectorAll<HTMLElement>('.ui').forEach(u=>u.style.setProperty('--sc',c));by.style.setProperty('--yc',c);};
+const col=(c:string)=>{sws.forEach(s=>s.classList.toggle('on',s.dataset.c===c));row.querySelectorAll<HTMLElement>('.bp,.shp').forEach(u=>u.style.setProperty('--sc',c));by.style.setProperty('--yc',c);};
 sws.forEach(s=>s.onclick=()=>col(s.dataset.c!));
 const EX=['Ministry of Education','Berbera Port Office','Sahan Academy','Hargeisa Water Agency','Laas Geel Grill','Burao Municipality','Berbera Bakes'];let ei=0;
 document.getElementById('brnd')!.onclick=()=>{inp.value=EX[ei++%EX.length];apply();col(sws[(ei*3)%sws.length].dataset.c!);};
-const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){row.querySelectorAll('.ui').forEach(u=>u.classList.add('on'));bio.disconnect();}}),{threshold:.2});bio.observe(row);
+
 /* feed */
 const EV:[string,string,string,string][]=[
- ['school','Receipt R-2027-0113 recorded','Hillside Academy · $120.00 · mobile money','Office: Amina'],
+ ['school','Receipt R-2027-0113 recorded','Hanaqaad · $120.00 · mobile money','Office: Amina'],
  ['food','Order sent to the kitchen','Table 4 · The Big One · extra cheddar','Guest'],
  ['gov','Plate read, watchlist match','SL 4827 HG · Camera 2 · officer alerted','System'],
  ['bake','New order #218','Flourless chocolate cake · 500 g','Customer'],
@@ -385,7 +391,7 @@ const EV:[string,string,string,string][]=[
  ['food','Review received, 5 stars','Table 11','Guest'],
  ['gov','Stop marked collected','Route 3 · 26 Juun Road · truck 3','Driver: Farah'],
  ['school','Report cards published','Grade 7 · 64 families notified','Head teacher'],
- ['bake','Custom cake enquiry','Eggless · 2 kg · 14 February','Customer'],
+ ['bake','Custom cake enquiry','Chocolate · 2 kg · 14 February','Customer'],
  ['school','Student marked absent','Grade 5 East · parents notified','Teacher: Mr Farah'],
  ['gov','Missed stop reported','Route 3 · reassigned to truck 5','Supervisor'],
  ['food','Returning guest','Gift claimed · third visit','Guest'],
