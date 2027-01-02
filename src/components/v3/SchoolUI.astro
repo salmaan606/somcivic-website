@@ -1,0 +1,50 @@
+---
+const { id = 'sch' } = Astro.props;
+---
+<div class="ui ui-school" id={id}>
+  <div class="ph">
+    <div class="ph-top"><span class="crest" data-b-init>HA</span><b data-b-name>Hillside Academy</b><i class="bell"></i></div>
+    <p class="ph-hi">Good morning, Hodan.</p>
+    <p class="ph-sub">Ayaan's school is open today.</p>
+    <div class="ph-kids">
+      <div class="kid"><span class="av">AY</span><div><b>Ayaan Warsame</b><small>Grade 5 East</small></div><em class="ok">Present 07:42</em></div>
+    </div>
+    <div class="ph-grid">
+      <div><b data-count="96.4">96.4%</b><small>Attendance this term</small></div>
+      <div><b>A</b><small>Maths, term 1</small></div>
+    </div>
+    <div class="ph-fee"><span>School fees</span><b>$0 owed</b><em>Paid 02/01</em></div>
+    <div class="ph-card"><div class="rc-h"><span>Report card</span><em>Published</em></div>
+      <div class="rc-r"><span>English</span><i style="--w:88%"></i><b>88</b></div>
+      <div class="rc-r"><span>Mathematics</span><i style="--w:93%"></i><b>93</b></div>
+      <div class="rc-r"><span>Somali</span><i style="--w:81%"></i><b>81</b></div>
+      <div class="rc-r"><span>Science</span><i style="--w:90%"></i><b>90</b></div>
+    </div>
+  </div>
+  <div class="toast t1"><i></i><div><b>Ayaan arrived at school</b><small>Marked present at 07:42 by Mr Farah</small></div></div>
+  <div class="rcpt"><div class="rcpt-h"><b>Receipt R-2027-0112</b><em>Cancelled</em></div><s>$120.00</s><small>Reason: entered twice. Cancelled by office, 09:14. It can't be deleted.</small></div>
+</div>
+<style is:global>
+.ui{position:relative;font-family:var(--fd);--sc:var(--school)}
+.ui-school .ph{width:300px;margin:0 auto;border-radius:38px;padding:18px 16px 20px;background:#F6F4EE;color:#13231C;box-shadow:0 0 0 8px #0C0E10,0 0 0 9px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.6);position:relative}
+.ph-top{display:flex;align-items:center;gap:9px;font-size:13px;padding:4px 4px 12px;border-bottom:1px solid rgba(19,35,28,.1)}
+.crest{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--sc);color:#fff;font:600 10px var(--fm);transition:background .5s}
+.ph-top b{flex:1;font-weight:600}.bell{width:8px;height:8px;border-radius:50%;background:#E0523F;box-shadow:0 0 0 3px rgba(224,82,63,.18)}
+.ph-hi{font-size:22px;letter-spacing:-.03em;margin:14px 4px 0;line-height:1.15;font-weight:500}.ph-sub{margin:2px 4px 12px;font-size:13px;color:#5E6B65}
+.kid{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px;font-size:13px}.kid b{display:block;font-weight:600}.kid small{color:#6B7771}
+.av{width:32px;height:32px;border-radius:50%;background:#DDE8E2;display:grid;place-items:center;font:600 11px var(--fm);color:#25503E}
+.kid em{margin-left:auto;font-style:normal;font-size:11px;padding:4px 8px;border-radius:99px;background:#E1F3EA;color:#1D7A52;white-space:nowrap}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ph-grid div{background:#fff;border-radius:14px;padding:10px 12px}.ph-grid b{font-size:22px;letter-spacing:-.03em;display:block}.ph-grid small{font-size:11px;color:#6B7771}
+.ph-fee{display:flex;align-items:baseline;gap:8px;background:#fff;border-radius:14px;padding:10px 12px;font-size:13px}.ph-fee span{flex:1;color:#5E6B65}.ph-fee em{font-style:normal;font-size:11px;color:#1D7A52}
+.ph-card{margin-top:8px;background:#fff;border-radius:14px;padding:10px 12px;font-size:12px}.rc-h{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:600}.rc-h em{font-style:normal;font-weight:500;color:var(--sc);font-size:11px}
+.rc-r{display:grid;grid-template-columns:80px 1fr 22px;align-items:center;gap:8px;padding:3px 0;color:#34443D}.rc-r i{height:5px;border-radius:9px;background:#E8EEEA;position:relative;overflow:hidden}
+.rc-r i::after{content:'';position:absolute;inset:0;width:var(--w);background:var(--sc);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.ui.on .rc-r i::after{transform:scaleX(1)}.rc-r b{text-align:right}
+.toast{position:absolute;display:flex;gap:10px;align-items:flex-start;background:rgba(18,22,20,.92);color:#fff;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:14px;padding:11px 14px;font-size:12.5px;width:250px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s,transform .6s var(--spring)}
+.toast b{display:block;font-weight:600}.toast small{color:#A9B3AE}.toast i{width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 25%,transparent);flex:none}
+.ui-school .t1{left:calc(50% - 330px);top:150px;width:230px}
+.rcpt{position:absolute;right:calc(50% - 320px);bottom:40px;width:220px;background:#fff;color:#1A1D1B;border-radius:14px;padding:12px 14px;font-size:12px;box-shadow:0 24px 50px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(10px) rotate(2deg);transition:opacity .5s .5s,transform .7s .5s var(--spring)}
+.rcpt-h{display:flex;justify-content:space-between;margin-bottom:6px}.rcpt-h em{font-style:normal;color:#C2412D;font-weight:600}.rcpt s{font-size:22px;letter-spacing:-.03em;color:#8D9290;display:block;text-decoration-color:#C2412D;text-decoration-thickness:2px}.rcpt small{color:#6B716E}
+.ui.on .toast,.ui.on .rcpt{opacity:1;transform:none}
+@media(max-width:700px){.ui-school .t1{left:50%;translate:-50% 0;top:auto;bottom:-40px}.rcpt{display:none}.ui-school .ph{width:280px}}
+</style>

@@ -1,0 +1,174 @@
+---
+import V3 from '../../layouts/V3.astro';
+import SchoolUI from '../../components/v3/SchoolUI.astro';
+import FoodieUI from '../../components/v3/FoodieUI.astro';
+import BakeryUI from '../../components/v3/BakeryUI.astro';
+const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const prods = [
+ {k:'school',n:'01',name:'School System',tag:'Ready to demo',line:'Fees, attendance and report cards, on the phone every parent already has.',pts:['Receipts can be cancelled with a reason, never deleted','Parents see an absence the same day','Report cards worked out and published in one click','Your school\'s name and colours on every screen'],cta:'See it with your school\'s name',href:'/contact?need=school'},
+ {k:'food',n:'02',name:'Foodie',tag:'Live demo',line:'Guests order from the table, the kitchen sees it the same second, and the owner sees what to do next.',pts:['Table ordering with no app to download','Guests build their burger layer by layer','Reviews, guest videos and rewards that bring people back','English, Somali and Arabic'],cta:'Open the live demo',href:'https://foodie-teal-rho.vercel.app/',ext:true},
+ {k:'bake',n:'03',name:'Divya\'s Healthy Treats',tag:'In progress',line:'A 19-year-old Mumbai bakery, getting a fast shop where people find cakes by what they eat.',pts:['Shop by need: gluten-free, keto, vegan, eggless','Gift boxes and a proper custom cake enquiry','Built to load fast on a phone','Work in progress with the owners'],cta:'Ask about a shop like this',href:'/contact?need=shop'},
+];
+---
+<V3 title="SomCivic | Concept A: Signal" concept="A">
+<section class="ah" id="top">
+  <div class="ah-bg" aria-hidden="true"><img src="/hero.webp" alt="" /><div class="ah-grid"></div><div class="ah-scan"></div></div>
+  <div class="vwrap ah-in">
+    <div class="ah-copy">
+      <p class="ah-live mono"><i></i>Hargeisa <b id="aclock">--:--:--</b></p>
+      <h1 class="ah-h"><span class="ln"><span>Software that runs</span></span><span class="ln"><span>schools, kitchens</span></span><span class="ln"><span>and shops.</span></span></h1>
+      <p class="ah-sub">SomCivic designs and builds systems in Hargeisa. Every product has a working demo you can open today, before you commit to anything.</p>
+      <div class="ah-cta"><a class="b1" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href="#work">See the products <Fragment set:html={arrow} /></a></div>
+    </div>
+    <div class="feed" aria-label="Sample activity from our products">
+      <div class="feed-h"><span class="mono">Live activity</span><span class="feed-f"><button class="on" data-k="all">All</button><button data-k="school">School</button><button data-k="food">Foodie</button><button data-k="bake">Shop</button></span></div>
+      <ol id="feed"></ol>
+      <p class="feed-n mono">Sample data, invented names</p>
+    </div>
+  </div>
+  <div class="vwrap"><dl class="strip">
+    <div><dt class="mono">Products</dt><dd>3</dd></div>
+    <div><dt class="mono">Live demos</dt><dd>2</dd></div>
+    <div><dt class="mono">Languages</dt><dd>EN · SO · AR</dd></div>
+    <div><dt class="mono">Runs on</dt><dd>Any phone browser</dd></div>
+    <div><dt class="mono">Built in</dt><dd>Hargeisa</dd></div>
+  </dl></div>
+</section>
+
+<section class="aw" id="work">
+  <div class="vwrap">
+    <div class="aw-head"><p class="mono kick">Our work</p><h2>Products you can<br/>open today.</h2><p>Not slides. Each one is a working system with real screens. Scroll through them.</p></div>
+    <div class="aw-grid">
+      <div class="aw-list">
+        {prods.map((p,i)=>(
+          <article class="aw-item" data-k={p.k} data-i={i}>
+            <div class="aw-top"><span class="aw-n mono">{p.n}</span><span class={'aw-tag '+p.k}>{p.tag}</span></div>
+            <h3>{p.name}</h3>
+            <p class="aw-line">{p.line}</p>
+            <ul>{p.pts.map(t=>(<li>{t}</li>))}</ul>
+            <a class="b2" href={p.href} target={p.ext?'_blank':undefined} rel={p.ext?'noopener':undefined}>{p.cta} <Fragment set:html={arrow} /></a>
+            <div class="aw-mob"></div>
+          </article>))}
+      </div>
+      <div class="aw-stage"><div class="aw-sticky">
+        <div class="aw-frame">
+          <div class="aw-bar"><i></i><i></i><i></i><span class="mono" id="awurl">School System, demo school</span></div>
+          <div class="aw-scenes">
+            <div class="aw-scene on" data-k="school"><SchoolUI id="a-sch" /></div>
+            <div class="aw-scene" data-k="food"><FoodieUI id="a-food" /></div>
+            <div class="aw-scene" data-k="bake"><BakeryUI id="a-bake" /></div>
+          </div>
+        </div>
+        <div class="aw-dots">{prods.map((p,i)=>(<i class={i===0?'on':''}></i>))}</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="anext"><div class="vwrap"><p class="mono">Next in the full build</p><p>Sketch my system, how we work, the school fees calculator, and the contact brief.</p></div></section>
+</V3>
+
+<style is:global>
+.ah{position:relative;min-height:100svh;padding:130px 0 28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.ah-bg{position:absolute;inset:0;z-index:-1}
+.ah-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(.55) contrast(1.1) brightness(.55);transform:scale(1.08);animation:ahz 24s var(--ease) infinite alternate}
+@keyframes ahz{to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.ah-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08090B 0%,rgba(8,9,11,.82) 38%,rgba(8,9,11,.35) 70%,rgba(8,9,11,.6)),linear-gradient(0deg,#08090B 0%,transparent 40%)}
+.ah-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 75%);z-index:1}
+.ah-scan{position:absolute;left:0;right:0;height:30vh;top:-30vh;background:linear-gradient(180deg,transparent,rgba(232,199,126,.08),transparent);animation:scan 7s linear infinite;z-index:1}
+@keyframes scan{to{top:110vh}}
+.ah-in{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;flex:1;width:100%}
+.ah-live{display:inline-flex;align-items:center;gap:10px;color:var(--tx2);padding:7px 12px;border:1px solid var(--bd);border-radius:10px;background:rgba(8,9,11,.5);margin:0 0 26px}
+.ah-live i{width:7px;height:7px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:rec 1.6s infinite}.ah-live b{color:var(--ink);font-weight:500}
+@keyframes rec{70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
+.ah-h{font-size:clamp(40px,5.4vw,88px);letter-spacing:-.055em;line-height:.95;font-weight:600}
+.ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.06em}.ln>span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.08s}.ln:nth-child(3)>span{animation-delay:.16s;background:linear-gradient(90deg,var(--gold),#F6E2B0 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:none}}
+.ah-sub{max-width:520px;font-size:clamp(17px,1.35vw,19px);color:var(--tx2);margin:26px 0 30px;opacity:0;animation:fade .8s .5s forwards}
+.ah-cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .8s .65s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.feed{background:rgba(12,14,17,.72);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);opacity:0;animation:fade .9s .8s forwards}
+.feed-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 12px;border-bottom:1px solid var(--bd)}
+.feed-h .mono{color:var(--mu);font-size:11px;display:flex;align-items:center;gap:8px}.feed-h .mono::before{content:'';width:6px;height:6px;border-radius:50%;background:#3DD68C;box-shadow:0 0 8px #3DD68C}
+.feed-f{display:flex;gap:2px;background:rgba(255,255,255,.04);border-radius:9px;padding:2px}
+.feed-f button{border:0;background:none;color:var(--mu);font:500 12px var(--fd);padding:5px 9px;border-radius:7px;cursor:pointer}.feed-f button.on{background:rgba(255,255,255,.1);color:var(--ink)}
+#feed{list-style:none;margin:0;padding:8px 0 0;height:330px;overflow:hidden;display:flex;flex-direction:column;gap:6px;mask-image:linear-gradient(180deg,#000 75%,transparent)}
+#feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:13.5px;animation:inl .6s var(--spring)}
+#feed li .p{font:500 10.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+#feed li .p.school{color:var(--school);background:color-mix(in srgb,var(--school) 14%,transparent)}#feed li .p.food{color:var(--food);background:color-mix(in srgb,var(--food) 14%,transparent)}#feed li .p.bake{color:var(--bake);background:color-mix(in srgb,var(--bake) 14%,transparent)}
+#feed li b{font-weight:500}#feed li small{display:block;color:var(--mu);font-size:12px}#feed li time{font:12px var(--fm);color:var(--mu)}
+@keyframes inl{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+.feed-n{color:var(--mu);font-size:10.5px;margin:10px 4px 0;opacity:.7}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);margin:40px 0 0;border-top:1px solid var(--bd)}
+.strip div{padding:16px 0 0}.strip div+div{padding-left:20px;border-left:1px solid var(--bd)}
+.strip dt{color:var(--mu);font-size:11px}.strip dd{margin:4px 0 0;font-size:19px;letter-spacing:-.02em;font-weight:500}
+.aw{padding:140px 0 80px;position:relative}
+.aw::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 400px at 80% 10%,color-mix(in srgb,var(--cur,var(--school)) 14%,transparent),transparent 70%);transition:background 1s;pointer-events:none}
+.kick{color:var(--gold);margin:0 0 18px}
+.aw-head{display:grid;grid-template-columns:auto 1fr;gap:10px 60px;align-items:end;margin-bottom:60px}.aw-head .kick{grid-column:1/-1}
+.aw-head h2{font-size:clamp(40px,5.2vw,80px);letter-spacing:-.05em}.aw-head>p:last-child{max-width:360px;color:var(--tx2);justify-self:end;margin:0}
+.aw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.aw-item{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.aw-item.on{opacity:1}
+.aw-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.aw-n{color:var(--mu)}
+.aw-tag{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.aw-tag.school{--c:var(--school)}.aw-tag.food{--c:var(--food)}.aw-tag.bake{--c:var(--bake)}
+.aw-item h3{font-size:clamp(34px,3.6vw,54px);letter-spacing:-.045em}
+.aw-line{font-size:19px;color:var(--tx2);margin:14px 0 20px;max-width:460px}
+.aw-item ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.aw-item li{display:flex;gap:12px;color:var(--tx2);font-size:15.5px}.aw-item li::before{content:'';width:14px;height:1px;background:var(--gold);margin-top:12px;flex:none}
+.aw-item .b2{align-self:flex-start}
+.aw-sticky{position:sticky;top:12vh;height:76vh;display:flex;flex-direction:column;justify-content:center}
+.aw-frame{border-radius:20px;border:1px solid var(--bd);background:linear-gradient(180deg,#111418,#0B0D10);overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.9)}
+.aw-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--bd)}.aw-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14)}
+.aw-bar span{margin:0 auto;color:var(--mu);font-size:11px;background:rgba(255,255,255,.05);padding:4px 14px;border-radius:7px;text-transform:none;letter-spacing:.02em}
+.aw-scenes{position:relative;height:min(62vh,560px)}
+.aw-scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
+.aw-scene.on{opacity:1;transform:none;pointer-events:auto}
+.aw-scene .ui{transform:scale(var(--sc-s,.92))}
+.aw-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}.aw-dots i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s,width .4s var(--spring)}.aw-dots i.on{background:var(--gold);width:44px}
+.aw-mob{display:none}
+.anext{padding:40px 0 100px}.anext .vwrap{border:1px dashed var(--bd);border-radius:16px;padding:22px 26px;color:var(--mu)}.anext p{margin:0}.anext .mono{color:var(--gold);margin-bottom:6px}
+@media(max-height:760px){.aw-scene .ui{--sc-s:.78}}
+@media(max-width:980px){
+  .ah{padding-top:110px}.ah-in{grid-template-columns:1fr;gap:36px}#feed{height:250px}
+  .strip{grid-template-columns:repeat(3,1fr);row-gap:16px}.strip div:nth-child(4){padding-left:0;border-left:0}
+  .aw-head{grid-template-columns:1fr}.aw-head>p:last-child{justify-self:start}
+  .aw-grid{grid-template-columns:1fr}.aw-stage{display:none}.aw-item{min-height:0;opacity:1;padding:20px 0 60px}
+  .aw-mob{display:block;margin-top:40px;border-radius:20px;border:1px solid var(--bd);background:#0E1013;padding:30px 0 50px;overflow:hidden}
+}
+@media(max-width:560px){.ah-h{font-size:9.2vw}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(odd){padding-left:0;border-left:0}.strip div:nth-child(4){padding-left:20px;border-left:1px solid var(--bd)}.feed-f button{padding:5px 6px}}
+</style>
+<script>
+const ck=document.getElementById('aclock')!;const tick=()=>{ck.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Mogadishu'});};tick();setInterval(tick,1000);
+const EV:[string,string,string][]= [
+ ['school','Receipt R-2027-0113 recorded','Hillside Academy · $120.00 · Mobile money'],
+ ['food','Table 4 sent to the kitchen','The Big One · extra cheddar'],
+ ['bake','New order #218','Flourless chocolate cake · 500 g'],
+ ['school','Ayaan Warsame marked present','Grade 5 East · parent notified'],
+ ['food','Review in: 5 stars','Table 11 · "Fries were perfect"'],
+ ['school','Report cards published','Grade 7 · 64 parents can open them'],
+ ['bake','Custom cake enquiry','Eggless · 2 kg · for 14 Feb'],
+ ['food','Returning guest','Free fries claimed · visit 3'],
+ ['school','3 absences this month','Added to the call list'],
+ ['food','Guest video approved','10 seconds · 10% off next visit'],
+ ['bake','Shop filter: gluten-free','12 cakes shown'],
+];
+const feed=document.getElementById('feed')!;let k='all',i=0;
+const add=()=>{let e;let n=0;do{e=EV[i++%EV.length];n++}while(k!=='all'&&e[0]!==k&&n<20);
+ const li=document.createElement('li');const lab={school:'School',food:'Foodie',bake:'Shop'}[e[0]];
+ const t=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Mogadishu',hour:'2-digit',minute:'2-digit'});
+ li.innerHTML=`<span class="p ${e[0]}">${lab}</span><div><b>${e[1]}</b><small>${e[2]}</small></div><time>${t}</time>`;feed.prepend(li);while(feed.children.length>7)feed.lastElementChild!.remove();};
+for(let j=0;j<5;j++)add();setInterval(add,2400);
+document.querySelectorAll<HTMLButtonElement>('.feed-f button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.feed-f button').forEach(x=>x.classList.toggle('on',x===b));k=b.dataset.k!;feed.innerHTML='';for(let j=0;j<5;j++)add();});
+// sticky product scenes
+const items=[...document.querySelectorAll<HTMLElement>('.aw-item')],scenes=[...document.querySelectorAll<HTMLElement>('.aw-scene')],dots=[...document.querySelectorAll('.aw-dots i')];
+const urls={school:'School System, demo school',food:'Foodie, live demo',bake:'Divya\'s shop, in progress'} as Record<string,string>;
+const cols={school:'var(--school)',food:'var(--food)',bake:'var(--bake)'} as Record<string,string>;
+const aw=document.querySelector<HTMLElement>('.aw')!,url=document.getElementById('awurl')!;
+const mob=matchMedia('(max-width:980px)');
+if(mob.matches){items.forEach((it,j)=>{it.querySelector('.aw-mob')!.appendChild(scenes[j].firstElementChild!);});}
+const set=(j:number)=>{items.forEach((x,m)=>x.classList.toggle('on',m===j));scenes.forEach((s,m)=>{s.classList.toggle('on',m===j);s.querySelector('.ui')?.classList.toggle('on',m===j)});dots.forEach((d,m)=>d.classList.toggle('on',m===j));const kk=items[j].dataset.k!;url.textContent=urls[kk];aw.style.setProperty('--cur',cols[kk]);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const j=+(e.target as HTMLElement).dataset.i!;if(mob.matches)e.target.querySelector('.ui')?.classList.add('on');else set(j);}}),{rootMargin:'-45% 0px -45% 0px'});
+items.forEach(it=>io.observe(it));if(!mob.matches)set(0);
+</script>
