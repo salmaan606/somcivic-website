@@ -53,7 +53,7 @@ const site = 'https://somcivic-website.pages.dev';
     <div class="vwrap">
       <div class="vf-cta">
         <h2>Tell us what needs<br/>to work better.</h2>
-        <div class="vf-b"><a class="b1 gold" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to discuss a system.')}`} target="_blank" rel="noopener">WhatsApp {PHONE}</a></div>
+        <div class="vf-b"><a class="b1 gold" href="/contact">Book a demo</a><a class="b2" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to discuss a system.')}`} target="_blank" rel="noopener">WhatsApp {PHONE}</a></div>
       </div>
       <div class="vf-cols">
         <div class="vf-brand"><a class="vlogo" href="/"><Logo size={26} /><span><b>Som</b>Civic</span></a><p>Government and institutional software, engineered in Hargeisa.</p><p class="vf-addr">SomCivic Ltd<br/>{ADDRESS}</p></div>
@@ -88,7 +88,7 @@ html[data-theme=light] .vnav .vlogo svg polygon:first-child{fill:#59636E}
 .vmenu.open nav a{opacity:1;transform:none}.vmenu nav small{font:500 12px var(--fm);color:var(--mu)}
 .vmfoot{display:flex;flex-direction:column;gap:14px;color:var(--mu)}.vmfoot .b1{align-self:flex-start}
 .vfoot{padding:120px 0 30px;position:relative;overflow:hidden}
-.vfoot::before{content:'';position:absolute;left:50%;top:-200px;width:1200px;height:500px;translate:-50% 0;background:radial-gradient(closest-side,rgba(232,199,126,.14),transparent);pointer-events:none}
+.vfoot::before{content:none;position:absolute;left:50%;top:-200px;width:1200px;height:500px;translate:-50% 0;background:radial-gradient(closest-side,rgba(232,199,126,.14),transparent);pointer-events:none}
 .vf-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:70px;border-bottom:1px solid var(--bd);position:relative}
 .vf-cta h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.055em}.vf-b{display:flex;gap:12px;flex-wrap:wrap}
 .vf-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;padding:50px 0}

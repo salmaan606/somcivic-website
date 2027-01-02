@@ -27,3 +27,12 @@ h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.03;margin:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* Taste pass: labels in sentence case and the body face, no eyebrows */
+.mono{text-transform:none;letter-spacing:0}
+.vf-h,.cmd-g,.cmd-ans small,.sx-kick,.sx-lh,.legal .upd,.ct-kick,.ct-direct span,.bh,.cs-meta span,.cs-kick,.cs-row.cs-hd,.cs-flow .fw,.cs-nx span,.hlbl,.shp-hero small{text-transform:none!important;letter-spacing:0!important;font-family:var(--fd)!important;font-size:13px!important}
+.kick{text-transform:none;letter-spacing:0;font-family:var(--fd);font-size:14px}.kick::before{display:none}
+/* Taste pass: no 01/02 numbering */
+.sx-n,.cs-flow .fn,.vmenu small,.ct-form legend i,fieldset legend i{display:none!important}
+.ct-next li{padding-left:0!important}.ct-next li::before{content:none!important}
+.cs-shot{overflow-x:clip}

@@ -21,7 +21,7 @@ const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true
     <p class="cs-lead">{p.lead}</p>
     <div class="cs-meta"><div><span>Built for</span><b>{p.who}</b></div><div><span>Status</span><b>{STAT[p.status] ?? p.status}</b></div></div>
     <div class="cs-ctas">
-      {p.live && <a class="btn" href={p.live} target="_blank" rel="noopener">Open the live demo <Fragment set:html={arrow} /></a>}
+      {p.live && <a class="btn" href={p.live} target="_blank" rel="noopener">Open the live demo</a>}
       <a class={p.live ? 'btn ghost' : 'btn'} href={`/contact?need=${encodeURIComponent(p.name)}`}>{cta}</a>
     </div>
   </header>

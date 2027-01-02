@@ -45,10 +45,9 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
   <div class="bh-wash" aria-hidden="true"></div>
   <div class="vwrap bh-in">
     <div class="bh-copy">
-      <p class="kick">Government and institutional software · Hargeisa</p>
       <h1 class="bh-h">The systems<br/>that run your<span class="bh-word" aria-live="polite">{tabs.map((t,i)=>(<span class={'w'+(i===0?' on':'')}>{t.word.split('').map((c,j)=>(<i style={`--j:${j}`}>{c}</i>))}<i class="pt" style={`--j:${t.word.length}`}>.</i></span>))}</span></h1>
       <p class="bh-sub">SomCivic designs, builds and supports systems for ministries and municipalities, and for the schools and businesses that serve the public. Every engagement begins with a working demo.</p>
-      <div class="bh-cta"><a class="b1" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href="#work">Explore our work <Fragment set:html={arrow} /></a></div>
+      <div class="bh-cta"><a class="b1" href="/contact">Book a demo</a><a class="b2" href="#work">Explore our work</a></div>
     </div>
     <div class="bh-stage">
       <div class="seg" role="tablist" aria-label="Choose a sector"><span class="seg-pill" aria-hidden="true"><i></i></span>
@@ -61,14 +60,13 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="bd lt" id="build">
   <div class="vwrap">
-    <div class="sec-head rv"><p class="kick">What we build</p><h2 class="h2">Built for the public sector.<br/>Proven across sectors.</h2><p class="lede">Our core work is systems for government. The same engineering runs our products for schools, restaurants and shops, and we stay to support every system we build.</p></div>
+    <div class="sec-head rv"><h2 class="h2">Built for the public sector.<br/>Proven across sectors.</h2><p class="lede">Our core work is systems for government. The same engineering runs our products for schools, restaurants and shops, and we stay to support every system we build.</p></div>
     <div class="bd-list">
       {sectors.map((s,i)=>(
         <a class={'bd-row rv'+(i===0?' on':'')} href={s.href} style={`--c:${s.c}`}>
-          <span class="bd-n mono">{s.n}</span>
           <h3>{s.name}</h3>
-          <div class="bd-body"><p>{s.d}</p><div class="bd-chips">{s.chips.map(c=>(<span>{c}</span>))}</div></div>
-          <span class="bd-go">{s.link} <Fragment set:html={arrow} /></span>
+          <div class="bd-body"><p>{s.d}</p></div>
+          <span class="bd-go">{s.link}</span>
         </a>))}
     </div>
   </div>
@@ -76,27 +74,27 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="aw dk" id="work">
   <div class="vwrap">
-    <div class="aw-head rv"><p class="kick">Selected work</p><h2 class="h2">Our work,<br/>in real screens.</h2><p class="lede">Public sector platforms first, then the products already running as working systems. Open the live demo where there is one.</p></div>
+    <div class="aw-head rv"><h2 class="h2">Our work,<br/>in real screens.</h2><p class="lede">Public sector platforms first, then the products already running as working systems. Open the live demo where there is one.</p></div>
     <div class="gv-sec gv-first">
-      <div class="gv-head rv"><p class="kick">Public sector</p><h3>Systems for ministries and municipalities</h3><p>Two platforms for public services, both under development.</p></div>
+      <div class="gv-head rv"><h3>Systems for ministries and municipalities</h3><p>Two platforms for public services, both under development.</p></div>
       <div class="gv-cards">
         {gov.map(g=>(
           <a class="gv-card rv" href={`/projects/${g.slug}`} style={`--c:${g.color}`}>
             <div class="gv-img"><img src={g.img} alt={g.alt} loading="lazy" width="1400" height="1120" /></div>
-            <div class="gv-txt"><span class="aw-tag">{g.status}</span><h4>{g.name}</h4><p>{g.title}</p><span class="bd-go">Read the project <Fragment set:html={arrow} /></span></div>
+            <div class="gv-txt"><span class="aw-tag">{g.status}</span><h4>{g.name}</h4><p>{g.title}</p><span class="bd-go">Read the project</span></div>
           </a>))}
       </div>
     </div>
-    <div class="pr-head rv"><p class="kick">Products</p><h3>Systems in the hands of schools, restaurants and shops</h3></div>
+    <div class="pr-head rv"><h3>Systems in the hands of schools, restaurants and shops</h3></div>
     <div class="aw-grid">
       <div class="aw-list">
         {work.map((w,i)=>(
           <article class="aw-item" data-k={w.p.slug} data-i={i} style={`--c:${w.p.color}`}>
-            <div class="aw-top"><span class="aw-n mono">0{i+1}</span><span class="aw-tag">{w.p.status}</span></div>
+            <div class="aw-top"><span class="aw-tag">{w.p.status}</span></div>
             <h3>{w.p.name}</h3>
             <p class="aw-line">{w.p.lead.split('. ')[0]}.</p>
             <ul>{w.pts.map(t=>(<li>{t}</li>))}</ul>
-            <div class="aw-btns"><a class="b1 gold" href={w.href} target={w.ext?'_blank':undefined} rel={w.ext?'noopener':undefined}>{w.cta} <Fragment set:html={arrow} /></a>{w.p.slug!=='divyas' && <a class="b2" href={`/projects/${w.p.slug}`}>Read the project</a>}</div>
+            <div class="aw-btns"><a class="b1 gold" href={w.href} target={w.ext?'_blank':undefined} rel={w.ext?'noopener':undefined}>{w.cta}</a>{w.p.slug!=='divyas' && <a class="b2" href={`/projects/${w.p.slug}`}>Read the project</a>}</div>
             <div class="aw-mob"></div>
           </article>))}
       </div>
@@ -117,17 +115,17 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="by lt" id="yours">
   <div class="vwrap">
-    <div class="by-head rv"><p class="kick">Your brand</p><h2 class="h2">Your name on every screen.</h2><p class="lede">Each client receives its own system, under its own name and colours. Your customers never see ours. Enter your organisation's name to preview it.</p></div>
+    <div class="by-head rv"><h2 class="h2">Your name on every screen.</h2><p class="lede">Each client receives its own system, under its own name and colours. Your customers never see ours. Enter your organisation's name to preview it.</p></div>
     <div class="by-ctl rv">
       <label class="by-in"><span class="mono">Organisation name</span><input id="bname" placeholder="e.g. Ministry of Education" maxlength="28" autocomplete="off" /></label>
       <div class="by-sw"><span class="mono">Brand colour</span><div>{swatches.map((c,i)=>(<button type="button" aria-label={`Brand colour ${i+1}`} style={`--c:${c}`} data-c={c}></button>))}</div></div>
       <button type="button" class="b2" id="brnd">Try an example</button>
     </div>
     <div class="by-row" id="byrow">
-      <div class="by-cell"><div class="by-lab mono">Operations</div><div class="by-fit"><div class="bp bp-dark" style="--sc:#17694C"><div class="bp-bar"><span class="bp-ini" data-b-init>CO</span><b data-b-name>City Operations</b><i></i></div><img src="/gov/ops-m.webp" alt="Operations control center on a phone" width="470" height="860" loading="lazy" decoding="async" /></div></div></div>
-      <div class="by-cell"><div class="by-lab mono">School System</div><div class="by-fit"><div class="bp" style="--sc:#12302A"><div class="bp-bar"><span class="bp-ini" data-b-init>H</span><b data-b-name>Hanaqaad</b><i></i></div><img src="/school/parent-m.webp" alt="Parent view of results, attendance and fees" width="420" height="728" loading="lazy" decoding="async" /></div></div></div>
-      <div class="by-cell"><div class="by-lab mono">Foodie</div><div class="by-fit"><div class="bp" style="--sc:#D9711C"><div class="bp-bar"><span class="bp-ini" data-b-init>BH</span><b data-b-name>Burger House</b><i></i></div><img src="/foodie/builder-m.webp" alt="Guest building a burger layer by layer" width="299" height="562" loading="lazy" decoding="async" /></div></div></div>
-      <div class="by-cell"><div class="by-lab mono">Online shop</div><div class="by-fit"><div class="bp bp-shop"><ShopUI variant="mobile" /></div></div></div>
+      <div class="by-cell"><div class="by-lab">Operations</div><div class="by-fit"><div class="bp bp-dark" style="--sc:#17694C"><div class="bp-bar"><span class="bp-ini" data-b-init>CO</span><b data-b-name>City Operations</b><i></i></div><img src="/gov/ops-m.webp" alt="Operations control center on a phone" width="470" height="860" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab">School System</div><div class="by-fit"><div class="bp" style="--sc:#12302A"><div class="bp-bar"><span class="bp-ini" data-b-init>H</span><b data-b-name>Hanaqaad</b><i></i></div><img src="/school/parent-m.webp" alt="Parent view of results, attendance and fees" width="420" height="728" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab">Foodie</div><div class="by-fit"><div class="bp" style="--sc:#D9711C"><div class="bp-bar"><span class="bp-ini" data-b-init>BH</span><b data-b-name>Burger House</b><i></i></div><img src="/foodie/builder-m.webp" alt="Guest building a burger layer by layer" width="299" height="562" loading="lazy" decoding="async" /></div></div></div>
+      <div class="by-cell"><div class="by-lab">Online shop</div><div class="by-fit"><div class="bp bp-shop"><ShopUI variant="mobile" /></div></div></div>
     </div>
   </div>
 </section>
@@ -135,9 +133,9 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 <section class="st dk" id="standards">
   <div class="vwrap st-grid">
     <div>
-      <div class="rv"><p class="kick">Engineering standards</p><h2 class="h2">Built to the standard institutions expect.</h2></div>
-      <ol class="st-list">{principles.map(([t,d],i)=>(<li class="rv"><span class="mono">0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div></li>))}</ol>
-      <a class="b2" href="/security">Security and data <Fragment set:html={arrow} /></a>
+      <div class="rv"><h2 class="h2">Built to the standard institutions expect.</h2></div>
+      <ol class="st-list">{principles.map(([t,d],i)=>(<li class="rv"><div><h3>{t}</h3><p>{d}</p></div></li>))}</ol>
+      <a class="b2" href="/security">Security and data</a>
     </div>
     <div class="feed rv" aria-label="Example activity log">
       <div class="feed-h"><span class="mono">Activity log</span><span class="feed-f"><button class="on" data-k="all">All</button><button data-k="school">School</button><button data-k="food">Foodie</button><button data-k="bake">Shop</button><button data-k="gov">Public</button></span></div>
@@ -149,11 +147,10 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="hw lt" id="how">
   <div class="vwrap">
-    <div class="sec-head rv"><p class="kick">How we work</p><h2 class="h2">From first conversation<br/>to daily use.</h2><p class="lede">A clear process, with a working system in front of you before any commitment.</p></div>
-    <ol class="hw-steps" id="hwsteps">{steps.map(([t,d],i)=>(<li style={`--i:${i}`}><span class="hw-dot"></span><span class="mono">Step 0{i+1}</span><h3>{t}</h3><p>{d}</p></li>))}</ol>
+    <div class="sec-head rv"><h2 class="h2">From first conversation<br/>to daily use.</h2><p class="lede">A clear process, with a working system in front of you before any commitment.</p></div>
+    <ol class="hw-steps" id="hwsteps">{steps.map(([t,d],i)=>(<li style={`--i:${i}`}><span class="hw-dot"></span><h3>{t}</h3><p>{d}</p></li>))}</ol>
     <div class="fc rv" id="calc">
       <div class="fc-l">
-        <p class="kick">For schools</p>
         <h3>How much is your school owed right now?</h3>
         <p>Move the sliders to match your school. The School System shows the exact figure, by class and by family, every morning.</p>
         <label><span>Students</span><output id="o-s">600</output><input type="range" id="r-s" min="50" max="3000" step="50" value="600" /></label>
@@ -164,7 +161,7 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
         <div class="fc-big"><small class="mono">Unpaid each month</small><b id="o-m">$4,200</b></div>
         <div class="fc-bars" id="fcbars" aria-hidden="true">{Array.from({length:10}).map((_,i)=>(<i style={`--i:${i}`}><span></span></i>))}</div>
         <div class="fc-row"><div><small class="mono">Over a school year</small><b id="o-y">$42,000</b></div><div><small class="mono">Families to follow up</small><b id="o-n">120</b></div></div>
-        <a class="b1 gold" href="/contact?need=School%20System">See it with your school's name <Fragment set:html={arrow} /></a>
+        <a class="b1 gold" href="/contact?need=School%20System">See it with your school's name</a>
         <p class="fc-note">An estimate from the numbers you enter, over a ten-month school year.</p>
       </div>
     </div>
@@ -179,7 +176,7 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 @property --k{syntax:'<color>';inherits:true;initial-value:#2452C7}
 .bh,.hd{transition:--k .9s var(--ease)}
 .bh::before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(11,13,16,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,13,16,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 60%,transparent)}
-.bh-wash{position:absolute;z-index:-1;right:-8%;top:0;width:62%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 24%,transparent),transparent);filter:blur(30px)}
+.bh-wash{display:none;position:absolute;z-index:-1;right:-8%;top:0;width:62%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 24%,transparent),transparent);filter:blur(30px)}
 .bh-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;width:100%}
 .bh-h{font-size:clamp(42px,5.4vw,86px);letter-spacing:-.055em;line-height:1.02;font-weight:600}
 .bh-word{display:grid;height:1.12em;overflow:hidden;color:var(--k);margin-top:.02em}
@@ -205,7 +202,7 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 /* build */
 .bd{padding:140px 0 120px}
 .bd-list{border-top:1px solid var(--bd)}
-.bd-row{display:grid;grid-template-columns:70px 1.1fr 1.4fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--bd);position:relative;transition:padding .5s var(--ease)}
+.bd-row{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--bd);position:relative;transition:padding .5s var(--ease)}
 .bd-row::before{content:'';position:absolute;left:-24px;right:-24px;top:0;bottom:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);opacity:0;transition:opacity .4s;border-radius:14px;z-index:-1}
 .bd-row:hover::before,.bd-row.on::before{opacity:1}
 .bd-n{color:var(--mu)}
@@ -218,13 +215,13 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .bd-go svg{transition:transform .3s var(--spring)}.bd-row:hover .bd-go svg,.gv-card:hover .bd-go svg{transform:translateX(4px)}
 /* work */
 .aw{padding:140px 0 120px;position:relative;border-radius:36px 36px 0 0}
-.aw::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 400px at 80% 10%,color-mix(in srgb,var(--cur,#3FA77A) 16%,transparent),transparent 70%);transition:background 1s;pointer-events:none;border-radius:inherit}
+/* glow removed */.aw::before{content:none;position:absolute;inset:0;transition:background 1s;pointer-events:none;border-radius:inherit}
 .aw-head{display:grid;grid-template-columns:1.2fr .8fr;gap:10px 60px;align-items:end;margin-bottom:40px;position:relative}.aw-head .kick{grid-column:1/-1}.aw-head .lede{justify-self:end;margin:0}
 .aw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;position:relative}
 .aw-item{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
 .aw-item.on{opacity:1}
 .aw-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.aw-n{color:var(--mu)}
-.aw-tag{display:inline-block;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.aw-tag{display:inline-flex;align-items:center;gap:7px;font:500 13.5px var(--fd);color:var(--c)}.aw-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .aw-item h3{font-size:clamp(34px,3.6vw,54px);letter-spacing:-.045em}
 .aw-line{font-size:19px;color:var(--tx2);margin:14px 0 20px;max-width:470px}
 .aw-item ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
@@ -268,8 +265,8 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 #brnd{height:52px}
 .by-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .by-cell{border:1px solid var(--bd);border-radius:20px;background:linear-gradient(180deg,#14171B,#0C0E11);padding:14px 0 0;overflow:hidden;position:relative}
-.by-cell::after{content:'';position:absolute;inset:0;background:radial-gradient(300px 200px at 50% 0%,color-mix(in srgb,var(--yc) 22%,transparent),transparent);pointer-events:none;transition:background .5s}
-.by-lab{color:#8E959D;font-size:10.5px;padding:0 16px}
+
+.by-lab{color:#A9AFB6;font-size:13.5px;font-weight:500;padding:2px 18px}
 .by-fit{height:470px;display:grid;place-items:center;padding:6px 0 0}
 .bp{--sc:#1F6B4F;position:relative;width:226px;height:452px;border-radius:34px;background:#0B0D10;padding:7px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 40px 70px -30px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column}
 .bp>img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;border-radius:0 0 27px 27px}
@@ -286,7 +283,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .st{padding:140px 0}
 .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .st-list{list-style:none;padding:0;margin:40px 0 36px;border-top:1px solid var(--bd)}
-.st-list li{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:22px 0;border-bottom:1px solid var(--bd)}
+.st-list li{display:grid;grid-template-columns:1fr;gap:10px;padding:22px 0;border-bottom:1px solid var(--bd)}
 .st-list .mono{color:var(--gold);padding-top:6px}.st-list h3{font-size:22px;letter-spacing:-.03em}.st-list p{margin:6px 0 0;color:var(--tx2);font-size:15.5px}
 .feed{position:sticky;top:110px;background:rgba(18,21,25,.8);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 .feed-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 12px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
@@ -295,7 +292,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .feed-f button{border:0;background:none;color:var(--mu);font:500 12px var(--fd);padding:5px 9px;border-radius:7px;cursor:pointer}.feed-f button.on{background:rgba(255,255,255,.1);color:var(--ink)}
 #feed{list-style:none;margin:0;padding:8px 0 0;height:440px;overflow:hidden;display:flex;flex-direction:column;gap:6px;mask-image:linear-gradient(180deg,#000 78%,transparent)}
 #feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:13.5px;animation:inl .6s var(--spring)}
-#feed .p{font:500 10.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+#feed .p{font:500 12.5px var(--fd);color:var(--c)}
 #feed b{font-weight:500}#feed small{display:block;color:var(--mu);font-size:12px}#feed time{font:12px var(--fm);color:var(--mu)}
 @keyframes inl{from{opacity:0;transform:translateY(-14px) scale(.98)}}
 .feed-n{color:var(--mu);font-size:13px;margin:10px 4px 0}
@@ -317,7 +314,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .fc-l input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--school);box-shadow:0 4px 10px rgba(0,0,0,.2);cursor:grab}
 .fc-l input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--school);cursor:grab}
 .fc-r{background:#0F1A15;color:#EEF3F0;padding:44px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
-.fc-r::before{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:radial-gradient(closest-side,rgba(63,167,122,.3),transparent)}
+.fc-r::before{content:none;position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:radial-gradient(closest-side,rgba(63,167,122,.3),transparent)}
 .fc-r small{color:#8FB3A2;font-size:11px}.fc-big b{display:block;font-size:clamp(48px,5.4vw,80px);letter-spacing:-.05em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
 .fc-bars{display:flex;align-items:flex-end;gap:8px;height:110px}
 .fc-bars i{flex:1;height:100%;display:flex;align-items:flex-end}.fc-bars span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#5CC596,#2F7D5B);height:calc(var(--h,.3)*100%);transition:height .6s var(--spring);transition-delay:calc(var(--i)*30ms)}
@@ -329,7 +326,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 @media(max-width:980px){
  .bh-in{grid-template-columns:1fr;gap:40px}.seg{margin-left:0}
  .sec-head,.aw-head,.gv-head{grid-template-columns:1fr}.sec-head .lede,.aw-head .lede,.gv-head p{justify-self:start}
- .bd-row{grid-template-columns:44px 1fr;gap:8px 14px}.bd-body,.bd-go{grid-column:2}
+ .bd-row{grid-template-columns:1fr;gap:8px 14px}
  .aw-grid{grid-template-columns:1fr}.aw-stage{display:none}.aw-item{min-height:0;opacity:1;padding:20px 0 60px}
  .aw-mob{display:block;margin-top:36px;border-radius:20px;border:1px solid var(--bd);background:#0E1013;padding:30px 0 50px;overflow:hidden}.aw-mob:has(.shot){padding:16px 0 20px}
  .gv-cards{grid-template-columns:1fr}
