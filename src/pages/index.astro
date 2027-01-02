@@ -4,14 +4,15 @@ import SchoolUI from '../components/v3/SchoolUI.astro';
 import FoodieUI from '../components/v3/FoodieUI.astro';
 import BakeryUI from '../components/v3/BakeryUI.astro';
 import GovUI from '../components/v3/GovUI.astro';
+import HeroDevice from '../components/v3/HeroDevice.astro';
 import { projects } from '../data/projects';
 const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const P = Object.fromEntries(projects.map(p => [p.slug, p]));
 const tabs = [
- {k:'school',sector:'Education',name:'School System',word:'school',say:'Fees, attendance and report cards in one system, visible to every parent.'},
- {k:'food',sector:'Hospitality',name:'Foodie',word:'restaurant',say:'Table ordering, a kitchen display and guest insight for restaurants.'},
+ {k:'school',sector:'Schools',name:'School System',word:'school',say:'Fees, attendance and report cards in one system, visible to every parent.'},
+ {k:'food',sector:'Restaurants',name:'Foodie',word:'restaurant',say:'Table ordering, a kitchen display and guest insight for restaurants.'},
  {k:'bake',sector:'Retail',name:'Divya\'s Healthy Treats',word:'business',say:'A fast online shop for a 19-year-old Mumbai bakery, built with its owners.'},
- {k:'gov',sector:'Public sector',name:'ANPR and WasteOps',word:'ministry',say:'Plate recognition and waste collection tracking for public services.'},
+ {k:'gov',sector:'Government',name:'ANPR and WasteOps',word:'ministry',say:'Plate recognition and waste collection tracking for public services.'},
 ];
 const sectors = [
  {n:'01',name:'Education',c:'var(--school)',d:'Fee management, attendance, report cards and parent access for schools of any size.',chips:['Fees and receipts','Attendance','Report cards','Parent app'],href:'/projects/school',link:'School System'},
@@ -48,19 +49,15 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
   <div class="vwrap bh-in">
     <div class="bh-copy">
       <p class="kick">Software engineering · Hargeisa, Somaliland</p>
-      <h1 class="bh-h"><span class="l1">Systems engineered</span> <span class="l2">around how your</span> <span class="bh-rot" aria-live="polite">{tabs.map((t,i)=>(<span class={i===0?'on':''}>{t.word}</span>))}</span> <span class="l3">works.</span></h1>
+      <h1 class="bh-h">The systems<br/>that run your<span class="bh-word" aria-live="polite">{tabs.map((t,i)=>(<span class={'w'+(i===0?' on':'')}>{t.word.split('').map((c,j)=>(<i style={`--j:${j}`}>{c}</i>))}<i class="pt" style={`--j:${t.word.length}`}>.</i></span>))}</span></h1>
       <p class="bh-sub">SomCivic designs, builds and supports systems for schools, businesses and public institutions. Every engagement begins with a working demo.</p>
       <div class="bh-cta"><a class="b1" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href="#work">Explore our work <Fragment set:html={arrow} /></a></div>
-      <div class="bh-tabs" role="tablist" aria-label="Our products">
-        {tabs.map((t,i)=>(<button type="button" role="tab" aria-selected={i===0?'true':'false'} class={i===0?'on':''} data-k={t.k}><span class="bar"><i></i></span><small>{t.sector}</small><b>{t.name}</b></button>))}
-      </div>
     </div>
     <div class="bh-stage">
-      <div class="bh-scene on" data-k="school"><SchoolUI id="h-sch" /></div>
-      <div class="bh-scene" data-k="food"><FoodieUI id="h-food" /></div>
-      <div class="bh-scene" data-k="bake"><BakeryUI id="h-bake" /></div>
-      <div class="bh-scene" data-k="gov"><GovUI id="h-gov" /></div>
-      <p class="bh-say" id="bsay">{tabs[0].say}</p>
+      <div class="seg" role="tablist" aria-label="Choose a sector"><span class="seg-pill" aria-hidden="true"><i></i></span>
+        {tabs.map((t,i)=>(<button type="button" role="tab" aria-selected={i===0?'true':'false'} class={i===0?'on':''} data-k={t.k} data-i={i}>{t.sector}</button>))}
+      </div>
+      <HeroDevice />
     </div>
   </div>
 </section>
@@ -179,32 +176,32 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <style is:global>
 /* hero */
-.bh{position:relative;min-height:100svh;padding:120px 0 40px;display:flex;align-items:center;overflow:hidden;isolation:isolate;--k:var(--school)}
+.bh{position:relative;min-height:100svh;padding:120px 0 50px;display:flex;align-items:center;overflow:hidden;isolation:isolate;--k:var(--school)}
 .bh[data-k=food]{--k:var(--food)}.bh[data-k=bake]{--k:var(--bake)}.bh[data-k=gov]{--k:var(--govc)}
 @property --k{syntax:'<color>';inherits:true;initial-value:#3FA77A}
-.bh{transition:--k 1s}
+.bh,.hd{transition:--k .9s var(--ease)}
 .bh::before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(11,13,16,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,13,16,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 60%,transparent)}
-.bh-wash{position:absolute;z-index:-1;right:-10%;top:-10%;width:75%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 36%,transparent),transparent);filter:blur(20px)}
-.bh-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%}
-.bh-h{font-size:clamp(42px,5.2vw,84px);letter-spacing:-.055em;line-height:1;font-weight:600}
-.bh-h>span{display:inline}
-.bh-rot{display:inline-grid!important;vertical-align:bottom;overflow:hidden;height:1.04em;color:var(--k);transition:width .7s var(--ease)}
-.bh-rot span{grid-area:1/1;justify-self:start;white-space:nowrap;transform:translateY(100%);opacity:0;transition:transform .7s var(--ease),opacity .5s}
-.bh-rot span.on{transform:none;opacity:1}.bh-rot span.out{transform:translateY(-100%);opacity:0}
-.bh-sub{font-size:clamp(17px,1.35vw,19px);color:var(--tx2);max-width:520px;margin:24px 0 28px}
+.bh-wash{position:absolute;z-index:-1;right:-8%;top:0;width:62%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 24%,transparent),transparent);filter:blur(30px)}
+.bh-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;width:100%}
+.bh-h{font-size:clamp(42px,5.4vw,86px);letter-spacing:-.055em;line-height:1.02;font-weight:600}
+.bh-word{display:grid;height:1.12em;overflow:hidden;color:var(--k);margin-top:.02em}
+.bh-word .w{grid-area:1/1;white-space:nowrap}
+.bh-word i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .55s var(--ease) calc(var(--j)*28ms)}
+.bh-word .w.on i{transform:none;transition-delay:calc(var(--j)*28ms + 220ms)}
+.bh-word .w.out i{transform:translateY(-110%)}
+.bh-word .pt{color:var(--ink)}
+.bh-sub{font-size:clamp(17px,1.3vw,19px);color:var(--tx2);max-width:500px;margin:26px 0 30px}
 .bh-cta{display:flex;gap:12px;flex-wrap:wrap}
-.bh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:46px;max-width:620px}
-.bh-tabs button{text-align:left;border:0;background:none;padding:0;cursor:pointer;font-family:var(--fd);color:var(--mu);transition:color .3s}
-.bh-tabs .bar{display:block;height:3px;border-radius:3px;background:rgba(11,13,16,.1);overflow:hidden;margin-bottom:10px}
-.bh-tabs .bar i{display:block;height:100%;width:0;background:var(--k)}
-.bh-tabs button.on{color:var(--ink)}.bh-tabs button.on .bar i{animation:fill var(--dur,6s) linear forwards}
-.bh-tabs button.done .bar i{width:100%;background:rgba(11,13,16,.3)}
-@keyframes fill{to{width:100%}}
-.bh-tabs small{display:block;font:500 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase}.bh-tabs b{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:2px}
-.bh-stage{position:relative;height:620px}
-.bh-scene{position:absolute;inset:0 0 50px;display:grid;place-items:center;opacity:0;transform:translateX(40px) rotate(2deg) scale(.96);transition:opacity .6s,transform .9s var(--ease);pointer-events:none}
-.bh-scene.on{opacity:1;transform:none;pointer-events:auto}.bh-scene.out{opacity:0;transform:translateX(-40px) rotate(-2deg) scale(.96)}
-.bh-say{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:15px;color:var(--tx2);margin:0;transition:opacity .3s}
+.bh-stage{position:relative}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4px;margin:0 0 22px 50px;border-radius:12px;background:rgba(11,13,16,.05);border:1px solid rgba(11,13,16,.07)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 6px;border-radius:9px;font:500 13.5px var(--fd);color:var(--mu);cursor:pointer;transition:color .3s;white-space:nowrap}
+.seg button.on{color:var(--ink)}
+.seg-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(11,13,16,.08),0 4px 12px -4px rgba(11,13,16,.12);transform:translateX(calc(var(--si,0)*100%));transition:transform .55s var(--ease);overflow:hidden}
+.seg-pill i{position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--k) 25%,transparent);overflow:hidden}
+.seg-pill i::after{content:'';position:absolute;inset:0;background:var(--k);transform-origin:left;transform:scaleX(0)}
+.seg.run .seg-pill i::after{animation:segp var(--dur,7s) linear forwards}
+.seg.paused .seg-pill i::after{animation-play-state:paused}
+@keyframes segp{to{transform:scaleX(1)}}
 /* section heads */
 .sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:10px 60px;align-items:end;margin-bottom:60px}.sec-head .kick{grid-column:1/-1}.sec-head .lede{justify-self:end;margin:0}
 /* build */
@@ -314,7 +311,7 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 @media(max-height:760px){.aw-scene .ui{--sc-s:.78}}
 @media(max-width:1100px){.by-row{grid-template-columns:1fr 1fr}.gv-card{grid-template-columns:1fr}.gv-img{aspect-ratio:16/10}}
 @media(max-width:980px){
- .bh-in{grid-template-columns:1fr}.bh-stage{height:560px}.bh-tabs{margin-top:32px}
+ .bh-in{grid-template-columns:1fr;gap:40px}.seg{margin-left:0}
  .sec-head,.aw-head,.gv-head{grid-template-columns:1fr}.sec-head .lede,.aw-head .lede,.gv-head p{justify-self:start}
  .bd-row{grid-template-columns:44px 1fr;gap:8px 14px}.bd-body,.bd-go{grid-column:2}
  .aw-grid{grid-template-columns:1fr}.aw-stage{display:none}.aw-item{min-height:0;opacity:1;padding:20px 0 60px}
@@ -325,22 +322,28 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
  .hw-steps li{padding:0 0 30px 36px}
  .fc{grid-template-columns:1fr}.fc-l,.fc-r{padding:30px 24px}
 }
-@media(max-width:700px){.aw-mob .burger{display:none}.bh-scene .toast,.bh-scene .prog,.bh-scene .rcpt{display:none}.by-row{grid-template-columns:1fr}.by-fit{height:400px}.by-fit .ui{transform:scale(.72)}}
-@media(max-width:560px){.bh-h{font-size:10.4vw}.bh-say{display:none}.bh-tabs{grid-template-columns:1fr 1fr;gap:14px}.bh-stage{height:540px;margin:0 -12px}.bh-scene .ui{transform:scale(.9)}.feed-f button{padding:5px 6px;font-size:11px}}
+@media(max-width:700px){.aw-mob .burger{display:none}.seg button{font-size:12px;padding:8px 2px}.by-row{grid-template-columns:1fr}.by-fit{height:400px}.by-fit .ui{transform:scale(.72)}}
+@media(max-width:560px){.bh-h{font-size:10.2vw}.feed-f button{padding:5px 6px;font-size:11px}}
 </style>
 <script>
 /* hero */
-const hero=document.querySelector<HTMLElement>('.bh')!,tabs=[...document.querySelectorAll<HTMLButtonElement>('.bh-tabs button')],scenes=[...document.querySelectorAll<HTMLElement>('.bh-scene')],rot=[...document.querySelectorAll<HTMLElement>('.bh-rot span')],say=document.getElementById('bsay')!,rotEl=document.querySelector<HTMLElement>('.bh-rot')!;
-const SAY=['Fees, attendance and report cards in one system, visible to every parent.','Table ordering, a kitchen display and guest insight for restaurants.','A fast online shop for a 19-year-old Mumbai bakery, built with its owners.','Plate recognition and waste collection tracking for public services.'];
-let cur=0,timer=0;const DUR=6000,N=tabs.length;
-const fit=()=>{rotEl.style.width=rot[cur].offsetWidth+'px';};fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
-const go=(j:number,user=false)=>{const prev=cur;cur=j;hero.dataset.k=tabs[j].dataset.k;
- tabs.forEach((t,m)=>{t.classList.remove('on');t.classList.toggle('done',m<j);t.setAttribute('aria-selected',String(m===j));});void tabs[j].offsetWidth;tabs[j].classList.add('on');
- scenes.forEach((s,m)=>{s.classList.toggle('on',m===j);s.classList.toggle('out',m===prev&&m!==j);const u=s.querySelector('.ui')!;u.classList.remove('on');if(m===j)setTimeout(()=>u.classList.add('on'),250);});
- rot.forEach((r,m)=>{r.classList.toggle('on',m===j);r.classList.toggle('out',m===prev&&m!==j);});fit();
- say.style.opacity='0';setTimeout(()=>{say.textContent=SAY[j];say.style.opacity='1';},250);
- clearTimeout(timer);const d=user?DUR*1.6:DUR;tabs[j].style.setProperty('--dur',d/1000+'s');timer=window.setTimeout(()=>go((cur+1)%N),d);};
-tabs.forEach((t,j)=>t.onclick=()=>go(j,true));setTimeout(()=>scenes[0].querySelector('.ui')!.classList.add('on'),400);timer=window.setTimeout(()=>go(1),DUR);
+const hero=document.querySelector<HTMLElement>('.bh')!,hd=document.getElementById('hd')!,seg=document.querySelector<HTMLElement>('.seg')!,tabs=[...seg.querySelectorAll<HTMLButtonElement>('button')];
+const words=[...document.querySelectorAll<HTMLElement>('.bh-word .w')],panes=[...hd.querySelectorAll<HTMLElement>('.pn')],phones=[...hd.querySelectorAll<HTMLElement>('.pp')],titles=[...hd.querySelectorAll<HTMLElement>('.hd-tt')];
+const N=tabs.length,DUR=7000;let cur=0,timer=0,left=DUR,started=0,paused=false;
+const arm=(d:number)=>{clearTimeout(timer);left=d;started=Date.now();seg.style.setProperty('--dur',d/1000+'s');seg.classList.remove('run');void seg.offsetWidth;seg.classList.add('run');timer=window.setTimeout(()=>go((cur+1)%N),d);};
+const go=(j:number,user=false)=>{if(j===cur&&!user){arm(DUR);return;}const prev=cur;cur=j;const k=tabs[j].dataset.k!;
+ hero.dataset.k=k;hd.dataset.k=k;seg.style.setProperty('--si',String(j));
+ tabs.forEach((t,m)=>{t.classList.toggle('on',m===j);t.setAttribute('aria-selected',String(m===j));});
+ words.forEach((w,m)=>{w.classList.toggle('out',m===prev&&m!==j);w.classList.toggle('on',m===j);});
+ const sw=(arr:HTMLElement[])=>{arr.forEach((e,m)=>{if(m===j){e.classList.add('on');}else if(m===prev){e.classList.remove('on');}});};
+ sw(panes);sw(phones);titles.forEach((t,m)=>t.classList.toggle('on',m===j));
+ arm(user?DUR*1.8:DUR);};
+tabs.forEach((t,j)=>t.addEventListener('click',()=>go(j,true)));
+const pause=()=>{if(paused)return;paused=true;clearTimeout(timer);left-=Date.now()-started;seg.classList.add('paused');};
+const resume=()=>{if(!paused)return;paused=false;seg.classList.remove('paused');started=Date.now();timer=window.setTimeout(()=>go((cur+1)%N),Math.max(300,left));};
+hd.addEventListener('mouseenter',pause);hd.addEventListener('mouseleave',resume);
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)arm(DUR);
 /* build rows */
 const rows=[...document.querySelectorAll<HTMLElement>('.bd-row')];rows.forEach(r=>r.addEventListener('mouseenter',()=>rows.forEach(x=>x.classList.toggle('on',x===r))));
 /* work sticky */

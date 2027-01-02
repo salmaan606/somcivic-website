@@ -1,0 +1,144 @@
+---
+const pad = (n:number)=>String(n).padStart(2,'0');
+---
+<div class="hd" id="hd" data-k="school">
+  <div class="hd-win">
+    <div class="hd-chrome"><i></i><i></i><i></i>
+      <span class="hd-title"><b class="hd-dot"></b><span class="hd-tt on" data-k="school">Hillside Academy · School System</span><span class="hd-tt" data-k="food">Burger House · Foodie</span><span class="hd-tt" data-k="bake">Divya's Healthy Treats · Online shop</span><span class="hd-tt" data-k="gov">City Operations · WasteOps and ANPR</span></span>
+    </div>
+    <div class="hd-body">
+      <!-- SCHOOL -->
+      <section class="pn on" data-k="school" aria-label="School System dashboard">
+        <aside class="hsb"><span class="hlg">HA</span>{['Today','Students','Fees','Attendance','Report cards','Messages'].map((t,i)=>(<span class={'hsi'+(i===0?' on':'')}><i></i>{t}</span>))}</aside>
+        <div class="hmn">
+          <p class="hs hh" style="--d:0">Good morning, Mr Ibrahim</p>
+          <div class="hkp hs" style="--d:1"><div><b>1,165</b><small>Students</small></div><div><b>98.3%</b><small>In school today</small></div><div><b>$41.2k</b><small>Fees this term</small></div></div>
+          <div class="hbar hs" style="--d:2"><div class="hbl"><span>Fees collected, term 2</span><b>78%</b></div><div class="htr"><i style="--w:78%"></i></div></div>
+          <p class="hs hlbl" style="--d:3">Needs attention</p>
+          <ul class="hna">{[['2','messages wait for an answer'],['8','lessons need a cover teacher'],['18','students are often absent'],['4','leave requests to decide']].map(([n,t],i)=>(<li class="hs" style={`--d:${4+i}`}><b>{n}</b>{t}<em>›</em></li>))}</ul>
+        </div>
+      </section>
+      <!-- FOOD -->
+      <section class="pn" data-k="food" aria-label="Foodie kitchen display">
+        <div class="hkd">
+          {[['New','Table 4','The Big One',['Sesame bun','Double beef','Cheddar','Lettuce','House sauce'],'Extra cheddar','Start'],['Preparing','Table 7','Fire Starter',['Brioche bun','Beef','Jalapeño','Spicy mayo'],'',"Ready"],['Ready','Table 11','Crispy chicken',['Brioche bun','Crispy chicken','Swiss','Pickles'],'','Served']].map(([col,tb,item,ing,ex,btn],i)=>(
+            <div class="hkc hs" style={`--d:${i}`}><p class="hkh">{col}<span>{i+1}</span></p>
+              <div class="htk"><div class="hth"><b>{tb}</b><em>#10{4-i}</em></div><p>{item}</p><ul>{(ing as string[]).map(x=>(<li>{x}</li>))}</ul>{ex && <span class="hex">{ex}</span>}<span class="htb">{btn}</span></div></div>))}
+        </div>
+      </section>
+      <!-- SHOP -->
+      <section class="pn" data-k="bake" aria-label="Online shop">
+        <div class="hsp">
+          <div class="sp-h hs" style="--d:0"><b>Divya's Healthy Treats</b><span>Cakes</span><span>Gift boxes</span><span>Custom cakes</span><em>Cart 2</em></div>
+          <p class="hs sp-t" style="--d:1">Shop by what you eat</p>
+          <div class="sp-c hs" style="--d:2">{['All','Gluten-free','Keto','Vegan','Eggless'].map((c,i)=>(<span class={i===1?'on':''}>{c}</span>))}</div>
+          <div class="sp-g">{[['Flourless chocolate cake','500 g','₹1,525','#4A2A22','#EADCD6'],['Keto cheesecake','300 g','₹749','#F1D9A4','#FBEFD9'],['Almond flour brownies','6 pieces','₹540','#6B3A22','#EFE2D6']].map(([n,w,p,c,bg],i)=>(
+            <div class="hpc hs" style={`--d:${3+i}`}><div class="hph" style={`background:${bg}`}><span style={`background:${c}`}></span></div><b>{n}</b><small>{w}</small><em>{p}</em></div>))}</div>
+        </div>
+      </section>
+      <!-- GOV -->
+      <section class="pn" data-k="gov" aria-label="Operations map">
+        <div class="hgm">
+          <div class="hmap hs" style="--d:0"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="hsg"><path d="M0 60H400M0 150H400M0 220H400M60 0V260M160 0V260M260 0V260M340 0V260M0 20L400 250"/></g>
+            <path class="hrt" pathLength="1" d="M20 220H160V150H260V60H340V20"/>
+            <g class="hdn"><circle cx="20" cy="220" r="4"/><circle cx="90" cy="220" r="4"/><circle cx="160" cy="185" r="4"/></g>
+            <g class="htd"><circle cx="210" cy="150" r="4"/><circle cx="260" cy="105" r="4"/><circle cx="300" cy="60" r="4"/></g>
+            <circle class="hms" cx="160" cy="150" r="5"/>
+            <g class="htr"><circle r="6"/><animateMotion dur="10s" repeatCount="indefinite" path="M20 220H160V150H260V60H340V20"/></g>
+            <rect class="hcm" x="52" y="52" width="16" height="16" rx="4"/><rect class="hcm" x="252" y="212" width="16" height="16" rx="4"/>
+          </svg></div>
+          <ul class="htl">{[['Truck 3','62% of route','hok2'],['Truck 5','Reassigned 1 stop','hwa'],['Truck 1','Route done','hok2'],['Camera 2','Watchlist match','hal']].map(([a,b,c],i)=>(<li class={'hs '+c} style={`--d:${1+i}`}><i></i><div><b>{a}</b><small>{b}</small></div></li>))}</ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="hd-ph">
+    <div class="ph-notch"></div>
+    <section class="pp on" data-k="school"><p class="hs hpg" style="--d:2">Good morning, Hodan.</p><div class="hs hpcard" style="--d:3"><span class="hav">AY</span><div><b>Ayaan</b><small>Grade 5 East</small></div><em class="hok">Present</em></div><div class="hs hpcard hcol" style="--d:4"><small>Report card, term 1</small><div class="hmk"><span>Maths</span><b>93</b></div><div class="hmk"><span>English</span><b>88</b></div><div class="hmk"><span>Science</span><b>90</b></div></div><div class="hs hpcard" style="--d:5"><div><small>School fees</small><b>$0 owed</b></div><em class="hok">Paid</em></div></section>
+    <section class="pp" data-k="food"><p class="hs hpg" style="--d:2">Build your burger</p><div class="hs hbg" style="--d:3">{['bt','le','ch','pa','bb'].map((c,i)=>(<span class={c} style={`--i:${4-i}`}></span>))}</div><div class="hs hchips" style="--d:4"><span>+ Cheddar</span><span>+ Jalapeño</span></div><span class="hs hcta2" style="--d:5">Add to order · $7.50</span></section>
+    <section class="pp" data-k="bake"><p class="hs hpg" style="--d:2">Order placed</p><div class="hs hpcard hcol" style="--d:3"><small>Order #218</small><b>Flourless chocolate cake</b><small>500 g · eggless</small></div><div class="hs hpcard" style="--d:4"><div><small>Delivery</small><b>Today, 6 to 7 pm</b></div></div><span class="hs hcta2" style="--d:5">Track order</span></section>
+    <section class="pp" data-k="gov"><p class="hs hpg" style="--d:2">Alert</p><div class="hs hpcard hcol hal2" style="--d:3"><small>Watchlist match · 09:41</small><b class="hplt">SL 4827 HG</b><small>Camera 2 · Road 1, near the bridge</small></div><span class="hs hcta2" style="--d:4">Acknowledge</span><span class="hs hcta3" style="--d:5">Open on map</span></section>
+  </div>
+</div>
+<style is:global>
+.hd{position:relative;padding:0 0 40px 64px;--k:var(--school)}
+.hd[data-k=food]{--k:var(--food)}.hd[data-k=bake]{--k:var(--bake)}.hd[data-k=gov]{--k:var(--govc)}
+.hd-win{position:relative;border-radius:16px;background:#FFFFFF;border:1px solid rgba(11,13,16,.1);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 40px 80px -30px rgba(11,13,16,.35),0 0 0 6px color-mix(in srgb,var(--k) 10%,transparent);overflow:hidden;transition:box-shadow .8s}
+.hd-chrome{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid rgba(11,13,16,.08);background:#FAFAF8}
+.hd-chrome>i{width:10px;height:10px;border-radius:50%;background:#E3E3DF}
+.hd-title{position:relative;margin:0 auto;display:flex;align-items:center;gap:8px;height:24px;padding:0 12px;border-radius:7px;background:#F0F0EC;font:500 11.5px var(--fm);color:#5E646B;min-width:300px;justify-content:center}
+.hd-dot{position:absolute;left:11px;top:8.5px;width:7px;height:7px;border-radius:50%;background:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent);transition:background .6s}
+.hd-tt{position:absolute;left:26px;right:12px;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s var(--ease);white-space:nowrap}
+.hd-tt.on{opacity:1;transform:none}
+.hd-body{position:relative;height:400px;color:#15181C;font-size:12.5px}
+.pn,.pp{position:absolute;inset:0;visibility:hidden}
+.pn.on,.pp.on{visibility:visible}
+.hs{opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.on>.hs,.on .hs{opacity:1;transform:none;transition:opacity .5s calc(var(--d,0)*60ms + 120ms),transform .7s var(--ease) calc(var(--d,0)*60ms + 120ms)}
+/* school pane */
+.pn[data-k=school]{display:grid;grid-template-columns:150px 1fr}
+.hsb{border-right:1px solid rgba(11,13,16,.07);padding:16px 10px;display:flex;flex-direction:column;gap:2px;background:#FBFBFA}
+.hsb .hlg{width:30px;height:30px;border-radius:9px;background:var(--school);color:#fff;display:grid;place-items:center;font:600 11px var(--fm);margin:0 6px 14px}
+.hsi{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;color:#5E646B}.hsi i{width:12px;height:12px;border-radius:4px;border:1.5px solid currentColor;opacity:.6}
+.hsi.on{background:color-mix(in srgb,var(--school) 12%,transparent);color:#14523A;font-weight:500}
+.hmn{padding:18px 22px}
+.hmn .hh{font-size:20px;letter-spacing:-.03em;margin:0 0 12px;font-weight:500}
+.hkp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hkp div{border:1px solid rgba(11,13,16,.08);border-radius:10px;padding:8px 10px}.hkp b{display:block;font-size:17px;letter-spacing:-.02em}.hkp small{color:#6B7177;font-size:11px}
+.hbar{margin:12px 0 4px}.hbl{display:flex;justify-content:space-between;font-size:11.5px;color:#5E646B;margin-bottom:6px}.hbl b{color:#15181C}
+.hbar .htr{height:6px;border-radius:6px;background:#EEF0EE;overflow:hidden}.hbar .htr i{display:block;height:100%;width:var(--w);background:var(--school);border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .4s}
+.on .hbar .htr i{transform:scaleX(1)}
+.hlbl{font:500 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#6B7177;margin:14px 0 6px}
+.hna{list-style:none;margin:0;padding:0}.hna li{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid rgba(11,13,16,.06)}.hna b{font-size:17px;font-weight:500;color:var(--school);min-width:20px}.hna em{margin-left:auto;font-style:normal;color:#A0A5AA}
+/* food pane */
+.hkd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 14px 14px 128px;height:100%;background:#1C130D}
+.hkh{display:flex;justify-content:space-between;color:#D9C4B0;font-size:11.5px;margin:0 0 8px}.hkh span{background:#2E2119;border-radius:6px;padding:0 6px}
+.htk{background:#FBF3E8;border-radius:10px;padding:10px;color:#2A1C12}
+.hth{display:flex;justify-content:space-between;font-size:14px}.hth em{font:500 10.5px var(--fm);color:#9C7F66}
+.htk p{margin:4px 0 6px;font-weight:600}
+.htk ul{list-style:none;margin:0 0 8px;padding:6px 8px;background:#F3E6D4;border-radius:8px;display:grid;gap:3px;font-size:11.5px}
+.htk li::before{content:'';display:inline-block;width:10px;height:6px;border-radius:3px;background:#D98A34;margin-right:7px;vertical-align:middle}
+.hex{display:inline-block;font-size:10.5px;font-weight:600;background:#F6B54B;border-radius:5px;padding:1px 6px;margin-bottom:8px}
+.htb{display:block;text-align:center;background:#2A1C12;color:#FBF3E8;border-radius:7px;padding:6px;font-size:11.5px}
+/* shop pane */
+.hsp{padding:16px 20px;background:#FFF8F4;height:100%;color:#2B1B20}
+.sp-h{display:flex;align-items:center;gap:16px;font-size:12px;color:#7A6166;padding-bottom:12px;border-bottom:1px solid #F0E2DC}.sp-h b{color:#2B1B20;font-size:14px;margin-right:auto}.sp-h em{font-style:normal;background:#2B1B20;color:#fff;border-radius:99px;padding:3px 10px}
+.sp-t{font-size:20px;letter-spacing:-.03em;margin:14px 0 8px;font-weight:500}
+.sp-c{display:flex;gap:6px;margin-bottom:12px}.sp-c{flex-wrap:nowrap;overflow:hidden}.sp-c span{white-space:nowrap;border:1px solid #EBD9D3;background:#fff;border-radius:99px;padding:4px 11px;font-size:11.5px}.sp-c .on{background:#2B1B20;color:#fff;border-color:#2B1B20}
+.sp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-left:112px}
+.hpc{background:#fff;border-radius:12px;padding:8px 8px 10px;font-size:11.5px}.hpc b{display:block;margin-top:7px;line-height:1.25}.hpc small{color:#8B767B}.hpc em{float:right;font-style:normal;font-weight:600}
+.hph{height:120px;border-radius:9px;display:grid;place-items:end center}.hph span{width:62%;height:42%;border-radius:8px 8px 4px 4px;margin-bottom:14%;box-shadow:0 10px 16px -8px rgba(0,0,0,.35)}
+/* gov pane */
+.hgm{display:grid;grid-template-columns:1fr 170px;height:100%;background:#0E1320;color:#E8ECF6}
+.hmap{position:relative;overflow:hidden;background:#131A2B}.hmap svg{width:100%;height:100%;display:block}
+.hsg path{stroke:#243050;stroke-width:6;fill:none}.hmap .hrt{stroke:var(--govc);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
+.on .hmap .hrt{stroke-dashoffset:0}
+.hdn circle{fill:#3DD68C}.htd circle{fill:#0E1320;stroke:#8A93AB;stroke-width:2}.hms{fill:#E5484D}.htr circle{fill:#fff;stroke:var(--govc);stroke-width:3}.hcm{fill:#F5B83D}
+.htl{list-style:none;margin:0;padding:12px;display:grid;gap:8px;align-content:start}.htl li{display:flex;gap:9px;align-items:flex-start;background:#131A2B;border-radius:10px;padding:9px}.htl i{width:7px;height:7px;border-radius:50%;margin-top:5px;background:#3DD68C;flex:none}.htl .hwa i{background:#F5B83D}.htl .hal i{background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.25)}.htl b{display:block;font-size:12px}.htl small{color:#8A93AB;font-size:11px}
+/* phone */
+.hd-ph{position:absolute;left:0;bottom:0;width:176px;height:330px;border-radius:30px;background:#0C0E10;padding:8px;box-shadow:0 30px 60px -20px rgba(11,13,16,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.hd-ph::before{content:'';position:absolute;inset:8px;border-radius:23px;background:#F6F5F1;transition:background .6s}
+.hd[data-k=food] .hd-ph::before{background:#F8EDE0}.hd[data-k=gov] .hd-ph::before{background:#0E1320}.hd[data-k=bake] .hd-ph::before{background:#FFF8F4}
+.ph-notch{position:absolute;top:14px;left:50%;translate:-50% 0;width:56px;height:16px;border-radius:10px;background:#0C0E10;z-index:2}
+.pp{inset:8px;padding:40px 12px 12px;display:flex;flex-direction:column;gap:7px;color:#15181C;font-size:11.5px}
+.pp[data-k=gov]{color:#E8ECF6}
+.hpg{font-size:16px;letter-spacing:-.03em;font-weight:500;margin:0 0 4px}
+.hpcard{display:flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:8px 9px}.hpcard.hcol{flex-direction:column;align-items:stretch;gap:3px}.hpcard small{color:#6B7177;font-size:10.5px;display:block}.hpcard b{font-weight:600}
+.pp[data-k=gov] .hpcard{background:#131A2B}.pp[data-k=gov] .hpcard small{color:#8A93AB}
+.hav{width:24px;height:24px;border-radius:50%;background:#DDE8E2;display:grid;place-items:center;font:600 9px var(--fm);color:#25503E}
+.hok{margin-left:auto;font-style:normal;font-size:10px;padding:2px 7px;border-radius:99px;background:#E1F3EA;color:#1D7A52}
+.hmk{display:flex;justify-content:space-between;font-size:11px}.hmk span{color:#5E646B}
+.hbg{position:relative;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.hbg span{display:block;width:110px;height:13px;border-radius:7px;margin-top:-3px;opacity:0;transform:translateY(-30px);transition:opacity .3s,transform .6s var(--spring)}
+.on .hbg span{opacity:1;transform:none;transition-delay:calc(var(--i)*110ms + 350ms)}
+.hbg .bt{height:34px;width:116px;border-radius:60px 60px 8px 8px;background:radial-gradient(circle at 30% 30%,#FBEBC5 1.5px,transparent 2px) 0 0/14px 10px,linear-gradient(#F2B35E,#D98A34)}
+.hbg .le{background:#79B84A;width:124px;height:9px}.hbg .ch{background:#F6C344;width:120px;height:7px;border-radius:2px}.hbg .pa{background:linear-gradient(#6B3A22,#4A2615);height:18px;width:118px}.hbg .bb{height:18px;border-radius:5px 5px 13px 13px;background:linear-gradient(#F2B35E,#D98A34)}
+.hchips{display:flex;gap:5px;justify-content:center}.hchips span{white-space:nowrap;font-size:10.5px;background:#fff;border-radius:99px;padding:3px 8px}
+.hcta2{margin-top:auto;text-align:center;background:#15181C;color:#fff;border-radius:10px;padding:9px;font-weight:500}
+.pp[data-k=food] .hcta2{background:#F08A2C;color:#1C130D}.pp[data-k=gov] .hcta2{background:var(--govc);color:#0E1320}
+.hcta3{text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px}
+.hplt{display:inline-block;align-self:flex-start;margin:4px 0;font:600 15px var(--fm);letter-spacing:.06em;color:#15120A;background:#F5D24A;padding:2px 9px;border-radius:5px;border:2px solid #15120A}
+.hal2{border:1px solid rgba(229,72,77,.5)}
+@media(max-width:1180px){.pn[data-k=school]{grid-template-columns:1fr}.hsb{display:none}.hgm{grid-template-columns:1fr}.htl{display:none}}
+@media(max-width:700px){.sp-g{margin-left:0}.hd{padding:0 0 30px 0}.hkd{padding:12px}.hd-chrome>i{display:none}.hd-title{margin:0;width:100%}.hd-body{height:340px}.hd-ph{width:150px;height:290px;left:auto;right:-6px;bottom:-10px;transform-origin:bottom right}.pp{padding:34px 10px 10px}.hpg{font-size:14px}.hd-title{min-width:0;padding:0 10px}.hd-tt{left:26px;font-size:10.5px}.hkd{grid-template-columns:1fr 1fr}.hkd .hkc:nth-child(3){display:none}.sp-g{grid-template-columns:1fr 1fr}.sp-g .hpc:nth-child(3){display:none}.sp-h span{display:none}.hkp b{font-size:15px}}
+</style>
