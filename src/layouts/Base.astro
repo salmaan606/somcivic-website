@@ -1,14 +1,17 @@
 ---
-import '../styles/tokens.css';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
 import Cmd from '../components/Cmd.astro';
-import Polish from '../components/Polish.astro';
-import { PHONE, WHATSAPP } from '../data/contact';
-const { title = 'SomCivic', description = 'SomCivic builds systems that solve problems for government, business and NGOs in Somaliland. See a working demo before you commit.' } = Astro.props;
+import { PHONE, WHATSAPP, ADDRESS } from '../data/contact';
+import { projects } from '../data/projects';
+const { title = 'SomCivic', description = 'SomCivic is a software engineering company in Hargeisa, Somaliland. We design, build and support systems for schools, businesses and public institutions.', theme = 'dark' } = Astro.props;
+const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap';
+const links = [['Work','/#work'],['What we build','/#build'],['How we work','/#how'],['Contact','/contact']];
+const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const site = 'https://somcivic-website.pages.dev';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -16,55 +19,97 @@ const { title = 'SomCivic', description = 'SomCivic builds systems that solve pr
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="https://somcivic-website.pages.dev/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href={new URL(Astro.url.pathname, 'https://somcivic-website.pages.dev')} />
+  <meta property="og:image" content={`${site}/og.png`} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SomCivic" />
-  <meta name="theme-color" content="#0E1013" />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"SomCivic Ltd","url":"https://somcivic-website.pages.dev","logo":"https://somcivic-website.pages.dev/favicon.svg","description":"Systems for government, business and NGOs in Somaliland.","address":{"@type":"PostalAddress","addressLocality":"Hargeisa","addressCountry":"Somaliland"}})} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
+  <meta name="theme-color" content={theme === 'light' ? '#F4F4F1' : '#08090B'} />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"SomCivic Ltd","url":site,"logo":`${site}/favicon.svg`,"description":"Software engineering company building systems for schools, businesses and public institutions.","telephone":PHONE,"address":{"@type":"PostalAddress","addressLocality":"Hargeisa","addressCountry":"Somaliland"}})} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Montserrat:wght@300;700&family=Caveat:wght@500&display=swap" rel="stylesheet" /></noscript>
-  {Astro.url.pathname === "/" && <link rel="preload" as="image" href="/hero.webp" fetchpriority="high" />}
+  <link rel="preload" as="style" href={FONTS} />
+  <link href={FONTS} rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href={FONTS} rel="stylesheet" /></noscript>
 </head>
 <body>
-  <div class="amb" aria-hidden="true"><div class="amb-topo"></div><div class="amb-dots"></div><div class="amb-spot"></div><div class="amb-grain"></div></div>
-  <Nav />
-  <main><slot /></main>
-  <Footer />
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="vnav" id="vnav">
+    <a class="vlogo" href="/" aria-label="SomCivic home"><Logo size={26} /><span><b>Som</b>Civic</span></a>
+    <nav class="vlinks" aria-label="Main">{links.map(([t,h]) => <a href={h}>{t}</a>)}</nav>
+    <div class="vright">
+      <button class="vk" type="button" data-cmd aria-label="Search SomCivic (press K)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>K</kbd></button>
+      <a class="vbtn" href="/contact">Book a demo</a>
+      <button class="vburger" id="vburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="vmenu"><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="vmenu" id="vmenu" aria-hidden="true">
+    <nav aria-label="Mobile">{links.map(([t,h],i) => <a href={h} style={`--i:${i}`}><small>0{i+1}</small>{t}</a>)}</nav>
+    <div class="vmfoot"><a class="b1 gold" href="/contact">Book a demo</a><a href={`tel:${PHONE.replace(/\s/g,'')}`}>{PHONE}</a><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+  <main id="main"><slot /></main>
+  <footer class="vfoot dk">
+    <div class="vwrap">
+      <div class="vf-cta">
+        <h2>Tell us what needs<br/>to work better.</h2>
+        <div class="vf-b"><a class="b1 gold" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to discuss a system.')}`} target="_blank" rel="noopener">WhatsApp {PHONE}</a></div>
+      </div>
+      <div class="vf-cols">
+        <div class="vf-brand"><a class="vlogo" href="/"><Logo size={26} /><span><b>Som</b>Civic</span></a><p>Software engineering for schools, businesses and public institutions.</p><p class="vf-addr">SomCivic Ltd<br/>{ADDRESS}</p></div>
+        <div><h2 class="vf-h">Products</h2>{projects.filter(p=>p.group==='product').map(p=><a href={`/projects/${p.slug}`}>{p.name}</a>)}</div>
+        <div><h2 class="vf-h">Public sector</h2>{projects.filter(p=>p.group==='government').map(p=><a href={`/projects/${p.slug}`}>{p.name}</a>)}</div>
+        <div><h2 class="vf-h">Company</h2><a href="/#how">How we work</a><a href="/security">Security and data</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+      </div>
+      <div class="vf-base"><span>© {new Date().getFullYear()} SomCivic Ltd. Registered in Somaliland.</span><span>Designed and engineered in Hargeisa.</span></div>
+    </div>
+  </footer>
   <Cmd />
-  <Polish />
-  {WHATSAPP && <a class="fab" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to talk about a demo.')}`} target="_blank" rel="noopener" aria-label="Chat with SomCivic on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp us</span></a>}
-  <div class="sprog" aria-hidden="true"></div>
-  <div class="cur" aria-hidden="true"><span>Play</span></div><div class="cdot" aria-hidden="true"></div>
-  <script>
-  const root = document.documentElement;
-  addEventListener('scroll', () => { const m = document.body.scrollHeight - innerHeight; root.style.setProperty('--sp', m > 0 ? (scrollY / m).toFixed(4) : '0'); }, { passive: true });
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine) {
-    const cur = document.querySelector('.cur') as HTMLElement, dot = document.querySelector('.cdot') as HTMLElement, lab = cur.querySelector('span')!;
-    let x = -100, y = -100, cx = -100, cy = -100;
-    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; root.classList.add('hascur'); dot.style.transform = `translate(${x}px,${y}px)`; }, { passive: true });
-    document.addEventListener('pointerleave', () => root.classList.remove('hascur'));
-    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.translate = `${cx}px ${cy}px`; requestAnimationFrame(loop); }; loop();
-    addEventListener('pointerover', (e) => { const t = e.target as Element; const st = t.closest('.stage.shot'); const a = t.closest('a,button,.bf,.chips span,.secvis,.hstage');
-      cur.classList.toggle('lbl', !!st); lab.textContent = st ? (st.classList.contains('play') ? 'Playing' : 'Play') : ''; cur.classList.toggle('big', !st && !!a); });
-    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
-  }
-  addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; const t = (e.target as Element).closest('.btn,.tabs button,.chips span,.bf'); if (!t) return;
-    const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span'); s.className = 'rip';
-    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`; t.appendChild(s); setTimeout(() => s.remove(), 650); }, { passive: true });
-  </script>
+  {WHATSAPP && <a class="vfab" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to talk about a demo.')}`} target="_blank" rel="noopener" aria-label="Chat with SomCivic on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp us</span></a>}
+  <div class="vprog" aria-hidden="true"></div>
 <style is:global>
-.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:0;height:52px;padding:0 15px;border-radius:999px;background:#1FAF5A;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 0 rgba(31,175,90,.5);animation:fabp 2.6s 3s infinite;transition:gap .4s var(--spring),padding .4s var(--spring)}
-.fab span{max-width:0;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;transition:max-width .5s var(--spring)}
-.fab:hover{gap:10px;padding:0 20px 0 16px}.fab:hover span{max-width:140px}
-@keyframes fabp{70%{box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 14px rgba(31,175,90,0)}100%{box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 0 rgba(31,175,90,0)}}
-@media(max-width:700px){.fab{right:16px;bottom:16px;height:50px}}
+.skip{position:absolute;left:-999px;top:10px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}.skip:focus{left:10px}
+.vnav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 9px 9px 18px;border-radius:16px;background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--bd);transition:transform .5s var(--ease),box-shadow .4s}
+.vnav.hide{transform:translateY(-140%)}.vnav.solid{box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.vlogo{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.02em;color:var(--ink)}.vlogo b{font-weight:700}.vlogo span{font-weight:400}
+.vlogo svg{transition:transform .6s var(--spring)}.vlogo:hover svg{transform:rotate(-12deg)}
+html[data-theme=light] .vnav .vlogo svg polygon:first-child{fill:#59636E}
+.vlinks{display:flex;gap:2px}.vlinks a{padding:8px 14px;border-radius:10px;color:var(--mu);font-size:14.5px;transition:color .2s,background .2s}.vlinks a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.vright{display:flex;align-items:center;gap:8px}
+.vk{display:flex;align-items:center;gap:7px;height:38px;padding:0 9px 0 12px;border-radius:10px;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer;transition:color .2s,border-color .2s}.vk:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.vk kbd{font:500 11px var(--fm);border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+.vbtn{background:var(--ink);color:var(--bg);font-weight:500;font-size:14.5px;padding:9px 16px;border-radius:10px;transition:transform .3s var(--spring)}.vbtn:hover{transform:translateY(-1px)}
+.vburger{display:none;position:relative;width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:none;cursor:pointer}
+.vburger i{position:absolute;left:11px;right:11px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s var(--spring),top .3s}.vburger i:first-child{top:15px}.vburger i:last-child{top:23px}
+.vnav.open .vburger i:first-child{top:19px;transform:rotate(45deg)}.vnav.open .vburger i:last-child{top:19px;transform:rotate(-45deg)}
+.vmenu{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:100px 24px 36px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.vmenu.open{opacity:1;visibility:visible}.vmenu nav{display:flex;flex-direction:column}
+.vmenu nav a{display:flex;align-items:baseline;gap:14px;font-size:38px;font-weight:600;letter-spacing:-.04em;padding:12px 0;border-bottom:1px solid var(--bd);opacity:0;transform:translateY(20px);transition:opacity .45s calc(var(--i)*.06s + .1s),transform .6s var(--spring) calc(var(--i)*.06s + .1s)}
+.vmenu.open nav a{opacity:1;transform:none}.vmenu nav small{font:500 12px var(--fm);color:var(--mu)}
+.vmfoot{display:flex;flex-direction:column;gap:14px;color:var(--mu)}.vmfoot .b1{align-self:flex-start}
+.vfoot{padding:120px 0 30px;position:relative;overflow:hidden}
+.vfoot::before{content:'';position:absolute;left:50%;top:-200px;width:1200px;height:500px;translate:-50% 0;background:radial-gradient(closest-side,rgba(232,199,126,.14),transparent);pointer-events:none}
+.vf-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:70px;border-bottom:1px solid var(--bd);position:relative}
+.vf-cta h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.055em}.vf-b{display:flex;gap:12px;flex-wrap:wrap}
+.vf-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;padding:50px 0}
+.vf-cols a:not(.vlogo){display:block;color:var(--tx2);font-size:15px;padding:4px 0;transition:color .2s}.vf-cols a:not(.vlogo):hover{color:var(--ink)}
+.vf-h{font:500 11.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
+.vf-brand p{color:var(--mu);max-width:300px;font-size:15px}.vf-addr{font-size:14px!important}
+.vf-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--bd);padding-top:22px;color:var(--mu);font-size:13.5px}
+.vfab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;height:52px;padding:0 15px;border-radius:999px;background:#1FAF5A;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:gap .4s var(--spring),padding .4s var(--spring);gap:0}
+.vfab span{max-width:0;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;transition:max-width .5s var(--spring)}.vfab:hover{gap:10px;padding:0 20px 0 16px}.vfab:hover span{max-width:140px}
+.vprog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--gold);transform-origin:left;transform:scaleX(var(--sp,0))}
+@media(max-width:900px){.vlinks,.vk{display:none}.vburger{display:block}.vf-cols{grid-template-columns:1fr 1fr}.vf-brand{grid-column:1/-1}}
+@media(max-width:520px){.vbtn{display:none}}
 </style>
+<script>
+const root=document.documentElement,nav=document.getElementById('vnav')!,menu=document.getElementById('vmenu')!,bur=document.getElementById('vburger')!;
+let ly=0;addEventListener('scroll',()=>{const y=scrollY,m=document.body.scrollHeight-innerHeight;root.style.setProperty('--sp',m>0?(y/m).toFixed(4):'0');
+ nav.classList.toggle('solid',y>40);if(!nav.classList.contains('open'))nav.classList.toggle('hide',y>ly&&y>500);ly=y;},{passive:true});
+const tog=(o:boolean)=>{nav.classList.toggle('open',o);menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',String(!o));bur.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':'';};
+bur.addEventListener('click',()=>tog(!nav.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tog(false)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>

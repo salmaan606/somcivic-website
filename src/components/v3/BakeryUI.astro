@@ -11,7 +11,7 @@ const items = [
   <div class="shop">
     <div class="sh-top"><span class="sh-logo" data-b-init>DH</span><b data-b-name>Divya's Healthy Treats</b><span class="cart">Cart 2</span></div>
     <p class="sh-h">Shop by what you eat</p>
-    <div class="chips" role="tablist">{['All','Gluten-free','Keto','Vegan','Eggless'].map((c,i)=>(<button type="button" class={i===0?'on':''} data-f={c.toLowerCase()}>{c}</button>))}</div>
+    <div class="chips" aria-label="Filter by diet">{['All','Gluten-free','Keto','Vegan','Eggless'].map((c,i)=>(<button type="button" class={i===0?'on':''} data-f={c.toLowerCase()}>{c}</button>))}</div>
     <div class="grid">{items.map(it=>(<article data-t={it.t}><div class={'cake '+it.c}><span></span></div><b>{it.n}</b><small>{it.w}</small><em>{it.p}</em></article>))}</div>
   </div>
   <div class="prog"><span class="mono">In progress</span><b>Mumbai bakery, 19 years old</b><small>Their new online shop, built with them</small></div>

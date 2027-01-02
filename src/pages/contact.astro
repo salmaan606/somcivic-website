@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { EMAIL, PHONE, WHATSAPP, ADDRESS } from '../data/contact';
-const types = ['Ministry', 'Municipality', 'Company', 'NGO', 'Hospital or school', 'Other'];
-const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffic', 'City services', 'Records and registration', 'Field data and reporting', 'Something else'];
+const types = ['School', 'Restaurant or café', 'Business', 'Ministry or municipality', 'NGO', 'Other'];
+const needs = ['School System', 'Foodie for restaurants', 'Online shop', 'Public sector operations', 'Field data and reporting', 'Automating internal work', 'Something else'];
 ---
-<Base title="Request a demo | SomCivic" description="Tell SomCivic what is slow or broken. We come back with a working demo you can click.">
+<Base title="Request a demo | SomCivic" description="Tell SomCivic what your organisation needs. We come back with a working demo you can test.">
 <section class="ct wrap">
   <div class="ct-l">
     <p class="ct-kick">Request a demo</p>
-    <h1>Tell us what's slow. We'll show you a demo.</h1>
+    <h1>Tell us what you need. We'll show you a working system.</h1>
     <p class="ct-lead">Answer a few questions and we'll prepare a brief you can send in one tap. No long proposal first.</p>
     <ol class="ct-next">
       <li><b>We reply and set a time to talk</b><span>in person in Hargeisa, or by phone.</span></li>
@@ -20,19 +20,18 @@ const needs = ['Licences and permits', 'Revenue and payments', 'Roads and traffi
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       {PHONE && <a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a>}
       <em>{ADDRESS}</em>
-      <a class="ct-pdf" href="/somcivic-capability-statement.pdf" target="_blank">Download our capability statement (PDF)</a>
     </div>
   </div>
 
   <form class="ct-form" id="brief" data-email={EMAIL} data-wa={WHATSAPP}>
     <fieldset><legend><i>01</i> Who are you with?</legend>
       <div class="chips">{types.map((t, k) => <label><input type="radio" name="type" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
-      <div class="two"><label class="f"><span>Organisation</span><input name="org" placeholder="e.g. Hargeisa Local Government" autocomplete="organization" /></label>
-      <label class="f"><span>Your name and role</span><input name="who" placeholder="e.g. Head of Revenue" autocomplete="name" /></label></div>
+      <div class="two"><label class="f"><span>Organisation</span><input name="org" placeholder="e.g. Sahan Academy" autocomplete="organization" /></label>
+      <label class="f"><span>Your name and role</span><input name="who" placeholder="e.g. Head teacher" autocomplete="name" /></label></div>
     </fieldset>
-    <fieldset><legend><i>02</i> What needs fixing?</legend>
-      <div class="chips">{needs.map((t, k) => <label><input type="checkbox" name="need" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
-      <label class="f"><span>In a sentence or two, what is slow, costly or broken?</span><textarea name="problem" rows="3" placeholder="e.g. Renewals are done on paper and we can't see who has paid."></textarea></label>
+    <fieldset><legend><i>02</i> What do you need?</legend>
+      <div class="chips">{needs.map((t, k) => <label><input type="checkbox" name="need" value={t} /><span>{t}</span></label>)}</div>
+      <label class="f"><span>In a sentence or two, what is slow, costly or broken?</span><textarea name="problem" rows="3" placeholder="e.g. Fees are tracked on paper and we can't see who has paid."></textarea></label>
     </fieldset>
     <fieldset><legend><i>03</i> How soon?</legend>
       <div class="chips">{['Exploring', 'This quarter', 'Urgent'].map((t, k) => <label><input type="radio" name="when" value={t} checked={k === 0} /><span>{t}</span></label>)}</div>
@@ -126,7 +125,7 @@ function upd() {
   const set = (n: string, v: string | null) => { const el = f.elements.namedItem(n) as HTMLInputElement | null; if (el && v) el.value = v; };
   set('org', q.get('org')); set('problem', q.get('problem'));
   const need = q.get('need') || '';
-  const map: [RegExp, string][] = [[/licens|revenue/i, 'Licences and permits'], [/anpr|plate/i, 'Roads and traffic'], [/waste/i, 'City services'], [/patient|student|registry/i, 'Records and registration'], [/field/i, 'Field data and reporting']];
+  const map: [RegExp, string][] = [[/school/i, 'School System'], [/foodie|restaurant/i, 'Foodie for restaurants'], [/shop|divya/i, 'Online shop'], [/anpr|waste|public/i, 'Public sector operations'], [/field/i, 'Field data and reporting']];
   const hit = map.find(([r]) => r.test(need));
   if (hit) f.querySelectorAll<HTMLInputElement>('input[name=need]').forEach((c) => (c.checked = c.value === hit[1]));
 }

@@ -1,28 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 const controls = [
-  ['Role-based access', 'Each person sees only what their job needs. An owner sees their own business, an officer sees their queue, a supervisor approves, and only the ministry sees revenue.'],
-  ['Two-person approval', 'The officer who grades an application cannot approve it. Sensitive decisions always need a second person.'],
-  ['Full audit log', 'Every sign-in, edit, approval and payment is recorded with who did it and when.'],
-  ['Phone code sign-in', 'Owners sign in with a one-time code sent to their phone, so there are no shared passwords to leak.'],
-  ['Numbered receipts', 'Every payment produces an official receipt with its own number, so finance can match money to licences.'],
-  ['Public verification', 'Anyone can check a licence by its number or QR code, which makes fake certificates easy to spot.'],
-];
-const setup = [
-  ['Where the data lives', 'Agreed with you before the pilot: your own servers, or a cloud provider your policy allows.'],
-  ['Backups', 'Automatic daily backups, with a tested way to restore them.'],
-  ['Encryption', 'All traffic is encrypted in transit, and stored data is encrypted at rest.'],
-  ['Handover', 'Documentation, admin access and exports, so your team is never stuck without us.'],
+  ['Role-based access', 'Each person sees only what their job requires. A parent sees their own children, a teacher sees their classes, and only the office and head teacher see fees.'],
+  ['Records that cannot be deleted', 'A receipt or record can be cancelled, but only with a written reason. The original stays on file for anyone who needs to check it.'],
+  ['Full audit log', 'Every sign-in, edit, payment and approval is recorded with who did it and when.'],
+  ['One system per client', 'Each organisation runs on its own system with its own data. No other client is in it.'],
+  ['Numbered receipts', 'Every payment gets its own receipt number, so the office can match money to accounts at any time.'],
+  ['Consent and data requests', 'Customers give consent before their details are stored, can read a privacy note, and can ask for their data to be deleted.'],
 ];
 ---
-<Base title="Security and data | SomCivic" description="How SomCivic systems protect public data: role-based access, two-person approval, full audit logs and public verification.">
+<Base title="Security and data | SomCivic" description="How SomCivic systems protect the data clients trust them with: role-based access, records that cannot be deleted, full audit logs and one system per client.">
 <section class="sx wrap">
   <p class="sx-kick">Security and data</p>
-  <h1>Built for public money and public records.</h1>
-  <p class="sx-lead">Government systems handle fees, identities and decisions people can challenge. These are the controls already built into our licensing system, SEBR, and you can try every one of them in the live demo.</p>
-  <a class="btn" href="https://somaliland-licensing.pages.dev/" target="_blank" rel="noopener">See them in the live demo</a>
+  <h1>Built for the data people trust you with.</h1>
+  <p class="sx-lead">Our systems handle school fees, children's records, payments and public data. These controls are built into our products as standard, and we agree hosting and data rules with each client before anything goes live.</p>
+  <a class="btn" href="/contact">Discuss your requirements</a>
 
-  <h2>Already in SEBR today</h2>
+  <h2>Built into every system</h2>
   <div class="sx-grid">{controls.map(([t, d], k) => <div class="sx-c" style={`--k:${k}`}><span class="sx-n">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
 
   <div class="sx-log" aria-hidden="true">
@@ -56,7 +50,7 @@ const setup = [
 @media(max-width:900px){.sx{padding-top:120px;padding-bottom:70px}.sx h2{margin:80px 0 24px}.sx-grid,.sx-dl{grid-template-columns:1fr}.sx-c,.sx-c:nth-child(even){padding:24px 0;border-left:0}.sx-log li{grid-template-columns:70px 1fr;}.sx-log li span:nth-child(2){display:none}}
 </style>
 <script>
-const ev = [['Officer A. Warsame','graded LIC-2051 as Category B'],['Supervisor H. Jama','approved LIC-2051'],['Owner of Seaside Café','paid $60, receipt RC-88213'],['System','sent renewal reminder to 14 owners'],['Officer A. Warsame','tried to approve own grading: blocked'],['Public','verified LIC-2042 by QR code'],['Ministry user','exported revenue report, December']];
+const ev = [['Office: Amina','recorded receipt R-2027-0113, $120.00'],['Teacher: Mr Farah','marked Grade 5 East attendance'],['Office: Amina','tried to delete receipt R-2027-0112: blocked'],['Office: Amina','cancelled R-2027-0112, reason: entered twice'],['Head teacher','published Grade 7 report cards'],['Parent: Hodan W.','opened a report card'],['Kitchen','marked Table 4 as served'],['Owner','approved a guest video']];
 const ol = document.getElementById('sxlog')!;
 let i = 0;
 function add() {

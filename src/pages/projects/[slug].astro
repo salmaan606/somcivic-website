@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pilot from '../../components/Pilot.astro';
-import Calc from '../../components/Calc.astro';
 import { projects } from '../../data/projects';
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -9,19 +8,21 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
+const STAT: Record<string,string> = {'Live demo':'Working demo you can open today','Ready to demo':'Ready to demonstrate, with your name on it','In progress':'Being built with the client now','Under development':'Under development'};
+const cta = p.group === 'government' ? 'Discuss this system' : p.slug === 'divyas' ? 'Discuss a similar project' : 'Book a demo';
 const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base title={`${p.name} | SomCivic`} description={p.lead}>
-<article class="case">
+<article class="case" style={`--gold:${p.color}`}>
   <header class="cs-hero wrap">
-    <nav class="cs-crumb" aria-label="Breadcrumb"><a href="/#projects">Projects</a><span aria-hidden="true">/</span><span>{p.short}</span></nav>
+    <nav class="cs-crumb" aria-label="Breadcrumb"><a href="/#work">Work</a><span aria-hidden="true">/</span><span>{p.short}</span></nav>
     <span class={`cs-status ${p.live ? 'is-live' : ''}`}>{p.status}</span>
     <h1 class="cs-title">{p.title.split(' ').map((w, k) => <span class="w"><i style={`--k:${k}`}>{w}</i></span>)}</h1>
     <p class="cs-lead">{p.lead}</p>
-    <div class="cs-meta"><div><span>Built for</span><b>{p.who}</b></div><div><span>Status</span><b>{p.live ? 'Working demo you can open today' : 'Designed and in development'}</b></div></div>
+    <div class="cs-meta"><div><span>Built for</span><b>{p.who}</b></div><div><span>Status</span><b>{STAT[p.status] ?? p.status}</b></div></div>
     <div class="cs-ctas">
       {p.live && <a class="btn" href={p.live} target="_blank" rel="noopener">Open the live demo <Fragment set:html={arrow} /></a>}
-      <a class={p.live ? 'btn ghost' : 'btn'} href="/contact">Request a demo for your office</a>
+      <a class={p.live ? 'btn ghost' : 'btn'} href={`/contact?need=${encodeURIComponent(p.name)}`}>{cta}</a>
     </div>
   </header>
 
@@ -31,7 +32,7 @@ const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true
     <p class="cs-kick">The problem</p>
     <h2>What changes on day one.</h2>
     <div class="cs-cmp" role="table" aria-label="Today compared with the new system">
-      <div class="cs-row cs-hd" role="row"><span role="columnheader">Today</span><span role="columnheader">With {p.slug === "licensing" ? "SEBR" : p.short}</span></div>
+      <div class="cs-row cs-hd" role="row"><span role="columnheader">Today</span><span role="columnheader">With {p.short}</span></div>
       {p.today.map(([a, b]) => <div class="cs-row" role="row"><span role="cell" class="a">{a}</span><span role="cell" class="b">{b}</span></div>)}
     </div>
   </section>
@@ -53,20 +54,12 @@ const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true
     </div>
   </section>
 
-  {p.calc && (
-    <section class="cs-sec wrap">
-      <p class="cs-kick">The money</p>
-      <h2>What unlicensed businesses cost a district.</h2>
-      <p class="cs-sub">Every business trading without a licence is a fee that never reaches the ministry. Put in your own numbers.</p>
-      <Calc />
-    </section>
-  )}
 
   <section class="cs-sec wrap">
-    <p class="cs-kick">The pilot</p>
-    <h2>Proven in 90 days, small first.</h2>
+    <p class="cs-kick">{p.slug === 'divyas' ? 'Where it stands' : 'The pilot'}</p>
+    <h2>{p.slug === 'divyas' ? 'Built with the owners, step by step.' : 'Proven in 90 days, small first.'}</h2>
     <p class="cs-sub">{p.pilot}</p>
-    <Pilot context={p.who.split(',')[0].toLowerCase().startsWith('ministry') ? 'the ministry team' : 'your team'} />
+    {p.slug !== 'divyas' && <Pilot context={p.group === 'government' ? 'the ministry team' : 'your team'} />}
   </section>
 
   <section class="cs-sec wrap">
