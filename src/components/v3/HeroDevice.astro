@@ -1,14 +1,14 @@
 ---
 const pad = (n:number)=>String(n).padStart(2,'0');
 ---
-<div class="hd" id="hd" data-k="school">
+<div class="hd" id="hd" data-k="gov">
   <div class="hd-win">
     <div class="hd-chrome"><i></i><i></i><i></i>
-      <span class="hd-title"><b class="hd-dot"></b><span class="hd-tt on" data-k="school">Hillside Academy · School System</span><span class="hd-tt" data-k="food">Burger House · Foodie</span><span class="hd-tt" data-k="bake">Divya's Healthy Treats · Online shop</span><span class="hd-tt" data-k="gov">City Operations · WasteOps and ANPR</span></span>
+      <span class="hd-title"><b class="hd-dot"></b><span class="hd-tt" data-k="school">Hillside Academy · School System</span><span class="hd-tt" data-k="food">Burger House · Foodie</span><span class="hd-tt" data-k="bake">Divya's Healthy Treats · Online shop</span><span class="hd-tt on" data-k="gov">City Operations · WasteOps and ANPR</span></span>
     </div>
     <div class="hd-body">
       <!-- SCHOOL -->
-      <section class="pn on" data-k="school" aria-label="School System dashboard">
+      <section class="pn" data-k="school" aria-label="School System dashboard">
         <aside class="hsb"><span class="hlg">HA</span>{['Today','Students','Fees','Attendance','Report cards','Messages'].map((t,i)=>(<span class={'hsi'+(i===0?' on':'')}><i></i>{t}</span>))}</aside>
         <div class="hmn">
           <p class="hs hh" style="--d:0">Good morning, Mr Ibrahim</p>
@@ -19,12 +19,8 @@ const pad = (n:number)=>String(n).padStart(2,'0');
         </div>
       </section>
       <!-- FOOD -->
-      <section class="pn" data-k="food" aria-label="Foodie kitchen display">
-        <div class="hkd">
-          {[['New','Table 4','The Big One',['Sesame bun','Double beef','Cheddar','Lettuce','House sauce'],'Extra cheddar','Start'],['Preparing','Table 7','Fire Starter',['Brioche bun','Beef','Jalapeño','Spicy mayo'],'',"Ready"],['Ready','Table 11','Crispy chicken',['Brioche bun','Crispy chicken','Swiss','Pickles'],'','Served']].map(([col,tb,item,ing,ex,btn],i)=>(
-            <div class="hkc hs" style={`--d:${i}`}><p class="hkh">{col}<span>{i+1}</span></p>
-              <div class="htk"><div class="hth"><b>{tb}</b><em>#10{4-i}</em></div><p>{item}</p><ul>{(ing as string[]).map(x=>(<li>{x}</li>))}</ul>{ex && <span class="hex">{ex}</span>}<span class="htb">{btn}</span></div></div>))}
-        </div>
+      <section class="pn" data-k="food" aria-label="Foodie owner dashboard">
+        <img class="hs hreal" style="--d:0" src="/foodie/owner-left.webp" alt="Foodie owner dashboard with orders, reviews and what to do next" width="740" height="543" loading="lazy" decoding="async" />
       </section>
       <!-- SHOP -->
       <section class="pn" data-k="bake" aria-label="Online shop">
@@ -37,7 +33,7 @@ const pad = (n:number)=>String(n).padStart(2,'0');
         </div>
       </section>
       <!-- GOV -->
-      <section class="pn" data-k="gov" aria-label="Operations map">
+      <section class="pn on" data-k="gov" aria-label="Operations map">
         <div class="hgm">
           <div class="hmap hs" style="--d:0"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <g class="hsg"><path d="M0 60H400M0 150H400M0 220H400M60 0V260M160 0V260M260 0V260M340 0V260M0 20L400 250"/></g>
@@ -55,15 +51,15 @@ const pad = (n:number)=>String(n).padStart(2,'0');
   </div>
   <div class="hd-ph">
     <div class="ph-notch"></div>
-    <section class="pp on" data-k="school"><p class="hs hpg" style="--d:2">Good morning, Hodan.</p><div class="hs hpcard" style="--d:3"><span class="hav">AY</span><div><b>Ayaan</b><small>Grade 5 East</small></div><em class="hok">Present</em></div><div class="hs hpcard hcol" style="--d:4"><small>Report card, term 1</small><div class="hmk"><span>Maths</span><b>93</b></div><div class="hmk"><span>English</span><b>88</b></div><div class="hmk"><span>Science</span><b>90</b></div></div><div class="hs hpcard" style="--d:5"><div><small>School fees</small><b>$0 owed</b></div><em class="hok">Paid</em></div></section>
-    <section class="pp" data-k="food"><p class="hs hpg" style="--d:2">Build your burger</p><div class="hs hbg" style="--d:3">{['bt','le','ch','pa','bb'].map((c,i)=>(<span class={c} style={`--i:${4-i}`}></span>))}</div><div class="hs hchips" style="--d:4"><span>+ Cheddar</span><span>+ Jalapeño</span></div><span class="hs hcta2" style="--d:5">Add to order · $7.50</span></section>
+    <section class="pp" data-k="school"><p class="hs hpg" style="--d:2">Good morning, Hodan.</p><div class="hs hpcard" style="--d:3"><span class="hav">AY</span><div><b>Ayaan</b><small>Grade 5 East</small></div><em class="hok">Present</em></div><div class="hs hpcard hcol" style="--d:4"><small>Report card, term 1</small><div class="hmk"><span>Maths</span><b>93</b></div><div class="hmk"><span>English</span><b>88</b></div><div class="hmk"><span>Science</span><b>90</b></div></div><div class="hs hpcard" style="--d:5"><div><small>School fees</small><b>$0 owed</b></div><em class="hok">Paid</em></div></section>
+    <section class="pp" data-k="food"><img class="hs hpreal" style="--d:1" src="/foodie/phone-builder.webp" alt="Foodie guest app building a burger layer by layer" width="299" height="606" loading="lazy" decoding="async" /></section>
     <section class="pp" data-k="bake"><p class="hs hpg" style="--d:2">Order placed</p><div class="hs hpcard hcol" style="--d:3"><small>Order #218</small><b>Flourless chocolate cake</b><small>500 g · eggless</small></div><div class="hs hpcard" style="--d:4"><div><small>Delivery</small><b>Today, 6 to 7 pm</b></div></div><span class="hs hcta2" style="--d:5">Track order</span></section>
-    <section class="pp" data-k="gov"><p class="hs hpg" style="--d:2">Alert</p><div class="hs hpcard hcol hal2" style="--d:3"><small>Watchlist match · 09:41</small><b class="hplt">SL 4827 HG</b><small>Camera 2 · Road 1, near the bridge</small></div><span class="hs hcta2" style="--d:4">Acknowledge</span><span class="hs hcta3" style="--d:5">Open on map</span></section>
+    <section class="pp on" data-k="gov"><p class="hs hpg" style="--d:2">Alert</p><div class="hs hpcard hcol hal2" style="--d:3"><small>Watchlist match · 09:41</small><b class="hplt">SL 4827 HG</b><small>Camera 2 · Road 1, near the bridge</small></div><span class="hs hcta2" style="--d:4">Acknowledge</span><span class="hs hcta3" style="--d:5">Open on map</span></section>
   </div>
 </div>
 <style is:global>
-.hd{position:relative;padding:0 0 40px 64px;--k:var(--school)}
-.hd[data-k=food]{--k:var(--food)}.hd[data-k=bake]{--k:var(--bake)}.hd[data-k=gov]{--k:var(--govc)}
+.hd{position:relative;padding:0 0 40px 64px;--k:var(--govc)}
+.hd[data-k=school]{--k:var(--school)}.hd[data-k=food]{--k:var(--food)}.hd[data-k=bake]{--k:var(--bake)}.hd[data-k=gov]{--k:var(--govc)}
 .hd-win{position:relative;border-radius:16px;background:#FFFFFF;border:1px solid rgba(11,13,16,.1);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 40px 80px -30px rgba(11,13,16,.35),0 0 0 6px color-mix(in srgb,var(--k) 10%,transparent);overflow:hidden;transition:box-shadow .8s}
 .hd-chrome{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid rgba(11,13,16,.08);background:#FAFAF8}
 .hd-chrome>i{width:10px;height:10px;border-radius:50%;background:#E3E3DF}
@@ -111,9 +107,9 @@ const pad = (n:number)=>String(n).padStart(2,'0');
 /* gov pane */
 .hgm{display:grid;grid-template-columns:1fr 170px;height:100%;background:#0E1320;color:#E8ECF6}
 .hmap{position:relative;overflow:hidden;background:#131A2B}.hmap svg{width:100%;height:100%;display:block}
-.hsg path{stroke:#243050;stroke-width:6;fill:none}.hmap .hrt{stroke:var(--govc);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
+.hsg path{stroke:#243050;stroke-width:6;fill:none}.hmap .hrt{stroke:#7D9BFF;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
 .on .hmap .hrt{stroke-dashoffset:0}
-.hdn circle{fill:#3DD68C}.htd circle{fill:#0E1320;stroke:#8A93AB;stroke-width:2}.hms{fill:#E5484D}.htr circle{fill:#fff;stroke:var(--govc);stroke-width:3}.hcm{fill:#F5B83D}
+.hdn circle{fill:#3DD68C}.htd circle{fill:#0E1320;stroke:#8A93AB;stroke-width:2}.hms{fill:#E5484D}.htr circle{fill:#fff;stroke:#7D9BFF;stroke-width:3}.hcm{fill:#F5B83D}
 .htl{list-style:none;margin:0;padding:12px;display:grid;gap:8px;align-content:start}.htl li{display:flex;gap:9px;align-items:flex-start;background:#131A2B;border-radius:10px;padding:9px}.htl i{width:7px;height:7px;border-radius:50%;margin-top:5px;background:#3DD68C;flex:none}.htl .hwa i{background:#F5B83D}.htl .hal i{background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.25)}.htl b{display:block;font-size:12px}.htl small{color:#8A93AB;font-size:11px}
 /* phone */
 .hd-ph{position:absolute;left:0;bottom:0;width:176px;height:330px;border-radius:30px;background:#0C0E10;padding:8px;box-shadow:0 30px 60px -20px rgba(11,13,16,.55),0 0 0 1px rgba(255,255,255,.06) inset}
@@ -135,10 +131,13 @@ const pad = (n:number)=>String(n).padStart(2,'0');
 .hbg .le{background:#79B84A;width:124px;height:9px}.hbg .ch{background:#F6C344;width:120px;height:7px;border-radius:2px}.hbg .pa{background:linear-gradient(#6B3A22,#4A2615);height:18px;width:118px}.hbg .bb{height:18px;border-radius:5px 5px 13px 13px;background:linear-gradient(#F2B35E,#D98A34)}
 .hchips{display:flex;gap:5px;justify-content:center}.hchips span{white-space:nowrap;font-size:10.5px;background:#fff;border-radius:99px;padding:3px 8px}
 .hcta2{margin-top:auto;text-align:center;background:#15181C;color:#fff;border-radius:10px;padding:9px;font-weight:500}
-.pp[data-k=food] .hcta2{background:#F08A2C;color:#1C130D}.pp[data-k=gov] .hcta2{background:var(--govc);color:#0E1320}
+.pp[data-k=food] .hcta2{background:#F08A2C;color:#1C130D}.pp[data-k=gov] .hcta2{background:#7D9BFF;color:#0E1320}
 .hcta3{text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px}
 .hplt{display:inline-block;align-self:flex-start;margin:4px 0;font:600 15px var(--fm);letter-spacing:.06em;color:#15120A;background:#F5D24A;padding:2px 9px;border-radius:5px;border:2px solid #15120A}
 .hal2{border:1px solid rgba(229,72,77,.5)}
 @media(max-width:1180px){.pn[data-k=school]{grid-template-columns:1fr}.hsb{display:none}.hgm{grid-template-columns:1fr}.htl{display:none}}
-@media(max-width:700px){.sp-g{margin-left:0}.hd{padding:0 0 30px 0}.hkd{padding:12px}.hd-chrome>i{display:none}.hd-title{margin:0;width:100%}.hd-body{height:340px}.hd-ph{width:150px;height:290px;left:auto;right:-6px;bottom:-10px;transform-origin:bottom right}.pp{padding:34px 10px 10px}.hpg{font-size:14px}.hd-title{min-width:0;padding:0 10px}.hd-tt{left:26px;font-size:10.5px}.hkd{grid-template-columns:1fr 1fr}.hkd .hkc:nth-child(3){display:none}.sp-g{grid-template-columns:1fr 1fr}.sp-g .hpc:nth-child(3){display:none}.sp-h span{display:none}.hkp b{font-size:15px}}
+@media(max-width:700px){.pp[data-k=school] .hpcard.hcol{display:none}.sp-g{margin-left:0}.hd{padding:0 0 30px 0}.hkd{padding:12px}.hd-chrome>i{display:none}.hd-title{margin:0;width:100%}.hd-body{height:340px}.hd-ph{width:150px;height:290px;left:auto;right:-6px;bottom:-10px;transform-origin:bottom right}.pp{padding:34px 10px 10px}.hpg{font-size:14px}.hd-title{min-width:0;padding:0 10px}.hd-tt{left:26px;font-size:10.5px}.hkd{grid-template-columns:1fr 1fr}.hkd .hkc:nth-child(3){display:none}.sp-g{grid-template-columns:1fr 1fr}.sp-g .hpc:nth-child(3){display:none}.sp-h span{display:none}.hkp b{font-size:15px}}
+.hreal{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.pp[data-k=food]{padding:0;overflow:hidden;border-radius:23px}.hpreal{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hd[data-k=food] .ph-notch{opacity:0}.ph-notch{transition:opacity .3s}
 </style>

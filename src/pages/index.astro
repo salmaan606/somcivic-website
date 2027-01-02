@@ -9,17 +9,17 @@ import { projects } from '../data/projects';
 const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const P = Object.fromEntries(projects.map(p => [p.slug, p]));
 const tabs = [
- {k:'school',sector:'Schools',name:'School System',word:'school',say:'Fees, attendance and report cards in one system, visible to every parent.'},
- {k:'food',sector:'Restaurants',name:'Foodie',word:'restaurant',say:'Table ordering, a kitchen display and guest insight for restaurants.'},
- {k:'bake',sector:'Retail',name:'Divya\'s Healthy Treats',word:'business',say:'A fast online shop for a 19-year-old Mumbai bakery, built with its owners.'},
- {k:'gov',sector:'Government',name:'ANPR and WasteOps',word:'ministry',say:'Plate recognition and waste collection tracking for public services.'},
+ {k:'gov',sector:'Government',name:'ANPR and WasteOps',word:'ministry'},
+ {k:'school',sector:'Schools',name:'School System',word:'school'},
+ {k:'food',sector:'Restaurants',name:'Foodie',word:'restaurant'},
+ {k:'bake',sector:'Retail',name:'Divya\'s Healthy Treats',word:'business'},
 ];
 const sectors = [
- {n:'01',name:'Education',c:'var(--school)',d:'Fee management, attendance, report cards and parent access for schools of any size.',chips:['Fees and receipts','Attendance','Report cards','Parent app'],href:'/projects/school',link:'School System'},
- {n:'02',name:'Hospitality',c:'var(--food)',d:'Ordering, kitchen operations and guest loyalty for restaurants, cafés and hotels.',chips:['Table ordering','Kitchen display','Reviews','Loyalty'],href:'/projects/foodie',link:'Foodie'},
- {n:'03',name:'Retail and e-commerce',c:'var(--bake)',d:'Online shops and ordering systems built to load fast on a phone and convert.',chips:['Online shop','Catalogue','Orders','Enquiries'],href:'/projects/divyas',link:'Divya\'s Healthy Treats'},
- {n:'04',name:'Public sector',c:'var(--govc)',d:'Operations, records and monitoring systems for ministries and municipalities.',chips:['Field operations','Records','Monitoring','Reporting'],href:'/projects/anpr',link:'ANPR and WasteOps'},
- {n:'05',name:'NGOs and enterprise',c:'var(--gold)',d:'Field data collection, approvals, reporting and automation of internal processes.',chips:['Field data','Approvals','Dashboards','Integrations'],href:'/contact',link:'Discuss a custom system'},
+ {n:'01',name:'Public sector',c:'var(--govc)',d:'Operations, records and monitoring systems for ministries and municipalities.',chips:['Field operations','Records','Monitoring','Reporting'],href:'/projects/anpr',link:'ANPR and WasteOps'},
+ {n:'02',name:'Education',c:'var(--school)',d:'Fee management, attendance, report cards and parent access for schools of any size.',chips:['Fees and receipts','Attendance','Report cards','Parent app'],href:'/projects/school',link:'School System'},
+ {n:'03',name:'NGOs and enterprise',c:'var(--gold)',d:'Field data collection, approvals, reporting and automation of internal processes.',chips:['Field data','Approvals','Dashboards','Integrations'],href:'/contact',link:'Discuss a custom system'},
+ {n:'04',name:'Hospitality',c:'var(--food)',d:'Ordering, kitchen operations and guest loyalty for restaurants, cafés and hotels.',chips:['Table ordering','Kitchen display','Reviews','Loyalty'],href:'/projects/foodie',link:'Foodie'},
+ {n:'05',name:'Retail and e-commerce',c:'var(--bake)',d:'Online shops and ordering systems built to load fast on a phone and convert.',chips:['Online shop','Catalogue','Orders','Enquiries'],href:'/projects/divyas',link:'Divya\'s Healthy Treats'},
 ];
 const work = [
  {p:P.school,pts:['Receipts are cancelled with a reason, never deleted','Parents see an absence the same day','Report cards calculated and published in one step','The school\'s own name and colours on every screen'],cta:'See it with your school\'s name',href:'/contact?need=School%20System'},
@@ -30,7 +30,7 @@ const gov = projects.filter(p => p.group === 'government');
 const steps = [
  ['Understand','We spend time with your team and map how the work is done today, including what goes wrong.'],
  ['Demonstrate','You see a working system, configured with your name and your process, before you commit.'],
- ['Pilot','One school, branch or department runs on it with real users, and we measure the result together.'],
+ ['Pilot','One department, office or branch runs on it with real users, and we measure the result together.'],
  ['Roll out','Data migration, training for every role, and a staged launch across the organisation.'],
  ['Support','Maintenance, updates and a local team in Hargeisa you can call.'],
 ];
@@ -42,15 +42,15 @@ const principles = [
 ];
 const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#B23A48'];
 ---
-<Base title="SomCivic | Software engineering for schools, businesses and public institutions" theme="light">
+<Base title="SomCivic | Government and institutional software, Hargeisa" theme="light">
 
-<section class="bh lt" id="top" data-k="school">
+<section class="bh lt" id="top" data-k="gov">
   <div class="bh-wash" aria-hidden="true"></div>
   <div class="vwrap bh-in">
     <div class="bh-copy">
-      <p class="kick">Software engineering · Hargeisa, Somaliland</p>
+      <p class="kick">Government and institutional software · Hargeisa</p>
       <h1 class="bh-h">The systems<br/>that run your<span class="bh-word" aria-live="polite">{tabs.map((t,i)=>(<span class={'w'+(i===0?' on':'')}>{t.word.split('').map((c,j)=>(<i style={`--j:${j}`}>{c}</i>))}<i class="pt" style={`--j:${t.word.length}`}>.</i></span>))}</span></h1>
-      <p class="bh-sub">SomCivic designs, builds and supports systems for schools, businesses and public institutions. Every engagement begins with a working demo.</p>
+      <p class="bh-sub">SomCivic designs, builds and supports systems for ministries and municipalities, and for the schools and businesses that serve the public. Every engagement begins with a working demo.</p>
       <div class="bh-cta"><a class="b1" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href="#work">Explore our work <Fragment set:html={arrow} /></a></div>
     </div>
     <div class="bh-stage">
@@ -64,7 +64,7 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="bd lt" id="build">
   <div class="vwrap">
-    <div class="sec-head rv"><p class="kick">What we build</p><h2 class="h2">One engineering team.<br/>Every kind of organisation.</h2><p class="lede">We build ready-made products and custom systems, then stay to support them. These are the areas we work in today.</p></div>
+    <div class="sec-head rv"><p class="kick">What we build</p><h2 class="h2">Built for the public sector.<br/>Proven across sectors.</h2><p class="lede">Our core work is systems for government. The same engineering runs our products for schools, restaurants and shops, and we stay to support every system we build.</p></div>
     <div class="bd-list">
       {sectors.map((s,i)=>(
         <a class={'bd-row rv'+(i===0?' on':'')} href={s.href} style={`--c:${s.c}`}>
@@ -79,7 +79,18 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <section class="aw dk" id="work">
   <div class="vwrap">
-    <div class="aw-head rv"><p class="kick">Selected work</p><h2 class="h2">Our work,<br/>in real screens.</h2><p class="lede">Each product is a working system. Scroll through them, and open the live demo where there is one.</p></div>
+    <div class="aw-head rv"><p class="kick">Selected work</p><h2 class="h2">Our work,<br/>in real screens.</h2><p class="lede">Public sector platforms first, then the products already running as working systems. Open the live demo where there is one.</p></div>
+    <div class="gv-sec gv-first">
+      <div class="gv-head rv"><p class="kick">Public sector</p><h3>Systems for ministries and municipalities</h3><p>Two platforms for public services, both under development.</p></div>
+      <div class="gv-cards">
+        {gov.map(g=>(
+          <a class="gv-card rv" href={`/projects/${g.slug}`} style={`--c:${g.color}`}>
+            <div class="gv-img"><img src={g.img} alt={g.alt} loading="lazy" width="1400" height="1120" /></div>
+            <div class="gv-txt"><span class="aw-tag">{g.status}</span><h4>{g.name}</h4><p>{g.title}</p><span class="bd-go">Read the project <Fragment set:html={arrow} /></span></div>
+          </a>))}
+      </div>
+    </div>
+    <div class="pr-head rv"><p class="kick">Products</p><h3>Systems in the hands of schools, restaurants and shops</h3></div>
     <div class="aw-grid">
       <div class="aw-list">
         {work.map((w,i)=>(
@@ -97,22 +108,12 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
           <div class="aw-bar"><i></i><i></i><i></i><span class="mono" id="awurl">School System</span></div>
           <div class="aw-scenes">
             <div class="aw-scene on"><SchoolUI id="w-sch" /></div>
-            <div class="aw-scene"><FoodieUI id="w-food" /></div>
+            <div class="aw-scene"><div class="realshot"><img class="m" src="/foodie/menu.webp" alt="Foodie guest menu with The Big One burger in 3D" width="1320" height="558" loading="lazy" decoding="async" /><img class="k" src="/foodie/kitchen.webp" alt="Foodie kitchen screen with table orders" width="761" height="362" loading="lazy" decoding="async" /></div></div>
             <div class="aw-scene"><BakeryUI id="w-bake" /></div>
           </div>
         </div>
         <div class="aw-dots">{work.map((_,i)=>(<i class={i===0?'on':''}></i>))}</div>
       </div></div>
-    </div>
-    <div class="gv-sec">
-      <div class="gv-head rv"><p class="kick">Public sector</p><h3>Systems for ministries and municipalities</h3><p>Two platforms for public services, currently under development.</p></div>
-      <div class="gv-cards">
-        {gov.map(g=>(
-          <a class="gv-card rv" href={`/projects/${g.slug}`} style={`--c:${g.color}`}>
-            <div class="gv-img"><img src={g.img} alt={g.alt} loading="lazy" width="1400" height="1120" /></div>
-            <div class="gv-txt"><span class="aw-tag">{g.status}</span><h4>{g.name}</h4><p>{g.title}</p><span class="bd-go">Read the project <Fragment set:html={arrow} /></span></div>
-          </a>))}
-      </div>
     </div>
   </div>
 </section>
@@ -121,15 +122,15 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
   <div class="vwrap">
     <div class="by-head rv"><p class="kick">Your brand</p><h2 class="h2">Your name on every screen.</h2><p class="lede">Each client receives its own system, under its own name and colours. Your customers never see ours. Enter your organisation's name to preview it.</p></div>
     <div class="by-ctl rv">
-      <label class="by-in"><span class="mono">Organisation name</span><input id="bname" placeholder="e.g. Sahan Academy" maxlength="28" autocomplete="off" /></label>
+      <label class="by-in"><span class="mono">Organisation name</span><input id="bname" placeholder="e.g. Ministry of Education" maxlength="28" autocomplete="off" /></label>
       <div class="by-sw"><span class="mono">Brand colour</span><div>{swatches.map((c,i)=>(<button type="button" aria-label={`Brand colour ${i+1}`} style={`--c:${c}`} data-c={c}></button>))}</div></div>
       <button type="button" class="b2" id="brnd">Try an example</button>
     </div>
     <div class="by-row" id="byrow">
+      <div class="by-cell"><div class="by-lab mono">Operations</div><div class="by-fit"><GovUI id="y-gov" /></div></div>
       <div class="by-cell"><div class="by-lab mono">School System</div><div class="by-fit"><SchoolUI id="y-sch" /></div></div>
       <div class="by-cell"><div class="by-lab mono">Foodie</div><div class="by-fit"><FoodieUI id="y-food" /></div></div>
       <div class="by-cell"><div class="by-lab mono">Online shop</div><div class="by-fit"><BakeryUI id="y-bake" /></div></div>
-      <div class="by-cell"><div class="by-lab mono">Operations</div><div class="by-fit"><GovUI id="y-gov" /></div></div>
     </div>
   </div>
 </section>
@@ -176,9 +177,9 @@ const swatches = ['#3FA77A','#F08A2C','#E27D98','#5B6CFF','#C9A24A','#1E88C9','#
 
 <style is:global>
 /* hero */
-.bh{position:relative;min-height:100svh;padding:120px 0 50px;display:flex;align-items:center;overflow:hidden;isolation:isolate;--k:var(--school)}
-.bh[data-k=food]{--k:var(--food)}.bh[data-k=bake]{--k:var(--bake)}.bh[data-k=gov]{--k:var(--govc)}
-@property --k{syntax:'<color>';inherits:true;initial-value:#3FA77A}
+.bh{position:relative;min-height:100svh;padding:120px 0 50px;display:flex;align-items:center;overflow:hidden;isolation:isolate;--k:var(--govc)}
+.bh[data-k=school]{--k:var(--school)}.bh[data-k=food]{--k:var(--food)}.bh[data-k=bake]{--k:var(--bake)}.bh[data-k=gov]{--k:var(--govc)}
+@property --k{syntax:'<color>';inherits:true;initial-value:#2452C7}
 .bh,.hd{transition:--k .9s var(--ease)}
 .bh::before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(11,13,16,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,13,16,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 60%,transparent)}
 .bh-wash{position:absolute;z-index:-1;right:-8%;top:0;width:62%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 24%,transparent),transparent);filter:blur(30px)}
@@ -242,7 +243,10 @@ html[data-theme=light] .bd-row[style*=gold]:hover h3,html[data-theme=light] .bd-
 .aw-scene .ui{transform:scale(var(--sc-s,.92))}
 .aw-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}.aw-dots i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s,width .4s var(--spring)}.aw-dots i.on{background:var(--gold);width:44px}
 .aw-mob{display:none}
-.gv-sec{margin-top:80px;padding-top:60px;border-top:1px solid var(--bd)}
+.realshot{position:relative;width:86%;margin:-40px auto 0}.realshot img{display:block;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}.realshot .m{width:100%}.realshot .k{position:absolute;right:-7%;bottom:-30%;width:60%;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.aw-mob .realshot{width:88%;margin:0 auto 60px}
+.gv-sec{margin-top:80px;padding-top:60px;border-top:1px solid var(--bd)}.gv-sec.gv-first{margin:0 0 90px;padding-top:40px}
+.pr-head{padding-top:60px;border-top:1px solid var(--bd);position:relative}.pr-head h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em;max-width:640px}
 .gv-head{display:grid;grid-template-columns:auto 1fr;gap:6px 40px;align-items:end;margin-bottom:30px}.gv-head .kick{grid-column:1/-1}.gv-head h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em}.gv-head p{margin:0;color:var(--mu);justify-self:end}
 .gv-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .gv-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:var(--sf);transition:border-color .3s,transform .5s var(--ease)}
@@ -335,8 +339,8 @@ const go=(j:number,user=false)=>{if(j===cur&&!user){arm(DUR);return;}const prev=
  hero.dataset.k=k;hd.dataset.k=k;seg.style.setProperty('--si',String(j));
  tabs.forEach((t,m)=>{t.classList.toggle('on',m===j);t.setAttribute('aria-selected',String(m===j));});
  words.forEach((w,m)=>{w.classList.toggle('out',m===prev&&m!==j);w.classList.toggle('on',m===j);});
- const sw=(arr:HTMLElement[])=>{arr.forEach((e,m)=>{if(m===j){e.classList.add('on');}else if(m===prev){e.classList.remove('on');}});};
- sw(panes);sw(phones);titles.forEach((t,m)=>t.classList.toggle('on',m===j));
+ const sw=(arr:HTMLElement[])=>arr.forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+ sw(panes);sw(phones);sw(titles);
  arm(user?DUR*1.8:DUR);};
 tabs.forEach((t,j)=>t.addEventListener('click',()=>go(j,true)));
 const pause=()=>{if(paused)return;paused=true;clearTimeout(timer);left-=Date.now()-started;seg.classList.add('paused');};
@@ -356,13 +360,13 @@ const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const
 items.forEach(it=>wio.observe(it));if(!mob)set(0);
 /* brand */
 const row=document.getElementById('byrow')!,inp=document.getElementById('bname') as HTMLInputElement,sws=[...document.querySelectorAll<HTMLButtonElement>('.by-sw button')],by=document.querySelector<HTMLElement>('.by')!;
-const DEF=['Hillside Academy','Burger House',"Divya's Healthy Treats",'City Operations'];
+const DEF=['City Operations','Hillside Academy','Burger House',"Divya's Healthy Treats"];
 const ini=(s:string)=>s.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'S';
 const apply=()=>{const v=inp.value.trim();row.querySelectorAll<HTMLElement>('.by-cell').forEach((c,j)=>{const n=v||DEF[j];c.querySelectorAll('[data-b-name]').forEach(e=>e.textContent=n);c.querySelectorAll('[data-b-init]').forEach(e=>e.textContent=ini(n));});};
 let pt=0;inp.addEventListener('input',()=>{apply();clearTimeout(pt);pt=window.setTimeout(()=>row.querySelectorAll('[data-b-init]').forEach(e=>{e.classList.remove('b-pulse');void (e as HTMLElement).offsetWidth;e.classList.add('b-pulse');}),120);});
 const col=(c:string)=>{sws.forEach(s=>s.classList.toggle('on',s.dataset.c===c));row.querySelectorAll<HTMLElement>('.ui').forEach(u=>u.style.setProperty('--sc',c));by.style.setProperty('--yc',c);};
 sws.forEach(s=>s.onclick=()=>col(s.dataset.c!));
-const EX=['Sahan Academy','Laas Geel Grill','Berbera Bakes','Hiddo Café','Nuura School','Maandeeq Kitchen','Gabiley Water Office'];let ei=0;
+const EX=['Ministry of Education','Berbera Port Office','Sahan Academy','Hargeisa Water Agency','Laas Geel Grill','Burao Municipality','Berbera Bakes'];let ei=0;
 document.getElementById('brnd')!.onclick=()=>{inp.value=EX[ei++%EX.length];apply();col(sws[(ei*3)%sws.length].dataset.c!);};
 const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){row.querySelectorAll('.ui').forEach(u=>u.classList.add('on'));bio.disconnect();}}),{threshold:.2});bio.observe(row);
 /* feed */

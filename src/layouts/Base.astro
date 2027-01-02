@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import Cmd from '../components/Cmd.astro';
 import { PHONE, WHATSAPP, ADDRESS } from '../data/contact';
 import { projects } from '../data/projects';
-const { title = 'SomCivic', description = 'SomCivic is a software engineering company in Hargeisa, Somaliland. We design, build and support systems for schools, businesses and public institutions.', theme = 'dark' } = Astro.props;
+const { title = 'SomCivic', description = 'SomCivic is a software engineering company in Hargeisa, Somaliland. We design, build and support systems for ministries, municipalities, schools and businesses.', theme = 'dark' } = Astro.props;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap';
 const links = [['Work','/#work'],['What we build','/#build'],['How we work','/#how'],['Contact','/contact']];
 const arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -24,7 +24,7 @@ const site = 'https://somcivic-website.pages.dev';
   <meta property="og:site_name" content="SomCivic" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
-  <meta name="theme-color" content={theme === 'light' ? '#F4F4F1' : '#08090B'} />
+  <meta name="theme-color" content={theme === 'light' ? '#F4F4F1' : '#0A0E16'} />
   <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"SomCivic Ltd","url":site,"logo":`${site}/favicon.svg`,"description":"Software engineering company building systems for schools, businesses and public institutions.","telephone":PHONE,"address":{"@type":"PostalAddress","addressLocality":"Hargeisa","addressCountry":"Somaliland"}})} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,9 +56,9 @@ const site = 'https://somcivic-website.pages.dev';
         <div class="vf-b"><a class="b1 gold" href="/contact">Book a demo <Fragment set:html={arrow} /></a><a class="b2" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello SomCivic, I would like to discuss a system.')}`} target="_blank" rel="noopener">WhatsApp {PHONE}</a></div>
       </div>
       <div class="vf-cols">
-        <div class="vf-brand"><a class="vlogo" href="/"><Logo size={26} /><span><b>Som</b>Civic</span></a><p>Software engineering for schools, businesses and public institutions.</p><p class="vf-addr">SomCivic Ltd<br/>{ADDRESS}</p></div>
-        <div><h2 class="vf-h">Products</h2>{projects.filter(p=>p.group==='product').map(p=><a href={`/projects/${p.slug}`}>{p.name}</a>)}</div>
+        <div class="vf-brand"><a class="vlogo" href="/"><Logo size={26} /><span><b>Som</b>Civic</span></a><p>Government and institutional software, engineered in Hargeisa.</p><p class="vf-addr">SomCivic Ltd<br/>{ADDRESS}</p></div>
         <div><h2 class="vf-h">Public sector</h2>{projects.filter(p=>p.group==='government').map(p=><a href={`/projects/${p.slug}`}>{p.name}</a>)}</div>
+        <div><h2 class="vf-h">Products</h2>{projects.filter(p=>p.group==='product').map(p=><a href={`/projects/${p.slug}`}>{p.name}</a>)}</div>
         <div><h2 class="vf-h">Company</h2><a href="/#how">How we work</a><a href="/security">Security and data</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
       </div>
       <div class="vf-base"><span>© {new Date().getFullYear()} SomCivic Ltd. Registered in Somaliland.</span><span>Designed and engineered in Hargeisa.</span></div>
